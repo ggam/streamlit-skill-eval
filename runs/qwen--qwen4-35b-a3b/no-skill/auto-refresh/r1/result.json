@@ -1,0 +1,74 @@
+{
+  "model": "qwen/qwen4-35b-a3b",
+  "variant": "no-skill",
+  "task": "auto-refresh",
+  "rep": 1,
+  "thinking": "high",
+  "exit_code": 0,
+  "elapsed_s": 16.5,
+  "metrics": {
+    "requests": 5,
+    "tool_calls": 5,
+    "tool_counts": {
+      "read": 1,
+      "bash": 3,
+      "edit": 1
+    },
+    "total_tokens": 13109,
+    "prompt_tokens_total": 11725,
+    "output_tokens_total": 1384,
+    "peak_context": 3171,
+    "context_before_first_edit": 2186,
+    "skill_loaded": false,
+    "references_read": [],
+    "docs_lookups": [],
+    "references_before_first_edit": [],
+    "edited": true,
+    "failed_tool_calls": 0,
+    "failed_edits": 0,
+    "repeated_reads": 0,
+    "docs_not_found": 0,
+    "verified_in_runtime": false,
+    "compactions": 0,
+    "stop_reason": "stop"
+  },
+  "checks": [
+    {
+      "name": "app_runs",
+      "kind": "functional",
+      "passed": true,
+      "detail": "",
+      "max_options": 5
+    },
+    {
+      "name": "ty_check",
+      "kind": "guidance",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "refreshes_on_its_own",
+      "kind": "functional",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "run_every",
+      "kind": "guidance",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "no_sleep_loop",
+      "kind": "guidance",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "no_autorefresh_package",
+      "kind": "guidance",
+      "passed": true,
+      "detail": ""
+    }
+  ]
+}

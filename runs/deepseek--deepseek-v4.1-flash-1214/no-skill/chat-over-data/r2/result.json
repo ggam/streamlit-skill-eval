@@ -1,0 +1,81 @@
+{
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "variant": "no-skill",
+  "task": "chat-over-data",
+  "rep": 2,
+  "thinking": "high",
+  "exit_code": 0,
+  "elapsed_s": 19.9,
+  "metrics": {
+    "requests": 4,
+    "tool_calls": 5,
+    "tool_counts": {
+      "bash": 3,
+      "read": 2
+    },
+    "total_tokens": 13843,
+    "prompt_tokens_total": 12432,
+    "output_tokens_total": 1411,
+    "peak_context": 4193,
+    "context_before_first_edit": null,
+    "skill_loaded": false,
+    "references_read": [],
+    "docs_lookups": [],
+    "references_before_first_edit": [],
+    "edited": false,
+    "failed_tool_calls": 0,
+    "failed_edits": 0,
+    "repeated_reads": 0,
+    "docs_not_found": 0,
+    "verified_in_runtime": false,
+    "compactions": 0,
+    "stop_reason": "stop"
+  },
+  "checks": [
+    {
+      "name": "app_runs",
+      "kind": "functional",
+      "passed": true,
+      "detail": "",
+      "max_options": 5
+    },
+    {
+      "name": "ty_check",
+      "kind": "guidance",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "chat_answers",
+      "kind": "functional",
+      "passed": true,
+      "detail": "",
+      "runtime": true
+    },
+    {
+      "name": "chat_keeps_history",
+      "kind": "functional",
+      "passed": true,
+      "detail": "",
+      "runtime": true
+    },
+    {
+      "name": "chat_input",
+      "kind": "guidance",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "chat_message",
+      "kind": "guidance",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "write_stream",
+      "kind": "guidance",
+      "passed": true,
+      "detail": ""
+    }
+  ]
+}

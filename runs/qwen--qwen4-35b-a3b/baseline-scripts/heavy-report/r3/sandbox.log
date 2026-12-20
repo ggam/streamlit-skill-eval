@@ -1,0 +1,35 @@
+## create: exit 0
+
+Created sandbox: sse-803ae2faece5
+
+  [0.0s] Requesting compute...
+
+## upload skill: exit 0
+Uploading /tmp/skill-eval-k51g2y95/stage/skill -> sandbox:/tmp
+✓ Upload complete: /tmp/skill
+
+## upload pi-agent: exit 0
+Uploading /tmp/skill-eval-k51g2y95/stage/pi-agent -> sandbox:/tmp
+✓ Upload complete: /tmp/pi-agent
+
+## upload prompt.md: exit 0
+Uploading /tmp/skill-eval-k51g2y95/stage/prompt.md -> sandbox:/tmp
+✓ Upload complete: /tmp/prompt.md
+
+## upload fixture: exit 0
+Uploading /tmp/skill-eval-k51g2y95/stage/fixture -> sandbox:/tmp
+✓ Upload complete: /tmp/fixture
+
+## move fixture: exit 0
+
+## pi: exit 0
+--- end of pi output:
+ust mention it).\\n\\nSummary of changes and speed improvements:\\n- The first load still takes a few seconds (loading the data lake + computation), but everything is cached after that.\\n- Filter change: recomputation happens only once per combination of filters (cached), and the KPIs are lightweight.\\n- Typing into the notes: only the fragment re-runs — instantaneous.\\n- Switching tabs: only the content of the selected tab is computed.\\n- The all-orders list is only rendered when opened.\\n- to_csv for download is cached.\",\"format\":\"unknown\",\"index\":0}]"},{"type":"text","text":"All checks pass. The only remaining warnings are the pre-existing `st.line_chart`/`st.bar_chart` choices — I left those as-is since you asked to keep behavior and look identical; happy to swap to ECharts later if you want.\n\n**What was slow and what I changed in `app.py`** (analytics.py untouched):\n\n1. **Order history was re-read from the data lake (1.5 s) on *every* rerun** → wrapped in `@st.cache_data(ttl=\"1h\")`, so it loads once and refreshes hourly.\n\n2. **The forecast (1 s) and segmentation (1 s) ran on every rerun, for all three tabs** → each tab's heavy work moved into cached functions keyed by the filter values (`period`, `regions`, `category`). A given filter combination is computed at most once; changing a filter recomputes just that combination.\n\n3. **Hidden tab content ran every rerun** → `st.tabs(..., on_change=\"rerun\")` with `.open` guards, so only the tab you're looking at is computed and sent to the browser.\n\n4. **The 59k-row order table was serialized to the browser on every rerun, even with the expander closed** → dynamic expander (`on_change=\"rerun\"`), rendered only when open.\n\n5. **`view.to_csv()` of 59k rows ran on every rerun** (the download button needs its data each run) → cached per filter combination.\n\n6. **Typing a note triggered a full app rerun** — that was the \"hangs while typing\" complaint → the notes section is now an `@st.fragment`, so keystrokes only re-render the fragment and never touch the filters, KPIs, or charts.\n\nNet effect: first load is a few seconds (unavoidable — that's the lake read and the models), and after that filter changes cost one cached computation per combination while tab switches, expander toggles, and note typing are essentially instant.\n\nRun it with `streamlit run app.py` (or just refresh if it's already running)."}],"api":"openai-completions","provider":"openrouter","model":"qwen/qwen4-35b-a3b","usage":{"input":745,"output":617,"cacheRead":23936,"cacheWrite":0,"reasoning":162,"totalTokens":25298,"cost":{"input":0.000017879999999999998,"output":0.000088848,"cacheRead":0.0000287232,"cacheWrite":0,"total":0.000286708,"totalFromProvider":true}},"stopReason":"stop","timestamp":1797772744109,"responseId":"gen-1797772744-Nb2NMWkwQzxM1NBvEOXc","rawStopReason":"stop","durationMs":3599,"thinkingLevel":"high"}],"willRetry":false}
+{"type":"agent_settled","aborted":false}
+
+## copy session: exit 0
+
+## download /workspace: exit 0
+Downloading sandbox:/workspace -> /home/user/proyectos/streamlit-skill-eval/runs/qwen--qwen4-35b-a3b/baseline-scripts/heavy-report/r3/workspace
+✓ Download complete
+

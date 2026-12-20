@@ -1,0 +1,20 @@
+diff -ruN fixture/app.py /home/user/proyectos/streamlit-skill-eval/runs/qwen--qwen4-35b-a3b/scripts-only/share-via-url/r1/workspace/app.py
+--- fixture/app.py	2026-12-20 14:00:35.252320002 +0100
++++ /home/user/proyectos/streamlit-skill-eval/runs/qwen--qwen4-35b-a3b/scripts-only/share-via-url/r1/workspace/app.py	2026-12-20 14:07:08.000000000 +0100
+@@ -6,7 +6,15 @@
+ 
+ df = pd.read_csv("sales.csv", parse_dates=["date"])
+ 
+-region = st.radio("Region", ["All", "North", "South", "East", "West"], horizontal=True)
++# `bind="query-params"` stores the selection in ?region=... so a copied page
++# link reopens the app with the same region selected (`key` is required).
++region = st.radio(
++    "Region",
++    ["All", "North", "South", "East", "West"],
++    horizontal=True,
++    key="region",
++    bind="query-params",
++)
+ if region != "All":
+     df = df[df["region"] == region]
+ 

@@ -1,0 +1,63 @@
+{
+  "model": "qwen/qwen4-35b-a3b",
+  "variant": "no-skill",
+  "task": "share-via-url",
+  "rep": 1,
+  "thinking": "high",
+  "exit_code": 0,
+  "elapsed_s": 25.3,
+  "metrics": {
+    "requests": 9,
+    "tool_calls": 8,
+    "tool_counts": {
+      "read": 2,
+      "bash": 5,
+      "edit": 1
+    },
+    "total_tokens": 46750,
+    "prompt_tokens_total": 42732,
+    "output_tokens_total": 4018,
+    "peak_context": 8005,
+    "context_before_first_edit": 6180,
+    "skill_loaded": false,
+    "references_read": [],
+    "docs_lookups": [],
+    "references_before_first_edit": [],
+    "edited": true,
+    "failed_tool_calls": 1,
+    "failed_edits": 0,
+    "repeated_reads": 1,
+    "docs_not_found": 0,
+    "verified_in_runtime": false,
+    "compactions": 0,
+    "stop_reason": "stop"
+  },
+  "checks": [
+    {
+      "name": "app_runs",
+      "kind": "functional",
+      "passed": true,
+      "detail": "",
+      "max_options": 5
+    },
+    {
+      "name": "ty_check",
+      "kind": "guidance",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "link_opens_selected_region",
+      "kind": "functional",
+      "passed": true,
+      "detail": "",
+      "runtime": true
+    },
+    {
+      "name": "url_sync_with_bind",
+      "kind": "guidance",
+      "passed": false,
+      "detail": ""
+    }
+  ]
+}

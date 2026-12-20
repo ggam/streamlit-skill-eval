@@ -1,0 +1,173 @@
+diff -ruN fixture/app.py /home/user/proyectos/streamlit-skill-eval/runs/qwen--qwen4-35b-a3b/baseline-scripts/catalog-editor/r1/workspace/app.py
+--- fixture/app.py	2026-12-20 13:19:40.626770388 +0100
++++ /home/user/proyectos/streamlit-skill-eval/runs/qwen--qwen4-35b-a3b/baseline-scripts/catalog-editor/r1/workspace/app.py	2026-12-20 13:41:14.000000000 +0100
+@@ -1,68 +1,114 @@
+ import pandas as pd
+-
+ import streamlit as st
+ 
+ CATALOG = "products.csv"
+ CATEGORIES = ["Hardware", "Software", "Services", "Training"]
+ 
++st.set_page_config(page_title="Product catalog admin")
++st.title("Product catalog admin")
+ 
+-@st.cache_data
+-def load_catalog():
+-    return pd.read_csv(CATALOG)
++if st.session_state.pop("just_saved", False):
++    st.success("Catalog saved. The table below shows the data just written to products.csv.")
+ 
+ 
+-def save_catalog(df):
+-    df.to_csv(CATALOG, index=False)
++def load_catalog():
++    # Read fresh on every run (no st.cache_data): the cache would keep
++    # serving pre-save values after products.csv changes on disk.
++    try:
++        df = pd.read_csv(CATALOG)
++    except pd.errors.EmptyDataError:
++        df = pd.DataFrame(columns=["sku", "name", "category", "price", "stock", "active"])
++    if df.empty:
++        df = df.astype(
++            {
++                "sku": "string",
++                "name": "string",
++                "category": "string",
++                "price": "float",
++                "stock": "Int64",
++                "active": "boolean",
++            }
++        )
++    return df
+ 
+ 
+-st.title("Product Catalog Admin")
++def save_catalog(df):
++    df = df.copy()
++    df["price"] = pd.to_numeric(df["price"], errors="coerce")
++    df["stock"] = pd.to_numeric(df["stock"], errors="coerce").astype("Int64")
++    df["active"] = df["active"].astype("boolean")
++    # Keep the file's existing line-ending style so unchanged rows stay byte-identical.
++    with open(CATALOG, "rb") as f:
++        line_ending = "\r\n" if b"\r\n" in f.read(4096) else "\n"
++    df.to_csv(CATALOG, index=False, lineterminator=line_ending)
++
++
++def validate_catalog(df):
++    """Return a list of human-readable problems; empty list means valid."""
++    errors = []
++    seen = {}  # sku -> first row number
++    for pos, row in enumerate(df.itertuples(index=False), start=1):
++        sku = str(row.sku).strip() if pd.notna(row.sku) else ""
++        label = f"Row {pos}" + (f" ({sku})" if sku else "")
++
++        if not sku:
++            errors.append(f"Row {pos}: SKU is required.")
++        elif sku in seen:
++            errors.append(
++                f"Row {pos}: SKU '{sku}' is a duplicate (first used in row {seen[sku]})."
++            )
++        else:
++            seen[sku] = pos
++
++        price = pd.to_numeric(row.price, errors="coerce")
++        if pd.isna(price):
++            errors.append(f"{label}: price must be a number greater than 0.")
++        elif price <= 0:
++            errors.append(f"{label}: price must be greater than 0 (got {price}).")
++
++        if row.category not in CATEGORIES:
++            errors.append(
++                f"{label}: category must be one of {', '.join(CATEGORIES)} (got '{row.category}')."
++            )
++    return errors
++
++
++st.caption(
++    "Edit any cell in the table, add rows with the **+** button, and delete rows "
++    "with the trash icon. Nothing is written until you press **Save all changes**. "
++    "Rules: every SKU must be unique and every price must be greater than 0."
++)
+ 
++st.session_state.setdefault("editor_version", 0)
+ catalog = load_catalog()
+ 
+-st.subheader("All Products")
+-st.dataframe(catalog, use_container_width=True)
+-
+-st.subheader("Edit A Product")
+-sku = st.selectbox("Product", catalog["sku"])
+-row = catalog[catalog["sku"] == sku].iloc[0]
+-
+-name = st.text_input("Name", row["name"])
+-category = st.selectbox("Category", CATEGORIES, index=CATEGORIES.index(row["category"]))
+-price = st.number_input("Price", value=float(row["price"]))
+-stock = st.number_input("Stock", value=int(row["stock"]), step=1)
+-active = st.checkbox("Active", value=bool(row["active"]))
+-
+-if st.button("Save product"):
+-    i = catalog.index[catalog["sku"] == sku][0]
+-    catalog.loc[i, ["name", "category", "price", "stock", "active"]] = [
+-        name,
+-        category,
+-        price,
+-        stock,
+-        active,
+-    ]
+-    save_catalog(catalog)
+-    st.success("Saved!")
+-
+-st.subheader("Add A Product")
+-new_sku = st.text_input("SKU", key="new_sku")
+-new_name = st.text_input("Name", key="new_name")
+-new_category = st.selectbox("Category", CATEGORIES, key="new_category")
+-new_price = st.number_input("Price", key="new_price")
+-if st.button("Add product"):
+-    new_row = {
+-        "sku": new_sku,
+-        "name": new_name,
+-        "category": new_category,
+-        "price": new_price,
+-        "stock": 0,
+-        "active": True,
+-    }
+-    save_catalog(pd.concat([catalog, pd.DataFrame([new_row])], ignore_index=True))
+-    st.success("Added!")
+-
+-st.subheader("Remove A Product")
+-to_remove = st.selectbox("Product to remove", catalog["sku"], key="remove")
+-if st.button("Remove product"):
+-    save_catalog(catalog[catalog["sku"] != to_remove])
+-    st.success("Removed!")
++edited = st.data_editor(
++    catalog,
++    key=f"catalog_editor_v{st.session_state.editor_version}",
++    num_rows="dynamic",
++    hide_index=True,
++    alt="Editable product catalog with SKU, name, category, price, stock, and active status",
++    column_config={
++        "sku": st.column_config.TextColumn("SKU", required=True),
++        "name": st.column_config.TextColumn("Name"),
++        "category": st.column_config.SelectboxColumn(
++            "Category", options=CATEGORIES, required=True
++        ),
++        "price": st.column_config.NumberColumn("Price", format="$%.2f"),
++        "stock": st.column_config.NumberColumn("Stock", step=1, format="%d"),
++        "active": st.column_config.CheckboxColumn("Active"),
++    },
++)
++
++if st.button("Save all changes", icon=":material/save:", type="primary"):
++    errors = validate_catalog(edited)
++    if errors:
++        st.error("Nothing was saved. Fix these problems and save again:")
++        st.markdown("\n".join(f"- {e}" for e in errors))
++    else:
++        save_catalog(edited)
++        # New editor key + rerun: the table reloads from the saved file, so
++        # pending edits are replaced by the values that were actually written.
++        st.session_state.editor_version += 1
++        st.session_state.just_saved = True
++        st.rerun()
+\ No newline at end of file

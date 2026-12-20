@@ -1,0 +1,30 @@
+diff -ruN fixture/app.py /home/user/proyectos/streamlit-skill-eval/runs/qwen--qwen4-35b-a3b/baseline/share-via-url/r2/workspace/app.py
+--- fixture/app.py	2026-12-20 14:00:35.252320002 +0100
++++ /home/user/proyectos/streamlit-skill-eval/runs/qwen--qwen4-35b-a3b/baseline/share-via-url/r2/workspace/app.py	2026-12-20 14:08:22.000000000 +0100
+@@ -6,7 +6,14 @@
+ 
+ df = pd.read_csv("sales.csv", parse_dates=["date"])
+ 
+-region = st.radio("Region", ["All", "North", "South", "East", "West"], horizontal=True)
++# key + bind keeps the selection in the URL (?region=North), so the link is shareable.
++region = st.radio(
++    "Region",
++    ["All", "North", "South", "East", "West"],
++    key="region",
++    bind="query-params",
++    horizontal=True,
++)
+ if region != "All":
+     df = df[df["region"] == region]
+ 
+@@ -17,7 +24,7 @@
+ 
+ st.subheader("📈 Daily Revenue")
+ daily = df.groupby("date", as_index=False)["revenue"].sum()
+-st.line_chart(daily, x="date", y="revenue", use_container_width=True)
++st.line_chart(daily, x="date", y="revenue")
+ 
+-if st.button("Show Raw Data", use_container_width=True):
+-    st.dataframe(df, use_container_width=True)
++if st.button("Show Raw Data", width="stretch"):
++    st.dataframe(df)

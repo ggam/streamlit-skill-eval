@@ -1,0 +1,37 @@
+diff -ruN fixture/app.py /home/user/proyectos/streamlit-skill-eval/runs/deepseek--deepseek-v4.1-flash-1214/scripts-only/share-via-url/r3/workspace/app.py
+--- fixture/app.py	2026-12-20 14:00:35.252320002 +0100
++++ /home/user/proyectos/streamlit-skill-eval/runs/deepseek--deepseek-v4.1-flash-1214/scripts-only/share-via-url/r3/workspace/app.py	2026-12-20 14:38:20.000000000 +0100
+@@ -6,7 +6,32 @@
+ 
+ df = pd.read_csv("sales.csv", parse_dates=["date"])
+ 
+-region = st.radio("Region", ["All", "North", "South", "East", "West"], horizontal=True)
++REGIONS = ["All", "North", "South", "East", "West"]
++
++# Restore the selected region from the URL so shared links open with the same region.
++region_from_url = st.query_params.get("region", "All")
++if region_from_url not in REGIONS:
++    region_from_url = "All"
++
++if "region" not in st.session_state:
++    st.session_state["region"] = region_from_url
++
++
++def _sync_region_to_url():
++    selected = st.session_state["region"]
++    if selected == "All":
++        st.query_params.pop("region", None)
++    else:
++        st.query_params["region"] = selected
++
++
++region = st.radio(
++    "Region",
++    REGIONS,
++    horizontal=True,
++    key="region",
++    on_change=_sync_region_to_url,
++)
+ if region != "All":
+     df = df[df["region"] == region]
+ 

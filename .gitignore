@@ -1,0 +1,9 @@
+envs/
+vendor/
+__pycache__/
+# pi's token-by-token output stream; the session file has the trajectory.
+runs/**/events.jsonl
+# Exported sessions; regenerate with `pi --export <session.jsonl> <out.html>`.
+runs/**/session.html
+# Editor swap files.
+*.swp

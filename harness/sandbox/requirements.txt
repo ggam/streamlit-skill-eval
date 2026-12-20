@@ -1,0 +1,15 @@
+# The Python packages of every sandbox and of the host check environment.
+#
+# streamlit-nightly 1.68.1.dev20261219 is the PyPI build of develop that
+# streamlit/streamlit#18447 (3eeccd3) is based on: outside the skill, the two
+# differ only in the package name and version (lib/pyproject.toml,
+# lib/streamlit/version.py). It installs as `streamlit`, with its frontend,
+# like any `pip install`. Each run replaces the bundled skill with its variant.
+streamlit-nightly==1.68.1.dev20261219
+# Tools the skill tells the agent to use: ty for type checking, ruff when a
+# project configures it, pytest for tests, and Playwright for what only a
+# browser shows (testing.md, agent-api.md).
+ty
+ruff
+pytest
+playwright

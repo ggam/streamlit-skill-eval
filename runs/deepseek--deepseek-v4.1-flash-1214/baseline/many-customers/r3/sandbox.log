@@ -1,0 +1,36 @@
+## create: exit 0
+
+Created sandbox: sse-9304ce6b78d3
+
+  [0.0s] Requesting compute...
+
+## upload skill: exit 0
+Uploading /tmp/skill-eval-l00vmgrt/stage/skill -> sandbox:/tmp
+✓ Upload complete: /tmp/skill
+
+## upload pi-agent: exit 0
+Uploading /tmp/skill-eval-l00vmgrt/stage/pi-agent -> sandbox:/tmp
+✓ Upload complete: /tmp/pi-agent
+
+## upload prompt.md: exit 0
+Uploading /tmp/skill-eval-l00vmgrt/stage/prompt.md -> sandbox:/tmp
+✓ Upload complete: /tmp/prompt.md
+
+## upload fixture: exit 0
+Uploading /tmp/skill-eval-l00vmgrt/stage/fixture -> sandbox:/tmp
+✓ Upload complete: /tmp/fixture
+
+## move fixture: exit 0
+
+## pi: exit 0
+--- end of pi output:
+       st.info(f\"No customers match “{query.strip()}”.\")\n \n-rows = orders[orders[\"customer\"] == customer]\n-col1, col2 = st.columns(2)\n-col1.metric(\"Orders\", len(rows))\n-col2.metric(\"Revenue\", f\"${rows['revenue'].sum():,.2f}\")\n-st.dataframe(rows.sort_values(\"date\", ascending=False), hide_index=True)\n+if customer is not None:\n+    rows = orders[orders[\"customer\"] == customer]\n+    col1, col2 = st.columns(2)\n+    col1.metric(\"Orders\", len(rows))\n+    col2.metric(\"Revenue\", f\"${rows['revenue'].sum():,.2f}\")\n+    st.dataframe(\n+        rows.sort_values(\"date\", ascending=False),\n+        hide_index=True,\n+        alt=f\"Orders for {customer}\",\n+    )\n"}],"isError":false,"durationMs":12,"timestamp":1797773946310},{"role":"assistant","content":[{"type":"thinking","thinking":"Need final concise summary. Mention root causes: 37,729 options sent to browser, CSV read/unique sort every rerun. Fix: cache load/precompute, searchable text input live 300ms, cap 50 matches. Behavior change: no default first customer; must type 2+ chars. Verified via real Streamlit agent API. Maybe mention file. Good.","thinkingSignature":"[{\"type\":\"reasoning.text\",\"text\":\"Need final concise summary. Mention root causes: 37,729 options sent to browser, CSV read/unique sort every rerun. Fix: cache load/precompute, searchable text input live 300ms, cap 50 matches. Behavior change: no default first customer; must type 2+ chars. Verified via real Streamlit agent API. Maybe mention file. Good.\",\"format\":\"unknown\",\"index\":0}]"},{"type":"text","text":"Fixed the slowdown in `app.py`. The main cause was sending all **37,729 customer names** to the browser as selectbox options on every load, plus re-reading and re-sorting the CSV on every rerun.\n\nChanges:\n- Cached the CSV load and sorted customer list with `@st.cache_data`.\n- Replaced the huge selectbox with a live search input (`300ms` debounce).\n- Show at most 50 matching customers in the selection dropdown.\n- Added a clear prompt when no customer is selected or no matches exist.\n- Added an accessible name to the orders dataframe.\n\nVerified in a running Streamlit instance: searching returns bounded matches, selecting a customer renders metrics and the filtered orders table without errors.\n\nNote: the customer dropdown now requires typing at least 2 characters instead of defaulting to the first customer alphabetically."}],"api":"openai-completions","provider":"openrouter","model":"deepseek/deepseek-v4.1-flash-1214","usage":{"input":769,"output":252,"cacheRead":24832,"cacheWrite":0,"reasoning":78,"totalTokens":25853,"cost":{"input":0.00048447000000000003,"output":0.000882,"cacheRead":0.0037248,"cacheWrite":0,"total":0.0003114935,"totalFromProvider":true}},"stopReason":"stop","timestamp":1797773946311,"responseId":"gen-1797773946-HrLqLJKtEZIVpTK4y9DC","rawStopReason":"stop","durationMs":2159,"thinkingLevel":"high"}],"willRetry":false}
+{"type":"agent_settled","aborted":false}
+Warning: Model "deepseek/deepseek-v4.1-flash-1214" not found for provider "openrouter". Using custom model id.
+
+## copy session: exit 0
+
+## download /workspace: exit 0
+Downloading sandbox:/workspace -> /home/user/proyectos/streamlit-skill-eval/runs/deepseek--deepseek-v4.1-flash-1214/baseline/many-customers/r3/workspace
+✓ Download complete
+

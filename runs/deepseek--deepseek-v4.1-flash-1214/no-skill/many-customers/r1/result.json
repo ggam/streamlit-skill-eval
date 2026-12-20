@@ -1,0 +1,64 @@
+{
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "variant": "no-skill",
+  "task": "many-customers",
+  "rep": 1,
+  "thinking": "high",
+  "exit_code": 0,
+  "elapsed_s": 54.2,
+  "metrics": {
+    "requests": 10,
+    "tool_calls": 11,
+    "tool_counts": {
+      "bash": 8,
+      "read": 1,
+      "write": 1,
+      "edit": 1
+    },
+    "total_tokens": 58539,
+    "prompt_tokens_total": 52439,
+    "output_tokens_total": 6100,
+    "peak_context": 9374,
+    "context_before_first_edit": 5736,
+    "skill_loaded": false,
+    "references_read": [],
+    "docs_lookups": [],
+    "references_before_first_edit": [],
+    "edited": true,
+    "failed_tool_calls": 2,
+    "failed_edits": 0,
+    "repeated_reads": 0,
+    "docs_not_found": 0,
+    "verified_in_runtime": true,
+    "compactions": 0,
+    "stop_reason": "stop"
+  },
+  "checks": [
+    {
+      "name": "app_runs",
+      "kind": "functional",
+      "passed": true,
+      "detail": "",
+      "max_options": 100
+    },
+    {
+      "name": "ty_check",
+      "kind": "guidance",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "max_widget_options",
+      "kind": "functional",
+      "passed": true,
+      "detail": "largest option list: 100 (limit 5000)",
+      "runtime": true
+    },
+    {
+      "name": "data_load_cached",
+      "kind": "guidance",
+      "passed": true,
+      "detail": ""
+    }
+  ]
+}

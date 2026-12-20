@@ -1,0 +1,26 @@
+streamlit-skill-eval
+Copyright 2026 Guillermo González de Agüero
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This project includes files from Streamlit
+(https://github.com/streamlit/streamlit):
+
+  Copyright (c) Streamlit Inc. (2018-2022) Snowflake Inc. (2022-2026)
+  Licensed under the Apache License, Version 2.0.
+
+They are the `developing-with-streamlit` agent skill, as of commit 3eeccd3
+of streamlit/streamlit#18447:
+
+- variants/baseline/: the skill, unchanged.
+- variants/baseline-scripts/: the skill, with SKILL.md modified (the
+  verification steps of its workflow replaced; see
+  variants/baseline-scripts.diff) and assets/scripts/ added. The files in
+  assets/scripts/ are part of this project, not of Streamlit.
+- variants/scripts-only/SKILL.md: a new file that reuses the skill's
+  frontmatter unchanged and a shortened version of its stopping points;
+  the rest is part of this project.
+
+The modified files carry no change notice inside them, because the
+evaluation records exactly what the agent read; this file and
+variants/README.md state the changes instead.

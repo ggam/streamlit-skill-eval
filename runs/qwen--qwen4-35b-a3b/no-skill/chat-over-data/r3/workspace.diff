@@ -1,0 +1,41 @@
+diff -ruN fixture/app.py /home/user/proyectos/streamlit-skill-eval/runs/qwen--qwen4-35b-a3b/no-skill/chat-over-data/r3/workspace/app.py
+--- fixture/app.py	2026-12-20 14:00:35.251868572 +0100
++++ /home/user/proyectos/streamlit-skill-eval/runs/qwen--qwen4-35b-a3b/no-skill/chat-over-data/r3/workspace/app.py	2026-12-20 14:09:57.000000000 +0100
+@@ -1,7 +1,8 @@
+ import pandas as pd
+-
+ import streamlit as st
+ 
++from fake_llm import stream_answer
++
+ st.title("📊 Sales Overview Dashboard")
+ 
+ df = pd.read_csv("sales.csv", parse_dates=["date"])
+@@ -21,3 +22,27 @@
+ 
+ if st.button("Show Raw Data", use_container_width=True):
+     st.dataframe(df, use_container_width=True)
++
++st.divider()
++st.subheader("💬 Ask about the sales data")
++
++# Display previous messages
++for message in st.session_state.setdefault("chat_history", []):
++    with st.chat_message(message["role"]):
++        st.markdown(message["content"])
++
++# Handle new user input
++if prompt := st.chat_input("E.g. Which region sells the most?"):
++    st.session_state.chat_history.append({"role": "user", "content": prompt})
++    with st.chat_message("user"):
++        st.markdown(prompt)
++
++    with st.chat_message("assistant"):
++        placeholder = st.empty()
++        answer = ""
++        for word in stream_answer(prompt, df):
++            answer += word
++            placeholder.markdown(answer + "▌")
++        placeholder.markdown(answer)
++
++    st.session_state.chat_history.append({"role": "assistant", "content": answer})

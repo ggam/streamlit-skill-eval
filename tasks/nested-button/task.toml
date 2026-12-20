@@ -1,0 +1,19 @@
+prompt = """
+In this Streamlit app (app.py), when I pick a report, click "Delete report",
+and then click "Confirm delete", the report is not deleted. The confirmation
+just disappears. Please fix it.
+"""
+
+description = """
+Bug fix: a "Confirm delete" button nested under "Delete report" never deletes, because a button is only True for one rerun. Checked by clicking through the flow with AppTest.
+"""
+# "simple" tasks compare no-skill, baseline and scripts-only (the skill costs
+# more than it adds there); "complex" ones compare baseline and baseline-scripts.
+group = "simple"
+
+entry = "app.py"
+
+# Drives the app with AppTest: delete the first report through the
+# confirmation, then checks it is gone. Lives outside the fixture so the agent
+# doesn't see it.
+check_script = "check.py"

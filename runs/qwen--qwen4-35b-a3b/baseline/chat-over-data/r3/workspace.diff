@@ -1,0 +1,52 @@
+diff -ruN fixture/app.py /home/user/proyectos/streamlit-skill-eval/runs/qwen--qwen4-35b-a3b/baseline/chat-over-data/r3/workspace/app.py
+--- fixture/app.py	2026-12-20 14:00:35.251868572 +0100
++++ /home/user/proyectos/streamlit-skill-eval/runs/qwen--qwen4-35b-a3b/baseline/chat-over-data/r3/workspace/app.py	2026-12-20 14:10:05.000000000 +0100
+@@ -2,9 +2,17 @@
+ 
+ import streamlit as st
+ 
++from fake_llm import stream_answer
++
+ st.title("📊 Sales Overview Dashboard")
+ 
+-df = pd.read_csv("sales.csv", parse_dates=["date"])
++
++@st.cache_data
++def load_data() -> pd.DataFrame:
++    return pd.read_csv("sales.csv", parse_dates=["date"])
++
++
++df = load_data()
+ 
+ region = st.radio("Region", ["All", "North", "South", "East", "West"], horizontal=True)
+ if region != "All":
+@@ -17,7 +25,26 @@
+ 
+ st.subheader("📈 Daily Revenue")
+ daily = df.groupby("date", as_index=False)["revenue"].sum()
+-st.line_chart(daily, x="date", y="revenue", use_container_width=True)
++st.line_chart(daily, x="date", y="revenue")
++
++if st.button("Show Raw Data"):
++    st.dataframe(df)
++
++st.divider()
++st.subheader("💬 Ask about the sales data")
++
++if "messages" not in st.session_state:
++    st.session_state.messages = []
++
++for msg in st.session_state.messages:
++    with st.chat_message(msg["role"]):
++        st.markdown(msg["content"])
++
++if prompt := st.chat_input("Ask a question about the sales data"):
++    st.session_state.messages.append({"role": "user", "content": prompt})
++    with st.chat_message("user"):
++        st.markdown(prompt)
+ 
+-if st.button("Show Raw Data", use_container_width=True):
+-    st.dataframe(df, use_container_width=True)
++    with st.chat_message("assistant"):
++        answer = st.write_stream(stream_answer(prompt, df))
++    st.session_state.messages.append({"role": "assistant", "content": answer})

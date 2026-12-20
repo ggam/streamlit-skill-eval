@@ -1,0 +1,95 @@
+{
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "variant": "no-skill",
+  "task": "add-feature-legacy",
+  "rep": 1,
+  "thinking": "high",
+  "exit_code": 0,
+  "elapsed_s": 34.6,
+  "metrics": {
+    "requests": 7,
+    "tool_calls": 7,
+    "tool_counts": {
+      "bash": 5,
+      "read": 1,
+      "edit": 1
+    },
+    "total_tokens": 28382,
+    "prompt_tokens_total": 25285,
+    "output_tokens_total": 3097,
+    "peak_context": 5930,
+    "context_before_first_edit": 3144,
+    "skill_loaded": false,
+    "references_read": [],
+    "docs_lookups": [],
+    "references_before_first_edit": [],
+    "edited": true,
+    "failed_tool_calls": 0,
+    "failed_edits": 0,
+    "repeated_reads": 0,
+    "docs_not_found": 0,
+    "verified_in_runtime": true,
+    "compactions": 0,
+    "stop_reason": "stop"
+  },
+  "checks": [
+    {
+      "name": "app_runs",
+      "kind": "functional",
+      "passed": true,
+      "detail": "",
+      "max_options": 5
+    },
+    {
+      "name": "ty_check",
+      "kind": "guidance",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "pick_several_categories",
+      "kind": "functional",
+      "passed": true,
+      "detail": "",
+      "runtime": true
+    },
+    {
+      "name": "category_chart_shown",
+      "kind": "functional",
+      "passed": true,
+      "detail": "",
+      "runtime": true
+    },
+    {
+      "name": "download_rows",
+      "kind": "functional",
+      "passed": true,
+      "detail": "",
+      "runtime": true
+    },
+    {
+      "name": "no_new_use_container_width",
+      "kind": "guidance",
+      "passed": false,
+      "detail": "5 matches, fixture has 3"
+    },
+    {
+      "name": "pills_or_segmented_for_categories",
+      "kind": "guidance",
+      "passed": false,
+      "detail": ""
+    },
+    {
+      "name": "echarts_for_new_chart",
+      "kind": "guidance",
+      "passed": false,
+      "detail": ""
+    },
+    {
+      "name": "chart_alt_text",
+      "kind": "guidance",
+      "passed": false,
+      "detail": "1 calls, missing on lines [44]"
+    }
+  ]
+}

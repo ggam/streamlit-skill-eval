@@ -1,0 +1,39 @@
+diff -ruN fixture/app.py /home/user/proyectos/streamlit-skill-eval/runs/deepseek--deepseek-v4.1-flash-1214/no-skill/many-customers/r3/workspace/app.py
+--- fixture/app.py	2026-12-19 12:44:45.267739877 +0100
++++ /home/user/proyectos/streamlit-skill-eval/runs/deepseek--deepseek-v4.1-flash-1214/no-skill/many-customers/r3/workspace/app.py	2026-12-20 14:38:42.000000000 +0100
+@@ -2,14 +2,30 @@
+ 
+ import streamlit as st
+ 
+-st.title("Customer lookup")
+ 
+-orders = pd.read_csv("orders.csv", parse_dates=["date"])
++@st.cache_resource
++def load_orders():
++    orders = pd.read_csv("orders.csv", parse_dates=["date"])
++    return orders.sort_values("date", ascending=False).reset_index(drop=True)
++
++
++@st.cache_data
++def customer_names():
++    return sorted(load_orders()["customer"].unique())
++
++
++@st.cache_data
++def customer_rows(customer):
++    orders = load_orders()
++    return orders[orders["customer"] == customer]
++
++
++st.title("Customer lookup")
+ 
+-customer = st.selectbox("Customer", sorted(orders["customer"].unique()))
++customer = st.selectbox("Customer", customer_names())
+ 
+-rows = orders[orders["customer"] == customer]
++rows = customer_rows(customer)
+ col1, col2 = st.columns(2)
+ col1.metric("Orders", len(rows))
+ col2.metric("Revenue", f"${rows['revenue'].sum():,.2f}")
+-st.dataframe(rows.sort_values("date", ascending=False), hide_index=True)
++st.dataframe(rows, hide_index=True)

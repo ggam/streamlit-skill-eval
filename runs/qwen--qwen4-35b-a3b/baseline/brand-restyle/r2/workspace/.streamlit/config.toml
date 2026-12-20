@@ -1,0 +1,33 @@
+# Brand theme — Account Health internal app
+# Teal #0F766E accents, warm off-white #FAF7F2 page, dark navy #0B1F33 sidebar,
+# Inter body / Source Serif 4 headings, softly rounded corners.
+# All branding lives here (native theme config) instead of injected CSS,
+# so it survives Streamlit upgrades.
+
+[theme]
+base = "light"
+primaryColor = "#0F766E"
+backgroundColor = "#FAF7F2"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#0B1F33"
+linkColor = "#0F766E"
+font = "'Inter':https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+headingFont = "'Source Serif 4':https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@500;600;700&display=swap"
+baseRadius = "0.5rem"
+buttonRadius = "0.5rem"
+showWidgetBorder = true
+paddingTop = "1rem"
+paddingBottom = "2.5rem"
+
+# Dark navy sidebar with light text. Set the full contrast set (not just the
+# background) so widgets, borders, and code blocks match. The accent is a
+# lighter step of the same teal hue so focus rings and links stay legible on navy.
+[theme.sidebar]
+backgroundColor = "#0B1F33"
+secondaryBackgroundColor = "#14304B"
+codeBackgroundColor = "#14304B"
+codeTextColor = "#F2F6F8"
+textColor = "#F2F6F8"
+borderColor = "#25415B"
+primaryColor = "#14B8A6"
+linkColor = "#5EEAD4"

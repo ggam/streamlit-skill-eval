@@ -1,0 +1,163 @@
+diff -ruN fixture/app.py /home/user/proyectos/streamlit-skill-eval/runs/qwen--qwen4-35b-a3b/baseline/brand-restyle/r3/workspace/app.py
+--- fixture/app.py	2026-12-20 13:29:00.782782728 +0100
++++ /home/user/proyectos/streamlit-skill-eval/runs/qwen--qwen4-35b-a3b/baseline/brand-restyle/r3/workspace/app.py	2026-12-20 14:18:57.000000000 +0100
+@@ -3,31 +3,10 @@
+ 
+ import streamlit as st
+ 
+-st.set_page_config(page_title="Account Health", layout="wide")
+-
+-st.markdown(
+-    """
+-    <style>
+-    @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+-    html, body, [class*="css"] { font-family: 'Roboto', sans-serif; }
+-    .block-container { padding-top: 1rem; padding-bottom: 0rem; }
+-    [data-testid="stSidebar"] { background-color: #1a2b4c; }
+-    [data-testid="stSidebar"] * { color: #ffffff !important; }
+-    h1 { color: #1a2b4c; font-weight: 700; }
+-    .stButton > button {
+-        background-color: #e67e22; color: white; border-radius: 0px; border: none;
+-    }
+-    .kpi-card {
+-        background: white; border: 1px solid #ddd; border-radius: 0px;
+-        padding: 16px; box-shadow: 2px 2px 6px rgba(0,0,0,0.15);
+-    }
+-    .kpi-label { font-size: 13px; color: #666; text-transform: uppercase; }
+-    .kpi-value { font-size: 28px; font-weight: 700; color: #1a2b4c; }
+-    .kpi-delta-up { color: green; font-size: 13px; }
+-    .kpi-delta-down { color: red; font-size: 13px; }
+-    </style>
+-    """,
+-    unsafe_allow_html=True,
++st.set_page_config(
++    page_title="Account health dashboard",
++    page_icon=":material/monitoring:",
++    layout="wide",
+ )
+ 
+ rng = np.random.default_rng(7)
+@@ -43,38 +22,42 @@
+ )
+ 
+ with st.sidebar:
+-    st.markdown("## 🏢 Account Health")
+-    region = st.selectbox("📍 Region", ["All", "North", "South", "East", "West"])
+-    st.markdown("---")
+-    st.markdown("Data refreshed daily at 6:00.")
++    st.markdown("### :material/apartment: Account health")
++    region = st.segmented_control(
++        "Region", ["All", "North", "South", "East", "West"], default="All"
++    )
++    st.caption("Data refreshed daily at 6:00.")
+ 
+-view = accounts if region == "All" else accounts[accounts["region"] == region]
++view = accounts if region in (None, "All") else accounts[accounts["region"] == region]
+ revenue = pd.DataFrame(
+     {"month": months, "revenue": (rng.normal(1.0, 0.08, 11).cumsum() + 20) * 10000}
+ ).set_index("month")
+ 
+-st.title("📊 Customer Account Health Dashboard")
++st.title("Customer account health dashboard", icon=":material/monitoring:")
+ 
+ cards = [
+-    ("Total ARR", f"${view['arr'].sum():,.0f}", "+8.2% vs last quarter", True),
+-    ("Accounts", f"{len(view)}", "+2 new this month", True),
+-    ("Average Health", f"{view['health'].mean():.0f}", "-3 pts vs last month", False),
++    ("Total ARR", f"${view['arr'].sum():,.0f}", "+8.2% vs last quarter"),
++    ("Accounts", f"{len(view)}", "+2 new this month"),
++    ("Average health", f"{view['health'].mean():.0f}", "-3 pts vs last month"),
+ ]
+-for column, (label, value, delta, up) in zip(st.columns(3), cards):
+-    column.markdown(
+-        f"""<div class="kpi-card">
+-        <div class="kpi-label">{label}</div>
+-        <div class="kpi-value">{value}</div>
+-        <div class="{'kpi-delta-up' if up else 'kpi-delta-down'}">{delta}</div>
+-        </div>""",
+-        unsafe_allow_html=True,
+-    )
+-
+-st.markdown("### Monthly Recurring Revenue")
+-st.line_chart(revenue)
++for column, (label, value, delta) in zip(st.columns(3), cards):
++    with column, st.container(border=True):
++        st.metric(label, value, delta=delta)
++
++st.subheader("Monthly recurring revenue", icon=":material/show_chart:")
++st.line_chart(
++    revenue,
++    x_label="Month",
++    y_label="Revenue (USD)",
++    alt="Monthly recurring revenue climbing steadily across 2026",
++)
+ 
+-st.markdown("### Accounts Up For Renewal")
+-st.dataframe(view.sort_values("renewal"), hide_index=True)
++st.subheader("Accounts up for renewal", icon=":material/event:")
++st.dataframe(
++    view.sort_values("renewal"),
++    hide_index=True,
++    alt="Accounts ordered by upcoming renewal date",
++)
+ 
+-if st.button("Export Report", type="primary"):
+-    st.success("Report exported!")
++if st.button("Export report", type="primary", icon=":material/download:"):
++    st.success("Report exported!")
+\ No newline at end of file
+diff -ruN fixture/.streamlit/config.toml /home/user/proyectos/streamlit-skill-eval/runs/qwen--qwen4-35b-a3b/baseline/brand-restyle/r3/workspace/.streamlit/config.toml
+--- fixture/.streamlit/config.toml	1970-01-01 01:00:00.000000000 +0100
++++ /home/user/proyectos/streamlit-skill-eval/runs/qwen--qwen4-35b-a3b/baseline/brand-restyle/r3/workspace/.streamlit/config.toml	2026-12-20 14:19:26.000000000 +0100
+@@ -0,0 +1,50 @@
++# Brand theme — configured natively so it survives Streamlit upgrades.
++# See: https://docs.streamlit.io/develop/api-reference/configuration/config.toml
++
++[theme]
++base = "light"
++
++# Brand palette
++primaryColor = "#0F766E"                # Teal: buttons, links, active elements
++backgroundColor = "#FAF7F2"             # Warm off-white page
++secondaryBackgroundColor = "#F1ECE2"    # Slightly deeper warm tone for cards/widgets
++textColor = "#0B1F33"                   # Dark navy body text (strong contrast on the warm background)
++borderColor = "#E5DED2"
++linkColor = "#0F766E"
++
++# Typography: Inter for body, Source Serif 4 for headings
++font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
++headingFont = "'Source Serif 4':https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap"
++headingFontWeights = [700, 600, 600, 500, 500, 500]
++
++# Softly rounded corners
++baseRadius = "10px"
++buttonRadius = "10px"
++
++# Page padding (native option; replaces .block-container CSS)
++paddingTop = "1rem"
++paddingBottom = "2rem"
++
++# Charts: teal-first categorical palette
++chartCategoricalColors = [
++    "#0F766E", "#B45309", "#1D4ED8", "#BE123C", "#7C3AED", "#0369A1", "#4D7C0F",
++]
++
++# Dataframe chrome to match the brand
++dataframeHeaderBackgroundColor = "#0B1F33"
++dataframeHeaderTextColor = "#F4F8FB"
++
++# Compact, bold KPI values
++metricValueFontSize = "2rem"
++metricValueFontWeight = 600
++
++# Dark navy sidebar with a full contrast set (background + text + borders + accents)
++[theme.sidebar]
++backgroundColor = "#0B1F33"
++secondaryBackgroundColor = "#16324E"
++codeBackgroundColor = "#16324E"
++codeTextColor = "#E7EDF4"
++textColor = "#E7EDF4"
++borderColor = "#2B4A67"
++primaryColor = "#0F766E"
++linkColor = "#5EEAD4"
+\ No newline at end of file

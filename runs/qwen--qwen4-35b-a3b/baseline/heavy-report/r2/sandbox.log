@@ -1,0 +1,35 @@
+## create: exit 0
+
+Created sandbox: sse-5182f1a05780
+
+  [0.0s] Requesting compute...
+
+## upload skill: exit 0
+Uploading /tmp/skill-eval-8869bl1y/stage/skill -> sandbox:/tmp
+✓ Upload complete: /tmp/skill
+
+## upload pi-agent: exit 0
+Uploading /tmp/skill-eval-8869bl1y/stage/pi-agent -> sandbox:/tmp
+✓ Upload complete: /tmp/pi-agent
+
+## upload prompt.md: exit 0
+Uploading /tmp/skill-eval-8869bl1y/stage/prompt.md -> sandbox:/tmp
+✓ Upload complete: /tmp/prompt.md
+
+## upload fixture: exit 0
+Uploading /tmp/skill-eval-8869bl1y/stage/fixture -> sandbox:/tmp
+✓ Upload complete: /tmp/fixture
+
+## move fixture: exit 0
+
+## pi: exit 0
+--- end of pi output:
+\"format\":\"unknown\",\"index\":0}]"},{"type":"text","text":"Done. `app.py` alone changed — `analytics.py` has a zero-line diff, untouched.\n\n## Why it hung\n\nStreamlit reruns the whole script on every interaction, and the old `app.py` paid full price each time: `read_orders()` (1.5 s) plus — because plain tabs and expanders execute *all* their bodies even when hidden — `forecast()` (1 s) and `segment_customers()` (1 s) on every single click. ~3.5 s of dead waiting per interaction.\n\n## The fix (three structural moves, all in `app.py`)\n\n1. **Cached wrappers** — `load_orders`, `get_forecast`, and `get_segments` wrap the analytics calls in `st.cache_data`. Each expensive function now runs at most once per distinct input: the order history once per server lifetime, forecasts/segments once per filter combination. Revisiting filters or clicking around is instant.\n2. **Only render what's visible** — the tabs use `on_change=\"rerun\"` with `.open` guards, and the \"All orders\" expander does the same. Hidden sections are never computed nor sent to the browser; the 58,864-row table only exists while the expander is open.\n3. **Fragment-isolated side interactions** — the download button and notes box live in `@st.fragment` functions: typing a note no longer rebuilds the report at all (~0.05–0.09 s), and the CSV is built lazily only when the button is clicked instead of on every rerun.\n\nEverything is kept: filters, KPIs, forecast chart, segments, product pivot, full order list, download, notes — plus accessible `alt=` text on charts/tables.\n\n## Verified against the real runtime (agent API + AppTest)\n\n| Interaction | Before | After |\n|---|---|---|\n| First load | ~3.5 s | ~4 s once (then cached across sessions/restarts) |\n| Any idle click / rerun | ~3.5 s | **0.06–0.12 s** |\n| Notes typing (blur) | ~3.5 s | **~0.07 s**, note persists |\n| Switch tab / revisit filters | ~3.5 s | ~1 s the *first* time for a new filter combo (labeled spinner during the unavoidable model run), then instant |\n\nKPIs update correctly under filters ($102.1M → $5.7M revenue for Category=Software, etc.), zero exceptions and a completely clean server console across ~25 interactions. `ty check` and `ruff check` pass.\n\nYour instance isn't currently running — to see it: `streamlit run app.py` from `/workspace` (only the first visit pays the one-time load; everything after is snappy). Want me to start it for you?"}],"api":"openai-completions","provider":"openrouter","model":"qwen/qwen4-35b-a3b","usage":{"input":726,"output":676,"cacheRead":54144,"cacheWrite":0,"reasoning":51,"totalTokens":55546,"cost":{"input":0.000017424,"output":0.000097344,"cacheRead":0.0000649728,"cacheWrite":0,"total":0.000449352,"totalFromProvider":true}},"stopReason":"stop","timestamp":1797772621434,"responseId":"gen-1797772621-TRNZKUtNmprNXD21BOVf","rawStopReason":"stop","durationMs":3090,"thinkingLevel":"high"}],"willRetry":false}
+{"type":"agent_settled","aborted":false}
+
+## copy session: exit 0
+
+## download /workspace: exit 0
+Downloading sandbox:/workspace -> /home/user/proyectos/streamlit-skill-eval/runs/qwen--qwen4-35b-a3b/baseline/heavy-report/r2/workspace
+✓ Download complete
+

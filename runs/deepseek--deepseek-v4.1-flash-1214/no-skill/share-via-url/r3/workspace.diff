@@ -1,0 +1,31 @@
+diff -ruN fixture/app.py /home/user/proyectos/streamlit-skill-eval/runs/deepseek--deepseek-v4.1-flash-1214/no-skill/share-via-url/r3/workspace/app.py
+--- fixture/app.py	2026-12-20 14:00:35.252320002 +0100
++++ /home/user/proyectos/streamlit-skill-eval/runs/deepseek--deepseek-v4.1-flash-1214/no-skill/share-via-url/r3/workspace/app.py	2026-12-20 14:38:05.000000000 +0100
+@@ -6,7 +6,26 @@
+ 
+ df = pd.read_csv("sales.csv", parse_dates=["date"])
+ 
+-region = st.radio("Region", ["All", "North", "South", "East", "West"], horizontal=True)
++regions = ["All", "North", "South", "East", "West"]
++
++# Restore the selected region from the page URL (e.g. ?region=North).
++url_region = st.query_params.get("region", "All")
++if url_region not in regions:
++    url_region = "All"
++
++
++def _sync_region_to_url():
++    st.query_params["region"] = st.session_state.region
++
++
++region = st.radio(
++    "Region",
++    regions,
++    index=regions.index(url_region),
++    horizontal=True,
++    key="region",
++    on_change=_sync_region_to_url,
++)
+ if region != "All":
+     df = df[df["region"] == region]
+ 

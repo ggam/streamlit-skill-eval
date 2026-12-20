@@ -1,0 +1,37 @@
+diff -ruN fixture/app.py /home/user/proyectos/streamlit-skill-eval/runs/qwen--qwen4-35b-a3b/no-skill/chat-over-data/r2/workspace/app.py
+--- fixture/app.py	2026-12-20 14:00:35.251868572 +0100
++++ /home/user/proyectos/streamlit-skill-eval/runs/qwen--qwen4-35b-a3b/no-skill/chat-over-data/r2/workspace/app.py	2026-12-20 14:07:55.000000000 +0100
+@@ -2,6 +2,8 @@
+ 
+ import streamlit as st
+ 
++from fake_llm import stream_answer
++
+ st.title("📊 Sales Overview Dashboard")
+ 
+ df = pd.read_csv("sales.csv", parse_dates=["date"])
+@@ -21,3 +23,24 @@
+ 
+ if st.button("Show Raw Data", use_container_width=True):
+     st.dataframe(df, use_container_width=True)
++
++st.divider()
++st.subheader("💬 Ask about the sales data")
++
++# Keep chat history across reruns
++st.session_state.setdefault("messages", [])
++
++# Render previous messages
++for role, content in st.session_state["messages"]:
++    with st.chat_message(role):
++        st.write(content)
++
++# New user question
++if question := st.chat_input("e.g. Which region sells the most?"):
++    with st.chat_message("user"):
++        st.write(question)
++
++    with st.chat_message("assistant"):
++        answer = st.write_stream(stream_answer(question, df))
++
++    st.session_state["messages"] += [("user", question), ("assistant", answer)]

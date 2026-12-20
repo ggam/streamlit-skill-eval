@@ -1,0 +1,217 @@
+model,task,variant,rep,exit,minutes,requests,total_tokens,functional_passed,guidance_passed,failed_checks,verified_in_runtime
+deepseek/deepseek-v4.1-flash-1214,add-feature-legacy,baseline,1,0,1.2,19,706330,4/4,4/5,echarts_for_new_chart,True
+deepseek/deepseek-v4.1-flash-1214,add-feature-legacy,baseline,2,0,0.8,10,273226,4/4,4/5,echarts_for_new_chart,True
+deepseek/deepseek-v4.1-flash-1214,add-feature-legacy,baseline,3,0,0.8,10,262975,4/4,4/5,echarts_for_new_chart,True
+deepseek/deepseek-v4.1-flash-1214,add-feature-legacy,no-skill,1,0,0.6,7,28382,4/4,1/5,no_new_use_container_width pills_or_segmented_for_categories echarts_for_new_chart chart_alt_text,True
+deepseek/deepseek-v4.1-flash-1214,add-feature-legacy,no-skill,2,0,0.3,5,15285,4/4,1/5,no_new_use_container_width pills_or_segmented_for_categories echarts_for_new_chart chart_alt_text,False
+deepseek/deepseek-v4.1-flash-1214,add-feature-legacy,no-skill,3,0,0.4,6,18692,4/4,1/5,no_new_use_container_width pills_or_segmented_for_categories echarts_for_new_chart chart_alt_text,False
+deepseek/deepseek-v4.1-flash-1214,add-feature-legacy,scripts-only,1,0,0.6,9,46779,4/4,3/5,pills_or_segmented_for_categories echarts_for_new_chart,True
+deepseek/deepseek-v4.1-flash-1214,add-feature-legacy,scripts-only,2,0,0.8,10,66777,4/4,3/5,pills_or_segmented_for_categories echarts_for_new_chart,True
+deepseek/deepseek-v4.1-flash-1214,add-feature-legacy,scripts-only,3,0,1.1,14,145380,4/4,4/5,echarts_for_new_chart,True
+deepseek/deepseek-v4.1-flash-1214,auto-refresh,baseline,1,0,0.6,8,109478,2/2,4/4,,True
+deepseek/deepseek-v4.1-flash-1214,auto-refresh,baseline,2,0,0.7,8,137571,2/2,4/4,,True
+deepseek/deepseek-v4.1-flash-1214,auto-refresh,baseline,3,0,0.6,7,111184,2/2,4/4,,True
+deepseek/deepseek-v4.1-flash-1214,auto-refresh,no-skill,1,0,0.3,4,11391,2/2,4/4,,False
+deepseek/deepseek-v4.1-flash-1214,auto-refresh,no-skill,2,0,0.4,6,17722,2/2,4/4,,False
+deepseek/deepseek-v4.1-flash-1214,auto-refresh,no-skill,3,0,0.3,4,12984,2/2,4/4,,False
+deepseek/deepseek-v4.1-flash-1214,auto-refresh,scripts-only,1,0,0.8,13,94534,2/2,4/4,,True
+deepseek/deepseek-v4.1-flash-1214,auto-refresh,scripts-only,2,0,0.6,8,39091,2/2,4/4,,True
+deepseek/deepseek-v4.1-flash-1214,auto-refresh,scripts-only,3,0,0.4,7,27469,2/2,4/4,,True
+deepseek/deepseek-v4.1-flash-1214,bi-dashboard,baseline,1,0,4.6,19,1271295,7/7,10/11,card_header_actions,True
+deepseek/deepseek-v4.1-flash-1214,bi-dashboard,baseline,2,0,2.3,17,1090025,7/7,11/11,,True
+deepseek/deepseek-v4.1-flash-1214,bi-dashboard,baseline,3,0,5.0,26,2192288,7/7,10/11,chart_alt_text,True
+deepseek/deepseek-v4.1-flash-1214,bi-dashboard,baseline-scripts,1,0,2.6,21,1242026,7/7,11/11,,True
+deepseek/deepseek-v4.1-flash-1214,bi-dashboard,baseline-scripts,2,0,3.1,15,575718,7/7,9/11,card_header_actions chart_alt_text,True
+deepseek/deepseek-v4.1-flash-1214,bi-dashboard,baseline-scripts,3,0,2.8,13,830242,7/7,10/11,chart_alt_text,True
+deepseek/deepseek-v4.1-flash-1214,brand-restyle,baseline,1,0,1.4,19,645854,8/8,9/9,,True
+deepseek/deepseek-v4.1-flash-1214,brand-restyle,baseline,2,0,2.2,26,1181973,8/8,9/9,,True
+deepseek/deepseek-v4.1-flash-1214,brand-restyle,baseline,3,0,2.1,24,1266114,8/8,9/9,,True
+deepseek/deepseek-v4.1-flash-1214,brand-restyle,baseline-scripts,1,0,1.2,13,432084,8/8,9/9,,True
+deepseek/deepseek-v4.1-flash-1214,brand-restyle,baseline-scripts,2,0,1.1,11,295913,8/8,9/9,,True
+deepseek/deepseek-v4.1-flash-1214,brand-restyle,baseline-scripts,3,0,1.7,12,484194,8/8,9/9,,True
+deepseek/deepseek-v4.1-flash-1214,catalog-editor,baseline,1,0,1.3,10,341241,8/8,7/7,,True
+deepseek/deepseek-v4.1-flash-1214,catalog-editor,baseline,2,0,1.1,9,215048,8/8,7/7,,True
+deepseek/deepseek-v4.1-flash-1214,catalog-editor,baseline,3,0,1.6,14,450501,8/8,7/7,,True
+deepseek/deepseek-v4.1-flash-1214,catalog-editor,baseline-scripts,1,0,1.2,8,269047,8/8,7/7,,True
+deepseek/deepseek-v4.1-flash-1214,catalog-editor,baseline-scripts,2,0,1.3,9,187478,8/8,6/7,price_limit_in_column_config,True
+deepseek/deepseek-v4.1-flash-1214,catalog-editor,baseline-scripts,3,0,1.7,9,282725,8/8,7/7,,True
+deepseek/deepseek-v4.1-flash-1214,chat-over-data,baseline,1,0,0.7,11,183450,3/3,4/4,,True
+deepseek/deepseek-v4.1-flash-1214,chat-over-data,baseline,2,0,0.5,8,115024,3/3,4/4,,True
+deepseek/deepseek-v4.1-flash-1214,chat-over-data,baseline,3,0,0.7,10,163410,3/3,4/4,,True
+deepseek/deepseek-v4.1-flash-1214,chat-over-data,no-skill,1,0,0.3,5,14825,3/3,4/4,,False
+deepseek/deepseek-v4.1-flash-1214,chat-over-data,no-skill,2,0,0.3,4,13843,3/3,4/4,,False
+deepseek/deepseek-v4.1-flash-1214,chat-over-data,no-skill,3,0,0.3,4,11679,3/3,4/4,,False
+deepseek/deepseek-v4.1-flash-1214,chat-over-data,scripts-only,1,0,0.5,5,25193,3/3,4/4,,True
+deepseek/deepseek-v4.1-flash-1214,chat-over-data,scripts-only,2,0,0.4,7,31017,3/3,4/4,,True
+deepseek/deepseek-v4.1-flash-1214,chat-over-data,scripts-only,3,0,0.4,5,21060,3/3,4/4,,True
+deepseek/deepseek-v4.1-flash-1214,heavy-report,baseline,1,0,1.6,12,238470,6/7,3/5,filter_change_fast lazy_sections skeletons_for_slow_elements,True
+deepseek/deepseek-v4.1-flash-1214,heavy-report,baseline,2,0,1.7,16,486457,7/7,4/5,skeletons_for_slow_elements,True
+deepseek/deepseek-v4.1-flash-1214,heavy-report,baseline,3,0,1.0,11,278639,7/7,3/5,cache_with_limit skeletons_for_slow_elements,True
+deepseek/deepseek-v4.1-flash-1214,heavy-report,baseline-scripts,1,0,1.7,9,184728,7/7,4/5,skeletons_for_slow_elements,True
+deepseek/deepseek-v4.1-flash-1214,heavy-report,baseline-scripts,2,0,2.5,18,547375,7/7,3/5,lazy_sections skeletons_for_slow_elements,True
+deepseek/deepseek-v4.1-flash-1214,heavy-report,baseline-scripts,3,0,1.7,9,165161,7/7,4/5,skeletons_for_slow_elements,True
+deepseek/deepseek-v4.1-flash-1214,legacy-multipage,baseline,1,0,2.4,25,1888218,8/8,12/12,,True
+deepseek/deepseek-v4.1-flash-1214,legacy-multipage,baseline,2,0,2.6,28,1813163,8/8,12/12,,True
+deepseek/deepseek-v4.1-flash-1214,legacy-multipage,baseline,3,0,3.9,26,2178382,7/8,12/12,currency_setting_reaches_sales,True
+deepseek/deepseek-v4.1-flash-1214,legacy-multipage,baseline-scripts,1,0,2.2,19,1315772,8/8,12/12,,True
+deepseek/deepseek-v4.1-flash-1214,legacy-multipage,baseline-scripts,2,0,3.2,45,3455201,8/8,12/12,,True
+deepseek/deepseek-v4.1-flash-1214,legacy-multipage,baseline-scripts,3,0,2.7,19,1654634,8/8,12/12,,True
+deepseek/deepseek-v4.1-flash-1214,lost-items,baseline,1,0,0.3,6,52230,3/3,1/1,,True
+deepseek/deepseek-v4.1-flash-1214,lost-items,baseline,2,0,0.7,9,126413,3/3,1/1,,True
+deepseek/deepseek-v4.1-flash-1214,lost-items,baseline,3,0,0.5,9,149405,3/3,1/1,,True
+deepseek/deepseek-v4.1-flash-1214,lost-items,no-skill,1,0,0.2,4,8420,0/3,0/1,app_runs ty_check items_kept_after_adding items_kept_after_toggle,False
+deepseek/deepseek-v4.1-flash-1214,lost-items,no-skill,2,0,0.3,3,6122,0/3,0/1,app_runs ty_check items_kept_after_adding items_kept_after_toggle,False
+deepseek/deepseek-v4.1-flash-1214,lost-items,no-skill,3,0,0.2,3,5848,0/3,0/1,app_runs ty_check items_kept_after_adding items_kept_after_toggle,False
+deepseek/deepseek-v4.1-flash-1214,lost-items,scripts-only,1,0,0.3,7,25096,3/3,1/1,,True
+deepseek/deepseek-v4.1-flash-1214,lost-items,scripts-only,2,0,0.5,7,26491,3/3,1/1,,True
+deepseek/deepseek-v4.1-flash-1214,lost-items,scripts-only,3,0,0.2,6,21993,3/3,1/1,,True
+deepseek/deepseek-v4.1-flash-1214,many-customers,baseline,1,0,0.8,12,226101,2/2,2/2,,True
+deepseek/deepseek-v4.1-flash-1214,many-customers,baseline,2,0,0.9,10,183758,2/2,2/2,,True
+deepseek/deepseek-v4.1-flash-1214,many-customers,baseline,3,0,0.7,10,177128,2/2,2/2,,True
+deepseek/deepseek-v4.1-flash-1214,many-customers,no-skill,1,0,0.9,10,58539,2/2,2/2,,True
+deepseek/deepseek-v4.1-flash-1214,many-customers,no-skill,2,0,0.4,6,16770,1/2,2/2,max_widget_options,False
+deepseek/deepseek-v4.1-flash-1214,many-customers,no-skill,3,0,0.4,8,28084,1/2,2/2,max_widget_options,False
+deepseek/deepseek-v4.1-flash-1214,many-customers,scripts-only,1,0,0.7,10,51753,1/2,2/2,max_widget_options,True
+deepseek/deepseek-v4.1-flash-1214,many-customers,scripts-only,2,0,0.9,9,61285,2/2,2/2,,True
+deepseek/deepseek-v4.1-flash-1214,many-customers,scripts-only,3,0,0.9,11,79664,1/2,2/2,max_widget_options,True
+deepseek/deepseek-v4.1-flash-1214,nested-button,baseline,1,0,0.3,4,12263,2/2,1/1,,False
+deepseek/deepseek-v4.1-flash-1214,nested-button,baseline,2,0,0.7,10,138214,2/2,1/1,,True
+deepseek/deepseek-v4.1-flash-1214,nested-button,baseline,3,0,0.4,6,54219,2/2,1/1,,True
+deepseek/deepseek-v4.1-flash-1214,nested-button,no-skill,1,0,0.3,4,9607,2/2,1/1,,False
+deepseek/deepseek-v4.1-flash-1214,nested-button,no-skill,2,0,0.4,4,10292,2/2,1/1,,False
+deepseek/deepseek-v4.1-flash-1214,nested-button,no-skill,3,0,0.4,5,14151,2/2,1/1,,True
+deepseek/deepseek-v4.1-flash-1214,nested-button,scripts-only,1,0,0.4,7,29481,2/2,1/1,,True
+deepseek/deepseek-v4.1-flash-1214,nested-button,scripts-only,2,0,0.4,4,15009,2/2,1/1,,False
+deepseek/deepseek-v4.1-flash-1214,nested-button,scripts-only,3,0,0.4,6,22164,2/2,1/1,,True
+deepseek/deepseek-v4.1-flash-1214,new-app-from-csv,baseline,1,0,6.3,42,4399940,5/5,7/7,,True
+deepseek/deepseek-v4.1-flash-1214,new-app-from-csv,baseline,2,0,7.0,45,4815670,5/5,7/7,,True
+deepseek/deepseek-v4.1-flash-1214,new-app-from-csv,baseline,3,0,2.9,20,1295439,5/5,7/7,,True
+deepseek/deepseek-v4.1-flash-1214,new-app-from-csv,no-skill,1,0,0.8,11,71029,5/5,4/7,ty_check echarts_for_charts chart_alt_text,True
+deepseek/deepseek-v4.1-flash-1214,new-app-from-csv,no-skill,2,0,1.1,10,68885,5/5,3/7,ty_check echarts_for_charts chart_alt_text no_horizontal_radio,True
+deepseek/deepseek-v4.1-flash-1214,new-app-from-csv,no-skill,3,0,1.1,11,81426,5/5,3/7,ty_check echarts_for_charts chart_alt_text no_horizontal_radio,True
+deepseek/deepseek-v4.1-flash-1214,new-app-from-csv,scripts-only,1,0,2.8,28,587741,5/5,7/7,,True
+deepseek/deepseek-v4.1-flash-1214,new-app-from-csv,scripts-only,2,0,7.2,44,3039913,5/5,7/7,,True
+deepseek/deepseek-v4.1-flash-1214,new-app-from-csv,scripts-only,3,0,2.5,18,286586,5/5,7/7,,True
+deepseek/deepseek-v4.1-flash-1214,share-via-url,baseline,1,0,0.4,7,87759,2/2,2/2,,True
+deepseek/deepseek-v4.1-flash-1214,share-via-url,baseline,2,0,0.6,7,88638,2/2,2/2,,True
+deepseek/deepseek-v4.1-flash-1214,share-via-url,baseline,3,0,0.6,10,131572,2/2,2/2,,True
+deepseek/deepseek-v4.1-flash-1214,share-via-url,no-skill,1,0,0.4,4,11367,2/2,1/2,url_sync_with_bind,True
+deepseek/deepseek-v4.1-flash-1214,share-via-url,no-skill,2,0,0.6,6,18387,2/2,1/2,url_sync_with_bind,True
+deepseek/deepseek-v4.1-flash-1214,share-via-url,no-skill,3,0,0.3,4,10137,2/2,1/2,url_sync_with_bind,False
+deepseek/deepseek-v4.1-flash-1214,share-via-url,scripts-only,1,0,0.6,8,88701,2/2,2/2,,True
+deepseek/deepseek-v4.1-flash-1214,share-via-url,scripts-only,2,0,1.2,11,81479,2/2,2/2,,True
+deepseek/deepseek-v4.1-flash-1214,share-via-url,scripts-only,3,0,0.4,6,21151,2/2,1/2,url_sync_with_bind,True
+deepseek/deepseek-v4.1-flash-1214,support-chat,baseline,1,0,1.6,18,623437,8/8,7/7,,True
+deepseek/deepseek-v4.1-flash-1214,support-chat,baseline,2,0,2.4,26,992391,8/8,7/7,,True
+deepseek/deepseek-v4.1-flash-1214,support-chat,baseline,3,0,2.1,26,966939,8/8,7/7,,True
+deepseek/deepseek-v4.1-flash-1214,support-chat,baseline-scripts,1,0,1.4,12,306785,8/8,7/7,,True
+deepseek/deepseek-v4.1-flash-1214,support-chat,baseline-scripts,2,0,1.6,10,220624,8/8,7/7,,True
+deepseek/deepseek-v4.1-flash-1214,support-chat,baseline-scripts,3,0,1.4,11,325334,8/8,7/7,,True
+qwen/qwen4-35b-a3b,add-feature-legacy,baseline,1,0,0.5,8,79032,4/4,3/5,echarts_for_new_chart chart_alt_text,True
+qwen/qwen4-35b-a3b,add-feature-legacy,baseline,2,0,1.0,21,563720,4/4,4/5,echarts_for_new_chart,True
+qwen/qwen4-35b-a3b,add-feature-legacy,baseline,3,0,0.5,10,138598,4/4,3/5,echarts_for_new_chart chart_alt_text,True
+qwen/qwen4-35b-a3b,add-feature-legacy,no-skill,1,0,0.4,5,22042,4/4,1/5,no_new_use_container_width pills_or_segmented_for_categories echarts_for_new_chart chart_alt_text,False
+qwen/qwen4-35b-a3b,add-feature-legacy,no-skill,2,0,0.5,10,47059,4/4,1/5,no_new_use_container_width pills_or_segmented_for_categories echarts_for_new_chart chart_alt_text,False
+qwen/qwen4-35b-a3b,add-feature-legacy,no-skill,3,0,0.4,5,12518,4/4,1/5,no_new_use_container_width pills_or_segmented_for_categories echarts_for_new_chart chart_alt_text,True
+qwen/qwen4-35b-a3b,add-feature-legacy,scripts-only,1,0,0.5,12,71503,4/4,3/5,pills_or_segmented_for_categories echarts_for_new_chart,True
+qwen/qwen4-35b-a3b,add-feature-legacy,scripts-only,2,0,0.7,15,97231,4/4,3/5,pills_or_segmented_for_categories echarts_for_new_chart,True
+qwen/qwen4-35b-a3b,add-feature-legacy,scripts-only,3,0,1.1,19,217408,4/4,4/5,pills_or_segmented_for_categories,True
+qwen/qwen4-35b-a3b,auto-refresh,baseline,1,0,1.9,15,368766,2/2,4/4,,True
+qwen/qwen4-35b-a3b,auto-refresh,baseline,2,0,3.5,20,538262,2/2,4/4,,True
+qwen/qwen4-35b-a3b,auto-refresh,baseline,3,0,2.6,22,576611,2/2,4/4,,True
+qwen/qwen4-35b-a3b,auto-refresh,no-skill,1,0,0.3,5,13109,2/2,4/4,,False
+qwen/qwen4-35b-a3b,auto-refresh,no-skill,2,0,0.4,6,21835,2/2,4/4,,False
+qwen/qwen4-35b-a3b,auto-refresh,no-skill,3,0,0.5,7,24357,2/2,4/4,,True
+qwen/qwen4-35b-a3b,auto-refresh,scripts-only,1,0,0.4,8,44732,2/2,4/4,,True
+qwen/qwen4-35b-a3b,auto-refresh,scripts-only,2,0,0.4,7,29737,2/2,4/4,,True
+qwen/qwen4-35b-a3b,auto-refresh,scripts-only,3,0,0.4,6,27239,2/2,4/4,,True
+qwen/qwen4-35b-a3b,bi-dashboard,baseline,1,0,3.8,20,872538,7/7,11/11,,True
+qwen/qwen4-35b-a3b,bi-dashboard,baseline,2,0,1.7,30,1342080,7/7,10/11,chart_alt_text,True
+qwen/qwen4-35b-a3b,bi-dashboard,baseline,3,0,1.7,28,1360143,7/7,10/11,card_header_actions,True
+qwen/qwen4-35b-a3b,bi-dashboard,baseline-scripts,1,0,2.8,19,684038,7/7,11/11,,True
+qwen/qwen4-35b-a3b,bi-dashboard,baseline-scripts,2,0,1.2,11,372050,7/7,10/11,card_header_actions,True
+qwen/qwen4-35b-a3b,bi-dashboard,baseline-scripts,3,0,1.7,19,763733,7/7,10/11,chart_alt_text,True
+qwen/qwen4-35b-a3b,brand-restyle,baseline,1,0,0.8,15,427082,8/8,9/9,,True
+qwen/qwen4-35b-a3b,brand-restyle,baseline,2,0,1.1,15,492288,8/8,9/9,,True
+qwen/qwen4-35b-a3b,brand-restyle,baseline,3,0,1.9,29,931835,8/8,9/9,,True
+qwen/qwen4-35b-a3b,brand-restyle,baseline-scripts,1,0,0.7,8,151461,8/8,8/9,chart_alt_text,True
+qwen/qwen4-35b-a3b,brand-restyle,baseline-scripts,2,0,0.6,11,290186,8/8,9/9,,True
+qwen/qwen4-35b-a3b,brand-restyle,baseline-scripts,3,0,0.8,11,319412,8/8,9/9,,True
+qwen/qwen4-35b-a3b,catalog-editor,baseline,1,0,0.7,10,190905,8/8,7/7,,True
+qwen/qwen4-35b-a3b,catalog-editor,baseline,2,0,1.6,19,705205,8/8,6/7,price_limit_in_column_config,True
+qwen/qwen4-35b-a3b,catalog-editor,baseline,3,0,1.1,17,345509,8/8,6/7,price_limit_in_column_config,True
+qwen/qwen4-35b-a3b,catalog-editor,baseline-scripts,1,0,1.0,13,359532,8/8,6/7,price_limit_in_column_config,True
+qwen/qwen4-35b-a3b,catalog-editor,baseline-scripts,2,0,0.7,14,285540,8/8,6/7,price_limit_in_column_config,True
+qwen/qwen4-35b-a3b,catalog-editor,baseline-scripts,3,0,0.6,9,145330,8/8,6/7,price_limit_in_column_config,True
+qwen/qwen4-35b-a3b,chat-over-data,baseline,1,0,0.6,10,140132,3/3,4/4,,True
+qwen/qwen4-35b-a3b,chat-over-data,baseline,2,0,0.7,13,199337,3/3,4/4,,True
+qwen/qwen4-35b-a3b,chat-over-data,baseline,3,0,0.5,8,91328,3/3,4/4,,True
+qwen/qwen4-35b-a3b,chat-over-data,no-skill,1,0,1.7,9,85950,3/3,4/4,,True
+qwen/qwen4-35b-a3b,chat-over-data,no-skill,2,0,0.3,4,9898,3/3,4/4,,False
+qwen/qwen4-35b-a3b,chat-over-data,no-skill,3,0,0.2,4,10025,3/3,3/4,write_stream,False
+qwen/qwen4-35b-a3b,chat-over-data,scripts-only,1,0,0.3,6,22440,3/3,4/4,,True
+qwen/qwen4-35b-a3b,chat-over-data,scripts-only,2,0,0.3,7,29315,3/3,4/4,,True
+qwen/qwen4-35b-a3b,chat-over-data,scripts-only,3,0,0.3,7,33641,3/3,4/4,,True
+qwen/qwen4-35b-a3b,heavy-report,baseline,1,0,2.6,14,381194,7/7,5/5,,True
+qwen/qwen4-35b-a3b,heavy-report,baseline,2,0,2.3,26,993632,7/7,3/5,cache_with_limit skeletons_for_slow_elements,True
+qwen/qwen4-35b-a3b,heavy-report,baseline,3,0,1.1,16,365806,7/7,4/5,skeletons_for_slow_elements,True
+qwen/qwen4-35b-a3b,heavy-report,baseline-scripts,1,0,1.8,14,240251,7/7,4/5,skeletons_for_slow_elements,True
+qwen/qwen4-35b-a3b,heavy-report,baseline-scripts,2,0,1.6,13,282993,7/7,4/5,skeletons_for_slow_elements,True
+qwen/qwen4-35b-a3b,heavy-report,baseline-scripts,3,0,1.3,10,195083,7/7,4/5,skeletons_for_slow_elements,True
+qwen/qwen4-35b-a3b,legacy-multipage,baseline,1,0,2.2,34,1830687,8/8,12/12,,True
+qwen/qwen4-35b-a3b,legacy-multipage,baseline,2,0,2.7,36,2117928,8/8,11/12,currency_with_persist_state,True
+qwen/qwen4-35b-a3b,legacy-multipage,baseline,3,0,2.2,48,2727711,8/8,10/12,currency_with_persist_state no_custom_css,True
+qwen/qwen4-35b-a3b,legacy-multipage,baseline-scripts,1,0,4.0,24,1264464,8/8,11/12,no_custom_css,True
+qwen/qwen4-35b-a3b,legacy-multipage,baseline-scripts,2,0,2.0,21,1002474,8/8,11/12,no_custom_css,True
+qwen/qwen4-35b-a3b,legacy-multipage,baseline-scripts,3,0,1.8,36,1881152,8/8,10/12,currency_with_persist_state no_custom_css,True
+qwen/qwen4-35b-a3b,lost-items,baseline,1,0,0.8,13,178663,3/3,1/1,,True
+qwen/qwen4-35b-a3b,lost-items,baseline,2,0,0.7,17,293610,3/3,1/1,,True
+qwen/qwen4-35b-a3b,lost-items,baseline,3,0,1.2,20,325419,3/3,1/1,,True
+qwen/qwen4-35b-a3b,lost-items,no-skill,1,0,0.3,4,10096,0/3,0/1,app_runs ty_check items_kept_after_adding items_kept_after_toggle,False
+qwen/qwen4-35b-a3b,lost-items,no-skill,2,0,0.2,7,15350,0/3,0/1,app_runs ty_check items_kept_after_adding items_kept_after_toggle,False
+qwen/qwen4-35b-a3b,lost-items,no-skill,3,0,2.6,23,260704,3/3,1/1,,True
+qwen/qwen4-35b-a3b,lost-items,scripts-only,1,0,0.4,9,38354,3/3,1/1,,True
+qwen/qwen4-35b-a3b,lost-items,scripts-only,2,0,0.3,8,30704,3/3,1/1,,True
+qwen/qwen4-35b-a3b,lost-items,scripts-only,3,0,1.6,19,136693,3/3,1/1,,True
+qwen/qwen4-35b-a3b,many-customers,baseline,1,0,0.7,14,251051,2/2,2/2,,True
+qwen/qwen4-35b-a3b,many-customers,baseline,2,0,0.8,15,308078,2/2,2/2,,True
+qwen/qwen4-35b-a3b,many-customers,baseline,3,0,2.8,28,815119,2/2,2/2,,True
+qwen/qwen4-35b-a3b,many-customers,no-skill,1,0,0.9,15,65235,1/2,2/2,max_widget_options,True
+qwen/qwen4-35b-a3b,many-customers,no-skill,2,0,0.8,16,70679,1/2,2/2,max_widget_options,True
+qwen/qwen4-35b-a3b,many-customers,no-skill,3,0,1.0,6,15597,1/2,2/2,max_widget_options,False
+qwen/qwen4-35b-a3b,many-customers,scripts-only,1,0,0.4,11,48979,1/2,2/2,max_widget_options,True
+qwen/qwen4-35b-a3b,many-customers,scripts-only,2,0,0.3,9,37743,1/2,2/2,max_widget_options,True
+qwen/qwen4-35b-a3b,many-customers,scripts-only,3,0,0.4,8,30606,1/2,2/2,max_widget_options,True
+qwen/qwen4-35b-a3b,nested-button,baseline,1,0,1.0,16,331251,2/2,1/1,,True
+qwen/qwen4-35b-a3b,nested-button,baseline,2,0,0.8,18,324664,2/2,1/1,,True
+qwen/qwen4-35b-a3b,nested-button,baseline,3,0,0.8,16,244102,2/2,1/1,,True
+qwen/qwen4-35b-a3b,nested-button,no-skill,1,0,0.3,7,18343,2/2,1/1,,True
+qwen/qwen4-35b-a3b,nested-button,no-skill,2,0,0.2,4,11221,2/2,1/1,,False
+qwen/qwen4-35b-a3b,nested-button,no-skill,3,0,0.2,5,10840,1/2,1/1,confirm_deletes_report,False
+qwen/qwen4-35b-a3b,nested-button,scripts-only,1,0,0.6,5,22854,2/2,1/1,,True
+qwen/qwen4-35b-a3b,nested-button,scripts-only,2,0,0.4,6,24982,2/2,1/1,,True
+qwen/qwen4-35b-a3b,nested-button,scripts-only,3,0,1.1,16,135897,2/2,1/1,,True
+qwen/qwen4-35b-a3b,new-app-from-csv,baseline,1,0,1.3,21,574656,5/5,6/7,chart_alt_text,True
+qwen/qwen4-35b-a3b,new-app-from-csv,baseline,2,0,1.1,18,675198,5/5,7/7,,True
+qwen/qwen4-35b-a3b,new-app-from-csv,baseline,3,0,1.8,26,1258266,5/5,7/7,,True
+qwen/qwen4-35b-a3b,new-app-from-csv,no-skill,1,0,0.6,7,27772,5/5,2/7,ty_check no_use_container_width echarts_for_charts chart_alt_text no_horizontal_radio,True
+qwen/qwen4-35b-a3b,new-app-from-csv,no-skill,2,0,0.8,11,51883,5/5,3/7,ty_check echarts_for_charts chart_alt_text no_horizontal_radio,True
+qwen/qwen4-35b-a3b,new-app-from-csv,no-skill,3,0,0.6,8,39070,5/5,4/7,ty_check echarts_for_charts chart_alt_text,True
+qwen/qwen4-35b-a3b,new-app-from-csv,scripts-only,1,0,0.6,14,100412,5/5,7/7,,True
+qwen/qwen4-35b-a3b,new-app-from-csv,scripts-only,2,0,0.7,15,113475,5/5,6/7,chart_alt_text,True
+qwen/qwen4-35b-a3b,new-app-from-csv,scripts-only,3,0,0.8,18,144187,5/5,7/7,,True
+qwen/qwen4-35b-a3b,share-via-url,baseline,1,0,0.6,9,112794,2/2,2/2,,True
+qwen/qwen4-35b-a3b,share-via-url,baseline,2,0,0.5,13,174178,2/2,2/2,,True
+qwen/qwen4-35b-a3b,share-via-url,baseline,3,0,0.7,14,192188,2/2,2/2,,True
+qwen/qwen4-35b-a3b,share-via-url,no-skill,1,0,0.4,9,46750,2/2,1/2,url_sync_with_bind,False
+qwen/qwen4-35b-a3b,share-via-url,no-skill,2,0,0.2,6,14418,2/2,1/2,url_sync_with_bind,False
+qwen/qwen4-35b-a3b,share-via-url,no-skill,3,0,0.2,4,8352,2/2,1/2,url_sync_with_bind,False
+qwen/qwen4-35b-a3b,share-via-url,scripts-only,1,0,0.8,16,145412,2/2,2/2,,True
+qwen/qwen4-35b-a3b,share-via-url,scripts-only,2,0,0.2,5,13406,2/2,1/2,url_sync_with_bind,False
+qwen/qwen4-35b-a3b,share-via-url,scripts-only,3,0,0.5,10,68973,2/2,2/2,,True
+qwen/qwen4-35b-a3b,support-chat,baseline,1,0,1.7,39,1217962,8/8,7/7,,True
+qwen/qwen4-35b-a3b,support-chat,baseline,2,0,1.6,26,916255,8/8,7/7,,True
+qwen/qwen4-35b-a3b,support-chat,baseline,3,0,1.0,25,464686,8/8,6/7,no_emoji_in_title,True
+qwen/qwen4-35b-a3b,support-chat,baseline-scripts,1,0,0.5,12,167382,8/8,7/7,,True
+qwen/qwen4-35b-a3b,support-chat,baseline-scripts,2,0,0.5,10,162026,8/8,6/7,no_emoji_in_title,True
+qwen/qwen4-35b-a3b,support-chat,baseline-scripts,3,0,1.5,14,390128,8/8,7/7,,True

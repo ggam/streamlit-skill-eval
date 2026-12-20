@@ -1,0 +1,67 @@
+# Store operations theme: adapted from Streamlit's bi-dashboard template
+# (light mode), with the app's existing brand navy (#1f4e79) as the accent.
+
+[client]
+# Hides the top-right menu and developer toolbar. Replaces the old
+# "#MainMenu {visibility: hidden;}" CSS rule.
+toolbarMode = "minimal"
+
+[theme]
+base = "light"
+font = "'Geist':https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap"
+headingFont = "'Geist':https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap"
+codeFont = "'Geist Mono':https://fonts.googleapis.com/css2?family=Geist+Mono:wght@100..900&display=swap"
+baseFontSize = 14
+baseFontWeight = 400
+codeFontSize = "13px"
+headingFontSizes = ["28px", "20px", "16px", "15px", "14px", "12px"]
+headingFontWeights = [650, 600, 600, 600, 500, 500]
+metricValueFontSize = "1.85rem"
+metricValueFontWeight = 650
+baseRadius = "0.75rem"
+buttonRadius = "0.6rem"
+showWidgetBorder = true
+showSidebarBorder = true
+linkUnderline = false
+paddingTop = "1rem"
+paddingBottom = "3rem"
+primaryColor = "#1F4E79"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F4F4F8"
+codeBackgroundColor = "#F4F4F8"
+textColor = "#14151C"
+linkColor = "#1F4E79"
+borderColor = "#E4E4EC"
+codeTextColor = "#3E3F52"
+blueColor = "#0B84E5"
+greenColor = "#16A34A"
+yellowColor = "#CA8A04"
+orangeColor = "#EA580C"
+redColor = "#DC2626"
+violetColor = "#7C5BD6"
+grayColor = "#71727F"
+chartCategoricalColors = [
+    "#1F4E79",
+    "#0F9D8A",
+    "#E2590F",
+    "#D6409F",
+    "#0B84E5",
+    "#B87A00",
+    "#8E4EC6",
+    "#E5484D",
+]
+chartSequentialColors = [
+    "#EEF2F7",
+    "#DCE4EE",
+    "#C3D2E3",
+    "#A9C0D8",
+    "#8FAECD",
+    "#759EC2",
+    "#5C8EB7",
+    "#43709F",
+    "#33587F",
+    "#1F4E79",
+]
+dataframeBorderColor = "#E4E4EC"
+dataframeHeaderBackgroundColor = "#F7F7FA"
+dataframeHeaderTextColor = "#5A5B6B"

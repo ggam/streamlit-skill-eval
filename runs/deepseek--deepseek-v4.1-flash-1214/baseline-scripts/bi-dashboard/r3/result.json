@@ -1,0 +1,178 @@
+{
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "variant": "baseline-scripts",
+  "task": "bi-dashboard",
+  "rep": 3,
+  "thinking": "high",
+  "exit_code": 0,
+  "elapsed_s": 166.4,
+  "metrics": {
+    "requests": 13,
+    "tool_calls": 30,
+    "tool_counts": {
+      "read": 15,
+      "bash": 13,
+      "write": 1,
+      "edit": 1
+    },
+    "total_tokens": 830242,
+    "prompt_tokens_total": 799609,
+    "output_tokens_total": 30633,
+    "peak_context": 92842,
+    "context_before_first_edit": 82367,
+    "skill_loaded": true,
+    "references_read": [
+      "templates.md",
+      "performance.md",
+      "dashboards.md",
+      "charts.md",
+      "session-state.md",
+      "accessibility.md",
+      "data-display.md"
+    ],
+    "docs_lookups": [
+      "st.echarts_chart",
+      "st.download_button",
+      "st.card",
+      "st.pills",
+      "st.segmented_control",
+      "st.container",
+      "st.skeleton",
+      "st.metric"
+    ],
+    "references_before_first_edit": [
+      "templates.md",
+      "performance.md",
+      "dashboards.md",
+      "charts.md",
+      "session-state.md",
+      "accessibility.md",
+      "data-display.md"
+    ],
+    "edited": true,
+    "failed_tool_calls": 2,
+    "failed_edits": 0,
+    "repeated_reads": 0,
+    "docs_not_found": 0,
+    "verified_in_runtime": true,
+    "compactions": 0,
+    "stop_reason": "stop"
+  },
+  "checks": [
+    {
+      "name": "app_runs",
+      "kind": "functional",
+      "passed": true,
+      "detail": "",
+      "max_options": 0
+    },
+    {
+      "name": "ty_check",
+      "kind": "guidance",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "kpis_compared_with_target",
+      "kind": "functional",
+      "passed": true,
+      "detail": "",
+      "runtime": true
+    },
+    {
+      "name": "two_or_more_charts",
+      "kind": "functional",
+      "passed": true,
+      "detail": "",
+      "runtime": true
+    },
+    {
+      "name": "download_for_each_chart",
+      "kind": "functional",
+      "passed": true,
+      "detail": "",
+      "runtime": true
+    },
+    {
+      "name": "region_filter_changes_kpis",
+      "kind": "functional",
+      "passed": true,
+      "detail": "",
+      "runtime": true
+    },
+    {
+      "name": "period_filter_changes_kpis",
+      "kind": "functional",
+      "passed": true,
+      "detail": "",
+      "runtime": true
+    },
+    {
+      "name": "link_opens_same_view",
+      "kind": "functional",
+      "passed": true,
+      "detail": "",
+      "runtime": true
+    },
+    {
+      "name": "loaders_cached_with_ttl",
+      "kind": "guidance",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "url_sync_with_bind",
+      "kind": "guidance",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "cards",
+      "kind": "guidance",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "card_header_actions",
+      "kind": "guidance",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "skeletons",
+      "kind": "guidance",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "parallel_fragments",
+      "kind": "guidance",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "echarts_for_charts",
+      "kind": "guidance",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "chart_alt_text",
+      "kind": "guidance",
+      "passed": false,
+      "detail": "6 calls, missing on lines [343, 365, 385]"
+    },
+    {
+      "name": "page_config_title",
+      "kind": "guidance",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "no_use_container_width",
+      "kind": "guidance",
+      "passed": true,
+      "detail": ""
+    }
+  ]
+}

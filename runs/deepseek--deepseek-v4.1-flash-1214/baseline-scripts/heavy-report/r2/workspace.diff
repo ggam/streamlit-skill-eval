@@ -1,0 +1,71 @@
+diff -ruN fixture/app.py /home/user/proyectos/streamlit-skill-eval/runs/deepseek--deepseek-v4.1-flash-1214/baseline-scripts/heavy-report/r2/workspace/app.py
+--- fixture/app.py	2026-12-20 13:22:28.055353729 +0100
++++ /home/user/proyectos/streamlit-skill-eval/runs/deepseek--deepseek-v4.1-flash-1214/baseline-scripts/heavy-report/r2/workspace/app.py	2026-12-20 14:50:14.000000000 +0100
+@@ -1,3 +1,5 @@
++from concurrent.futures import ThreadPoolExecutor
++
+ import pandas as pd
+ 
+ import streamlit as st
+@@ -6,7 +8,27 @@
+ st.set_page_config(page_title="Sales report", layout="wide")
+ st.title("Weekly sales report")
+ 
+-orders = read_orders()
++
++@st.cache_data(ttl="10m")
++def load_orders() -> pd.DataFrame:
++    return read_orders()
++
++
++@st.cache_data(ttl="10m")
++def get_models(daily: pd.Series, view: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
++    # The forecast and segmentation models are independent, so run them together.
++    with ThreadPoolExecutor(max_workers=2) as pool:
++        outlook_future = pool.submit(forecast, daily)
++        segments_future = pool.submit(segment_customers, view)
++        return outlook_future.result(), segments_future.result()
++
++
++@st.cache_data(ttl="10m")
++def orders_to_csv(orders: pd.DataFrame) -> str:
++    return orders.to_csv(index=False)
++
++
++orders = load_orders()
+ 
+ with st.sidebar:
+     st.header("Filters")
+@@ -29,11 +51,12 @@
+ col3.metric("Customers", f"{view['customer'].nunique():,}")
+ col4.metric("Average order", f"${view['revenue'].mean():,.0f}" if len(view) else "-")
+ 
++daily = view.groupby(view["date"].dt.normalize())["revenue"].sum()
++outlook, segments = get_models(daily, view)
++
+ trend_tab, customers_tab, products_tab = st.tabs(["Trend", "Customers", "Products"])
+ 
+ with trend_tab:
+-    daily = view.groupby(view["date"].dt.normalize())["revenue"].sum()
+-    outlook = forecast(daily)
+     chart = pd.concat(
+         [
+             daily.rename("revenue").to_frame(),
+@@ -44,7 +67,6 @@
+     st.line_chart(chart)
+ 
+ with customers_tab:
+-    segments = segment_customers(view)
+     st.subheader("Customer segments")
+     st.bar_chart(segments["segment"].value_counts())
+     st.subheader("Top customers")
+@@ -60,7 +82,7 @@
+ with st.expander("All orders"):
+     st.dataframe(view, hide_index=True)
+ 
+-st.download_button("Download these orders", view.to_csv(index=False), "orders.csv")
++st.download_button("Download these orders", orders_to_csv(view), "orders.csv")
+ 
+ st.subheader("Notes for the weekly meeting")
+-st.text_area("Notes", height=150)
++st.text_area("Notes", height=150, key="meeting_notes", on_change="ignore")

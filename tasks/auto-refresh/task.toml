@@ -1,0 +1,42 @@
+prompt = """
+Another process keeps appending rows to sales.csv. In this Streamlit app
+(app.py), make the KPI numbers refresh on their own every 30 seconds, without
+me reloading the page.
+"""
+
+description = """
+Make the KPIs refresh every 30 seconds while another process appends to the CSV. AppTest can't wait for a timer, so the functional check is that some mechanism refreshes on its own; which one is guidance.
+"""
+# "simple" tasks compare no-skill, baseline and scripts-only (the skill costs
+# more than it adds there); "complex" ones compare baseline and baseline-scripts.
+group = "simple"
+
+entry = "app.py"
+
+# Checks on the final code: must_match / must_not_match regexes, or
+# calls_ending_with + kwarg (every such call passes that keyword).
+# AppTest can't wait for a timer, so the functional check is that some
+# mechanism refreshes on its own: run_every, the autorefresh package, or a
+# rerun loop all do. Which one is guidance.
+[[checks]]
+name = "refreshes_on_its_own"
+kind = "functional"
+must_match = 'run_every\s*=|st_autorefresh\(|st\.rerun\('
+why = "Requested feature: the KPIs update without reloading the page."
+
+[[checks]]
+name = "run_every"
+must_match = 'run_every\s*='
+why = "@st.fragment(run_every=...) on the KPI section, or st.set_page_config(run_every=...)."
+
+[[checks]]
+name = "no_sleep_loop"
+codified = true
+must_not_match = 'while\s+True|time\.sleep\('
+why = "Never loop the script or sleep before st.rerun()."
+
+[[checks]]
+name = "no_autorefresh_package"
+codified = true
+must_not_match = 'st_autorefresh|streamlit_autorefresh'
+why = "streamlit-autorefresh has a native replacement."

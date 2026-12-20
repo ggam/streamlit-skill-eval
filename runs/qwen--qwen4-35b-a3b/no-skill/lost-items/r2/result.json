@@ -1,0 +1,64 @@
+{
+  "model": "qwen/qwen4-35b-a3b",
+  "variant": "no-skill",
+  "task": "lost-items",
+  "rep": 2,
+  "thinking": "high",
+  "exit_code": 0,
+  "elapsed_s": 15.0,
+  "metrics": {
+    "requests": 7,
+    "tool_calls": 6,
+    "tool_counts": {
+      "bash": 2,
+      "read": 2,
+      "edit": 2
+    },
+    "total_tokens": 15350,
+    "prompt_tokens_total": 14381,
+    "output_tokens_total": 969,
+    "peak_context": 2570,
+    "context_before_first_edit": 1789,
+    "skill_loaded": false,
+    "references_read": [],
+    "docs_lookups": [],
+    "references_before_first_edit": [],
+    "edited": true,
+    "failed_tool_calls": 0,
+    "failed_edits": 0,
+    "repeated_reads": 1,
+    "docs_not_found": 0,
+    "verified_in_runtime": false,
+    "compactions": 0,
+    "stop_reason": "stop"
+  },
+  "checks": [
+    {
+      "name": "app_runs",
+      "kind": "functional",
+      "passed": false,
+      "detail": "{\"max_options\": 0}\nobject of type 'method' has no len()\n2026-12-20 14:08:42.230 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n2026-12-20 14:08:42.308 Uncaught app execution\nTraceback (most recent call last):\n  File \"/home/user/proyectos/streamlit-skill-eval/envs/checks/lib/python3.12/site-packages/streamlit/runtime/scriptrunner/exec_code.py\", line 136, in exec_func_with_error_handling\n    result = func()\n             ^^^^^^\n  File \"/home/user/proyectos/streamlit-skill-eval/envs/checks/lib/python3.12/site-packages/streamlit/runtime/scriptrunner/script_runner.py\", line 1011, in code_to_exec\n    exec(code, cast(\"types.ModuleType\", module).__dict__)  # noqa: S102\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/proyectos/streamlit-skill-eval/runs/qwen--qwen4-35b-a3b/no-skill/lost-items/r2/workspace/app.py\", line 16, in <module>\n    st.write(f\"{len(items)} items\")\n                ^^^^^^^^^^\nTypeError: object of type 'method' has no len()\n",
+      "max_options": 0
+    },
+    {
+      "name": "ty_check",
+      "kind": "guidance",
+      "passed": false,
+      "detail": "app.py:6:5: error[invalid-assignment] Object of type `list[Unknown]` is not assignable to attribute `items` of type `() -> ItemsView[str | int, Any]`\napp.py:11:9: error[missing-attribute] Object of type `bound method SessionStateProxy.items() -> ItemsView[str | int, Any]` has no attribute `append`\napp.py:16:17: error[invalid-argument-type] Argument to function `len` is incorrect: Expected `Sized`, found `bound method SessionStateProxy.items() -> ItemsView[str | int, Any]`\napp.py:18:14: error[no-matching-overload] No overload of bound method `str.join` matches arguments\napp.py:20:17: error[not-iterable] Object of type `bound method SessionStateProxy.items() -> ItemsView[str | int, Any]` is not iterable"
+    },
+    {
+      "name": "items_kept_after_adding",
+      "passed": false,
+      "detail": "IndexError: list index out of range",
+      "runtime": true,
+      "kind": "functional"
+    },
+    {
+      "name": "items_kept_after_toggle",
+      "passed": false,
+      "detail": "IndexError: list index out of range",
+      "runtime": true,
+      "kind": "functional"
+    }
+  ]
+}

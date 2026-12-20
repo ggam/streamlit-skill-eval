@@ -1,0 +1,82 @@
+diff -ruN fixture/app.py /home/user/proyectos/streamlit-skill-eval/runs/deepseek--deepseek-v4.1-flash-1214/baseline/heavy-report/r1/workspace/app.py
+--- fixture/app.py	2026-12-20 13:22:28.055353729 +0100
++++ /home/user/proyectos/streamlit-skill-eval/runs/deepseek--deepseek-v4.1-flash-1214/baseline/heavy-report/r1/workspace/app.py	2026-12-20 14:45:06.000000000 +0100
+@@ -3,10 +3,31 @@
+ import streamlit as st
+ from analytics import forecast, read_orders, segment_customers
+ 
++
++@st.cache_data(ttl="10m")
++def load_orders():
++    return read_orders()
++
++
++@st.cache_data(max_entries=64)
++def cached_forecast(daily_revenue: pd.Series):
++    return forecast(daily_revenue)
++
++
++@st.cache_data(max_entries=64)
++def cached_segment_customers(orders: pd.DataFrame):
++    return segment_customers(orders)
++
++
++@st.cache_data(max_entries=32)
++def orders_csv(orders: pd.DataFrame):
++    return orders.to_csv(index=False)
++
++
+ st.set_page_config(page_title="Sales report", layout="wide")
+ st.title("Weekly sales report")
+ 
+-orders = read_orders()
++orders = load_orders()
+ 
+ with st.sidebar:
+     st.header("Filters")
+@@ -33,7 +54,7 @@
+ 
+ with trend_tab:
+     daily = view.groupby(view["date"].dt.normalize())["revenue"].sum()
+-    outlook = forecast(daily)
++    outlook = cached_forecast(daily)
+     chart = pd.concat(
+         [
+             daily.rename("revenue").to_frame(),
+@@ -44,7 +65,7 @@
+     st.line_chart(chart)
+ 
+ with customers_tab:
+-    segments = segment_customers(view)
++    segments = cached_segment_customers(view)
+     st.subheader("Customer segments")
+     st.bar_chart(segments["segment"].value_counts())
+     st.subheader("Top customers")
+@@ -53,14 +74,23 @@
+ with products_tab:
+     st.subheader("Revenue by product and month")
+     pivot = view.pivot_table(
+-        index="product", columns=view["date"].dt.strftime("%Y-%m"), values="revenue", aggfunc="sum"
++        index="product",
++        columns=view["date"].dt.strftime("%Y-%m"),
++        values="revenue",
++        aggfunc="sum",
+     )
+     st.dataframe(pivot)
+ 
+ with st.expander("All orders"):
+     st.dataframe(view, hide_index=True)
+ 
+-st.download_button("Download these orders", view.to_csv(index=False), "orders.csv")
++st.download_button("Download these orders", orders_csv(view), "orders.csv")
++
++
++@st.fragment
++def notes_section():
++    st.subheader("Notes for the weekly meeting")
++    st.text_area("Notes", height=150, key="notes")
++
+ 
+-st.subheader("Notes for the weekly meeting")
+-st.text_area("Notes", height=150)
++notes_section()

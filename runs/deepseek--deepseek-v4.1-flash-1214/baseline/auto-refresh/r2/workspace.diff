@@ -1,0 +1,48 @@
+diff -ruN fixture/app.py /home/user/proyectos/streamlit-skill-eval/runs/deepseek--deepseek-v4.1-flash-1214/baseline/auto-refresh/r2/workspace/app.py
+--- fixture/app.py	2026-12-20 14:00:35.251350787 +0100
++++ /home/user/proyectos/streamlit-skill-eval/runs/deepseek--deepseek-v4.1-flash-1214/baseline/auto-refresh/r2/workspace/app.py	2026-12-20 14:35:21.000000000 +0100
+@@ -4,20 +4,30 @@
+ 
+ st.title("📊 Sales Overview Dashboard")
+ 
+-df = pd.read_csv("sales.csv", parse_dates=["date"])
+ 
+-region = st.radio("Region", ["All", "North", "South", "East", "West"], horizontal=True)
+-if region != "All":
+-    df = df[df["region"] == region]
++def load_sales(region):
++    df = pd.read_csv("sales.csv", parse_dates=["date"])
++    if region != "All":
++        df = df[df["region"] == region]
++    return df
++
++
++@st.fragment(run_every="30s")
++def sales_overview(region):
++    df = load_sales(region)
++
++    col1, col2, col3 = st.columns(3)
++    col1.metric("Total Revenue", f"${df['revenue'].sum():,.0f}")
++    col2.metric("Units Sold", f"{df['units'].sum():,}")
++    col3.metric("Orders", f"{len(df):,}")
++
++    st.subheader("📈 Daily Revenue")
++    daily = df.groupby("date", as_index=False)["revenue"].sum()
++    st.line_chart(daily, x="date", y="revenue", width="stretch")
++
+ 
+-col1, col2, col3 = st.columns(3)
+-col1.metric("Total Revenue", f"${df['revenue'].sum():,.0f}")
+-col2.metric("Units Sold", f"{df['units'].sum():,}")
+-col3.metric("Orders", f"{len(df):,}")
+-
+-st.subheader("📈 Daily Revenue")
+-daily = df.groupby("date", as_index=False)["revenue"].sum()
+-st.line_chart(daily, x="date", y="revenue", use_container_width=True)
++region = st.radio("Region", ["All", "North", "South", "East", "West"], horizontal=True)
++sales_overview(region)
+ 
+-if st.button("Show Raw Data", use_container_width=True):
+-    st.dataframe(df, use_container_width=True)
++if st.button("Show Raw Data", width="stretch"):
++    st.dataframe(load_sales(region), width="stretch")

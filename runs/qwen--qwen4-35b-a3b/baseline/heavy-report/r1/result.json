@@ -1,0 +1,127 @@
+{
+  "model": "qwen/qwen4-35b-a3b",
+  "variant": "baseline",
+  "task": "heavy-report",
+  "rep": 1,
+  "thinking": "high",
+  "exit_code": 0,
+  "elapsed_s": 155.7,
+  "metrics": {
+    "requests": 14,
+    "tool_calls": 16,
+    "tool_counts": {
+      "bash": 10,
+      "read": 4,
+      "write": 2
+    },
+    "total_tokens": 381194,
+    "prompt_tokens_total": 358259,
+    "output_tokens_total": 22935,
+    "peak_context": 39007,
+    "context_before_first_edit": 31071,
+    "skill_loaded": true,
+    "references_read": [
+      "performance.md"
+    ],
+    "docs_lookups": [
+      "st.skeleton",
+      "st.fragment",
+      "st.tabs",
+      "st.expander",
+      "st.line_chart",
+      "st.bar_chart"
+    ],
+    "references_before_first_edit": [
+      "performance.md"
+    ],
+    "edited": true,
+    "failed_tool_calls": 1,
+    "failed_edits": 0,
+    "repeated_reads": 0,
+    "docs_not_found": 0,
+    "verified_in_runtime": true,
+    "compactions": 0,
+    "stop_reason": "stop"
+  },
+  "checks": [
+    {
+      "name": "app_runs",
+      "kind": "functional",
+      "passed": true,
+      "detail": "",
+      "max_options": 5
+    },
+    {
+      "name": "ty_check",
+      "kind": "guidance",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "every_section_kept",
+      "kind": "functional",
+      "passed": true,
+      "detail": "",
+      "runtime": true
+    },
+    {
+      "name": "every_analysis_still_runs",
+      "kind": "functional",
+      "passed": true,
+      "detail": "",
+      "runtime": true
+    },
+    {
+      "name": "note_rerun_fast",
+      "kind": "functional",
+      "passed": true,
+      "detail": "",
+      "runtime": true
+    },
+    {
+      "name": "filter_change_fast",
+      "kind": "functional",
+      "passed": true,
+      "detail": "",
+      "runtime": true
+    },
+    {
+      "name": "filter_revisit_fast",
+      "kind": "functional",
+      "passed": true,
+      "detail": "",
+      "runtime": true
+    },
+    {
+      "name": "data_read_once",
+      "kind": "functional",
+      "passed": true,
+      "detail": "",
+      "runtime": true
+    },
+    {
+      "name": "cache_with_limit",
+      "kind": "guidance",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "lazy_sections",
+      "kind": "guidance",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "independent_section_isolated",
+      "kind": "guidance",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "skeletons_for_slow_elements",
+      "kind": "guidance",
+      "passed": true,
+      "detail": ""
+    }
+  ]
+}

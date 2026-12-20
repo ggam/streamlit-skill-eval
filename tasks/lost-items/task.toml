@@ -1,0 +1,22 @@
+prompt = """
+In this Streamlit app (app.py), the items I add don't stay: when I add a
+second item the first one is gone, and switching "Compact view" clears the
+list. Please fix it.
+"""
+
+description = """
+Bug fix: items kept in a plain module-level list disappear on the next interaction. Checked by adding two items and flipping a toggle with AppTest.
+"""
+# "simple" tasks compare no-skill, baseline and scripts-only (the skill costs
+# more than it adds there); "complex" ones compare baseline and baseline-scripts.
+group = "simple"
+
+entry = "app.py"
+
+# Drives the app with AppTest: add two items, flip the toggle, and check both
+# items are still shown. Lives outside the fixture so the agent doesn't see it.
+check_script = "check.py"
+
+# No static checks: the functional checks in check.py cover the fix, and a
+# check for the module-level list passed in every run, with or without the
+# skill.

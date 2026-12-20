@@ -1,0 +1,18 @@
+diff -ruN fixture/app.py /home/user/proyectos/streamlit-skill-eval/runs/qwen--qwen4-35b-a3b/baseline/lost-items/r1/workspace/app.py
+--- fixture/app.py	2026-12-19 13:23:20.842165137 +0100
++++ /home/user/proyectos/streamlit-skill-eval/runs/qwen--qwen4-35b-a3b/baseline/lost-items/r1/workspace/app.py	2026-12-20 14:07:12.000000000 +0100
+@@ -2,10 +2,12 @@
+ 
+ st.title("Shopping list")
+ 
+-items = []
++# Persist the list across reruns (Streamlit reruns the script on every
++# interaction, so a plain `items = []` would reset each time).
++items = st.session_state.setdefault("items", [])
+ 
+ new_item = st.text_input("New item")
+-if st.button("Add"):
++if st.button("Add") and new_item:
+     items.append(new_item)
+ 
+ compact = st.toggle("Compact view")

@@ -1,0 +1,30 @@
+diff -ruN fixture/app.py /home/user/proyectos/streamlit-skill-eval/runs/deepseek--deepseek-v4.1-flash-1214/baseline/lost-items/r2/workspace/app.py
+--- fixture/app.py	2026-12-19 13:23:20.842165137 +0100
++++ /home/user/proyectos/streamlit-skill-eval/runs/deepseek--deepseek-v4.1-flash-1214/baseline/lost-items/r2/workspace/app.py	2026-12-20 14:36:11.000000000 +0100
+@@ -2,14 +2,22 @@
+ 
+ st.title("Shopping list")
+ 
+-items = []
++st.session_state.setdefault("shopping_items", [])
+ 
+-new_item = st.text_input("New item")
+-if st.button("Add"):
+-    items.append(new_item)
++
++def add_item():
++    item = st.session_state.get("new_item", "").strip()
++    if item:
++        st.session_state["shopping_items"].append(item)
++        st.session_state.new_item = ""
++
++
++new_item = st.text_input("New item", key="new_item")
++st.button("Add", on_click=add_item)
+ 
+ compact = st.toggle("Compact view")
+ 
++items = st.session_state["shopping_items"]
+ st.write(f"{len(items)} items")
+ if compact:
+     st.write(", ".join(items))

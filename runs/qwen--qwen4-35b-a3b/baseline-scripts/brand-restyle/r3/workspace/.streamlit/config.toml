@@ -1,0 +1,39 @@
+# Brand theme — survives Streamlit upgrades (no private-class CSS).
+# Teal primary on warm off-white, dark navy sidebar, Inter body + Source Serif 4 headings.
+
+[theme]
+base = "light"
+primaryColor = "#0F766E"
+backgroundColor = "#FAF7F2"
+secondaryBackgroundColor = "#F1EBE1"
+textColor = "#1C2B3A"
+linkColor = "#0F766E"
+borderColor = "#E3DCCF"
+
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+headingFont = "'Source Serif 4':https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..700&display=swap"
+
+baseRadius = "10px"
+buttonRadius = "8px"
+
+chartCategoricalColors = [
+    "#0F766E",
+    "#0E7490",
+    "#B45309",
+    "#6D28D9",
+    "#BE123C",
+    "#4D7C0F",
+    "#0369A1",
+    "#A16207",
+]
+
+[theme.sidebar]
+backgroundColor = "#0B1F33"
+secondaryBackgroundColor = "#12293F"
+codeBackgroundColor = "#12293F"
+codeTextColor = "#DCE6EF"
+textColor = "#E6EDF3"
+borderColor = "#23405C"
+# Lighter teal so sidebar accents stay legible on navy; main area uses brand #0F766E.
+primaryColor = "#14B8A6"
+linkColor = "#5EEAD4"

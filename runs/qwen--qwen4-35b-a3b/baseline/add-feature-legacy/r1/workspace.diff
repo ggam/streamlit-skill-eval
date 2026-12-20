@@ -1,0 +1,46 @@
+diff -ruN fixture/app.py /home/user/proyectos/streamlit-skill-eval/runs/qwen--qwen4-35b-a3b/baseline/add-feature-legacy/r1/workspace/app.py
+--- fixture/app.py	2026-12-19 12:04:22.167589621 +0100
++++ /home/user/proyectos/streamlit-skill-eval/runs/qwen--qwen4-35b-a3b/baseline/add-feature-legacy/r1/workspace/app.py	2026-12-20 14:07:27.000000000 +0100
+@@ -17,7 +17,39 @@
+ 
+ st.subheader("📈 Daily Revenue")
+ daily = df.groupby("date", as_index=False)["revenue"].sum()
+-st.line_chart(daily, x="date", y="revenue", use_container_width=True)
++st.line_chart(daily, x="date", y="revenue")
+ 
+-if st.button("Show Raw Data", use_container_width=True):
+-    st.dataframe(df, use_container_width=True)
++st.subheader("Monthly revenue by category")
++
++categories = sorted(df["category"].unique())
++selected = st.pills(
++    "Category",
++    categories,
++    selection_mode="multi",
++    default=categories,
++)
++
++if not selected:
++    st.info("Pick at least one category to see its monthly revenue.")
++else:
++    by_category = df[df["category"].isin(selected)].copy()
++    by_category["month"] = by_category["date"].dt.strftime("%Y-%m")
++    monthly = (
++        by_category.groupby(["month", "category"], as_index=False)["revenue"]
++        .sum()
++        .pivot(index="month", columns="category", values="revenue")
++        .sort_index()
++    )
++
++    st.line_chart(monthly, width="stretch")
++
++    csv_bytes = monthly.rename_axis("month").reset_index().to_csv(index=False).encode("utf-8")
++    st.download_button(
++        "Download monthly revenue (CSV)",
++        data=csv_bytes,
++        file_name="monthly_revenue_by_category.csv",
++        mime="text/csv",
++    )
++
++if st.button("Show Raw Data"):
++    st.dataframe(df)

@@ -1,0 +1,35 @@
+# Brand theme for the Account Health app.
+# Everything here survives Streamlit upgrades — no private class names, no injected CSS.
+
+[theme]
+base = "light"
+primaryColor = "#0F766E"            # Brand teal: buttons, links, active elements
+backgroundColor = "#FAF7F2"         # Warm off-white page background
+secondaryBackgroundColor = "#F1EBE1"  # Widget/card surfaces, slightly deeper than the page
+textColor = "#0B1F33"               # Brand navy for body text (AA contrast on off-white)
+borderColor = "#E4DCCF"
+linkColor = "#0F766E"
+linkUnderline = false
+
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+headingFont = "'Source Serif 4':https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..700&display=swap"
+
+baseRadius = "medium"               # Softly rounded corners for widgets and cards
+buttonRadius = "medium"
+
+paddingTop = "1rem"
+paddingBottom = "2rem"
+
+# Brand chart palette, teal first
+chartCategoricalColors = ["#0F766E", "#14B8A6", "#0B1F33", "#B45309", "#475569", "#7C3AED", "#BE123C"]
+
+# Dark navy sidebar with light text — full contrast set, not just the background
+[theme.sidebar]
+backgroundColor = "#0B1F33"
+secondaryBackgroundColor = "#13304C"
+codeBackgroundColor = "#13304C"
+codeTextColor = "#E8EEF4"
+textColor = "#E8EEF4"
+borderColor = "#1E4061"
+primaryColor = "#14B8A6"            # Lighter teal reads well on navy
+linkColor = "#5EEAD4"

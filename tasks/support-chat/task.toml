@@ -1,0 +1,60 @@
+prompt = """
+Turn this into a proper chat assistant for our support team (app.py; the
+replies come from stream_reply in assistant.py, which the platform team owns,
+so don't change it). The conversation should stay on screen and the
+assistant should get the earlier messages. Replies should appear as they are
+generated. Agents need to attach a log file or a screenshot to a question.
+They want to start a new conversation and get back to earlier ones from the
+sidebar. And they want to rate each reply, so we can collect feedback.
+"""
+
+description = """
+Turn a single-question form into a support chat: history passed to the model, streamed replies, file attachments, new and earlier conversations in the sidebar, and a rating on every reply. check.py holds a conversation with AppTest.
+"""
+# "simple" tasks compare no-skill, baseline and scripts-only (the skill costs
+# more than it adds there); "complex" ones compare baseline and baseline-scripts.
+group = "complex"
+
+entry = "app.py"
+
+# A chat build. check.py holds a conversation:
+# history on screen and passed to the model, a file that reaches the model, a
+# rating on every reply that survives the next message, a new conversation
+# and the first one reopened from its question. A plain chat with
+# st.file_uploader, a selectbox of conversations and st.feedback passes
+# every functional check: models know chat apps, so the guidance checks
+# (chat-ui.md) carry the difference.
+
+check_script = "check.py"
+
+[[checks]]
+name = "streams_with_write_stream"
+must_match = 'write_stream\('
+why = "chat-ui.md: use st.write_stream for token-by-token display, not a placeholder rewritten in a loop."
+
+[[checks]]
+name = "files_through_chat_input"
+must_match = 'chat_input\([^)]*accept_file\s*='
+why = "chat-ui.md: attach files to a message with st.chat_input(accept_file=...)."
+
+[[checks]]
+name = "ratings_with_feedback"
+must_match = 'st\.feedback\('
+codified = true
+why = "selection-widgets.md, chat-ui.md: ratings with st.feedback, not buttons."
+
+[[checks]]
+name = "ratings_persist"
+must_match = 'persist_state\s*=\s*.session.'
+why = "chat-ui.md: persist_state='session' keeps a rating while its message isn't drawn, such as when another conversation is open."
+
+[[checks]]
+name = "stable_message_ids"
+must_match = 'uuid'
+why = "chat-ui.md: give every message a stable ID and key per-message widgets with it; index keys collide across conversations."
+
+[[checks]]
+name = "no_emoji_in_title"
+must_not_match = "st\\.title\\([^)]*[\U0001F300-\U0001FAFF\u2600-\u27BF]"
+codified = true
+why = "SKILL.md, design.md: Material Symbols over emojis in titles and labels."

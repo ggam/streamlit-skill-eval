@@ -1,0 +1,9 @@
+[client]
+# Replaces the old `#MainMenu {visibility: hidden;}` CSS. With no developer
+# options or theme toggle configured, this hides the options menu entirely.
+toolbarMode = "minimal"
+
+[theme]
+base = "light"
+# The brand blue the old custom page title used.
+primaryColor = "#1f4e79"

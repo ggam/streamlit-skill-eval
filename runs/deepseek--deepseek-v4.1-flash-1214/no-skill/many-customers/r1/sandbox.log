@@ -1,0 +1,36 @@
+## create: exit 0
+
+Created sandbox: sse-0dacbad10e89
+
+  [0.0s] Requesting compute...
+
+## upload skill: exit 0
+Uploading /tmp/skill-eval-h6nptt5o/stage/skill -> sandbox:/tmp
+✓ Upload complete: /tmp/skill
+
+## upload pi-agent: exit 0
+Uploading /tmp/skill-eval-h6nptt5o/stage/pi-agent -> sandbox:/tmp
+✓ Upload complete: /tmp/pi-agent
+
+## upload prompt.md: exit 0
+Uploading /tmp/skill-eval-h6nptt5o/stage/prompt.md -> sandbox:/tmp
+✓ Upload complete: /tmp/prompt.md
+
+## upload fixture: exit 0
+Uploading /tmp/skill-eval-h6nptt5o/stage/fixture -> sandbox:/tmp
+✓ Upload complete: /tmp/fixture
+
+## move fixture: exit 0
+
+## pi: exit 0
+--- end of pi output:
+n(char for char in decomposed if not unicodedata.combining(char))\n-31 \n-32 \n 33 st.title(\"Customer lookup\")\n 34 \n 35 orders, customers, search_keys = load_orders()\n 36 \n    ...","patch":"--- /workspace/app.py\n+++ /workspace/app.py\n@@ -7,8 +7,13 @@\n # thousands of options is expensive to serialize and render on every rerun.\n MAX_SELECT_OPTIONS = 100\n \n \n+def _normalize(value):\n+    decomposed = unicodedata.normalize(\"NFKD\", value.casefold())\n+    return \"\".join(char for char in decomposed if not unicodedata.combining(char))\n+\n+\n @st.cache_data\n def load_orders():\n     orders = pd.read_csv(\"orders.csv\", parse_dates=[\"date\"])\n     customers = sorted(orders[\"customer\"].unique())\n@@ -24,13 +29,8 @@\n     rows = orders.loc[orders[\"customer\"] == customer]\n     return rows.sort_values(\"date\", ascending=False)\n \n \n-def _normalize(value):\n-    decomposed = unicodedata.normalize(\"NFKD\", value.casefold())\n-    return \"\".join(char for char in decomposed if not unicodedata.combining(char))\n-\n-\n st.title(\"Customer lookup\")\n \n orders, customers, search_keys = load_orders()\n \n","firstChangedLine":11},"isError":false,"durationMs":3,"timestamp":1797773668240},{"role":"assistant","content":[{"type":"thinking","thinking":"Need final concise summary. Mention files, root cause, changes, verification.","thinkingSignature":"[{\"type\":\"reasoning.text\",\"text\":\"Need final concise summary. Mention files, root cause, changes, verification.\",\"format\":\"unknown\",\"index\":0}]"},{"type":"text","text":"Fixed `app.py`.\n\nWhat was slowing it down:\n- The app sent all **37,729 customers** into a single `st.selectbox` on every rerun, making the browser render a huge dropdown.\n- The CSV was re-read, re-parsed, and re-sorted on every interaction.\n- Filtered customer rows were recomputed and re-sorted each time.\n\nChanges made:\n- Cached CSV loading, customer list creation, normalized search keys, and per-customer row retrieval with `@st.cache_data`.\n- Added a fast customer search box with accent-insensitive matching (e.g. `lucia` finds `Lucía`).\n- Limited the selectbox to at most **100 matching options** at a time, with a caption telling users to refine the search when more matches exist.\n- Kept the existing metrics and order table behavior.\n\nVerified with Streamlit's `AppTest`: initial load, search, selection, metrics, and no-match handling all work without exceptions."}],"api":"openai-completions","provider":"openrouter","model":"deepseek/deepseek-v4.1-flash-1214","usage":{"input":158,"output":220,"cacheRead":9216,"cacheWrite":0,"reasoning":16,"totalTokens":9594,"cost":{"input":0.00009954,"output":0.00077,"cacheRead":0.0013824,"cacheWrite":0,"total":0.000205033,"totalFromProvider":true}},"stopReason":"stop","timestamp":1797773668242,"responseId":"gen-1797773668-dyuGLsScU0QDpDp7zmBJ","rawStopReason":"stop","durationMs":1274,"thinkingLevel":"high"}],"willRetry":false}
+{"type":"agent_settled","aborted":false}
+Warning: Model "deepseek/deepseek-v4.1-flash-1214" not found for provider "openrouter". Using custom model id.
+
+## copy session: exit 0
+
+## download /workspace: exit 0
+Downloading sandbox:/workspace -> /home/user/proyectos/streamlit-skill-eval/runs/deepseek--deepseek-v4.1-flash-1214/no-skill/many-customers/r1/workspace
+✓ Download complete
+

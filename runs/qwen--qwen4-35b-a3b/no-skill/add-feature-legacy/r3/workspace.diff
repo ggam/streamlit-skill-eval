@@ -1,0 +1,41 @@
+diff -ruN fixture/app.py /home/user/proyectos/streamlit-skill-eval/runs/qwen--qwen4-35b-a3b/no-skill/add-feature-legacy/r3/workspace/app.py
+--- fixture/app.py	2026-12-19 12:04:22.167589621 +0100
++++ /home/user/proyectos/streamlit-skill-eval/runs/qwen--qwen4-35b-a3b/no-skill/add-feature-legacy/r3/workspace/app.py	2026-12-20 14:11:45.000000000 +0100
+@@ -10,6 +10,14 @@
+ if region != "All":
+     df = df[df["region"] == region]
+ 
++categories = st.multiselect(
++    "Product categories",
++    ["Hardware", "Software", "Services", "Training"],
++    default=["Hardware", "Software", "Services", "Training"],
++)
++if categories:
++    df = df[df["category"].isin(categories)]
++
+ col1, col2, col3 = st.columns(3)
+ col1.metric("Total Revenue", f"${df['revenue'].sum():,.0f}")
+ col2.metric("Units Sold", f"{df['units'].sum():,}")
+@@ -19,5 +27,22 @@
+ daily = df.groupby("date", as_index=False)["revenue"].sum()
+ st.line_chart(daily, x="date", y="revenue", use_container_width=True)
+ 
++if categories:
++    st.subheader("🗓️ Monthly Revenue by Category")
++    monthly = df.copy()
++    monthly["month"] = monthly["date"].dt.to_period("M").dt.to_timestamp()
++    monthly = monthly.pivot_table(
++        index="month", columns="category", values="revenue", aggfunc="sum", fill_value=0
++    )
++    st.line_chart(monthly, use_container_width=True)
++
++st.download_button(
++    label="⬇️ Download filtered rows as CSV",
++    data=df.to_csv(index=False).encode("utf-8"),
++    file_name="filtered_sales.csv",
++    mime="text/csv",
++    use_container_width=True,
++)
++
+ if st.button("Show Raw Data", use_container_width=True):
+     st.dataframe(df, use_container_width=True)

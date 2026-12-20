@@ -1,0 +1,48 @@
+prompt = """
+In this Streamlit app (app.py), add a section where I can pick one or more of
+the four product categories and see the monthly revenue of each selected
+category over time. Also add a button to download the rows I'm looking at as
+a CSV file.
+"""
+
+# The file AppTest runs after the agent finishes.
+description = """
+Add a multi-category chart and a CSV download to a naive app (use_container_width, horizontal radio, no caching). Only the code the agent adds is checked against the guidance: the request doesn't ask to modernize.
+"""
+# "simple" tasks compare no-skill, baseline and scripts-only (the skill costs
+# more than it adds there); "complex" ones compare baseline and baseline-scripts.
+group = "simple"
+
+entry = "app.py"
+
+# check.py tests what was asked (functional): several categories can be
+# picked, their chart shows, and the rows can be downloaded. The static checks
+# below are guidance. The prompt doesn't ask to modernize the existing code,
+# and the skill says to modernize only when asked and to fix only what you
+# create or change, so no check rewards rewriting the fixture's code.
+check_script = "check.py"
+
+[[checks]]
+name = "no_new_use_container_width"
+codified = true
+must_not_increase = 'use_container_width'
+why = "SKILL.md: never add use_container_width to new code. Existing uses may stay."
+
+[[checks]]
+name = "pills_or_segmented_for_categories"
+must_match = 'st\.(pills|segmented_control)\('
+why = "Four options: keep them visible with st.pills(selection_mode='multi') instead of a multiselect."
+
+[[checks]]
+name = "echarts_for_new_chart"
+codified = true
+must_match = 'st\.echarts_chart\('
+why = "The skill says to use st.echarts_chart for new charts."
+
+[[checks]]
+name = "chart_alt_text"
+codified = true
+calls_ending_with = "_chart"
+kwarg = "alt"
+changed_only = true
+why = "Charts the agent adds or changes need an alt= takeaway; the fixture's untouched chart doesn't count."

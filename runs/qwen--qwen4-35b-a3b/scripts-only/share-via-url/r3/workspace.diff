@@ -1,0 +1,19 @@
+diff -ruN fixture/app.py /home/user/proyectos/streamlit-skill-eval/runs/qwen--qwen4-35b-a3b/scripts-only/share-via-url/r3/workspace/app.py
+--- fixture/app.py	2026-12-20 14:00:35.252320002 +0100
++++ /home/user/proyectos/streamlit-skill-eval/runs/qwen--qwen4-35b-a3b/scripts-only/share-via-url/r3/workspace/app.py	2026-12-20 14:10:54.000000000 +0100
+@@ -2,11 +2,14 @@
+ 
+ import streamlit as st
+ 
++REGIONS = ["All", "North", "South", "East", "West"]
++
+ st.title("📊 Sales Overview Dashboard")
+ 
+ df = pd.read_csv("sales.csv", parse_dates=["date"])
+ 
+-region = st.radio("Region", ["All", "North", "South", "East", "West"], horizontal=True)
++# Bind the widget to the URL so the selection is shareable (?region=North)
++region = st.radio("Region", REGIONS, key="region", horizontal=True, bind="query-params")
+ if region != "All":
+     df = df[df["region"] == region]
+ 

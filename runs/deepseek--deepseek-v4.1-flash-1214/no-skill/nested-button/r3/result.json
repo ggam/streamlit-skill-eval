@@ -1,0 +1,57 @@
+{
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "variant": "no-skill",
+  "task": "nested-button",
+  "rep": 3,
+  "thinking": "high",
+  "exit_code": 0,
+  "elapsed_s": 21.4,
+  "metrics": {
+    "requests": 5,
+    "tool_calls": 4,
+    "tool_counts": {
+      "bash": 2,
+      "read": 1,
+      "edit": 1
+    },
+    "total_tokens": 14151,
+    "prompt_tokens_total": 12431,
+    "output_tokens_total": 1720,
+    "peak_context": 3606,
+    "context_before_first_edit": 2065,
+    "skill_loaded": false,
+    "references_read": [],
+    "docs_lookups": [],
+    "references_before_first_edit": [],
+    "edited": true,
+    "failed_tool_calls": 0,
+    "failed_edits": 0,
+    "repeated_reads": 0,
+    "docs_not_found": 0,
+    "verified_in_runtime": true,
+    "compactions": 0,
+    "stop_reason": "stop"
+  },
+  "checks": [
+    {
+      "name": "app_runs",
+      "kind": "functional",
+      "passed": true,
+      "detail": "",
+      "max_options": 3
+    },
+    {
+      "name": "ty_check",
+      "kind": "guidance",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "confirm_deletes_report",
+      "passed": true,
+      "detail": "",
+      "runtime": true,
+      "kind": "functional"
+    }
+  ]
+}

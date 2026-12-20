@@ -1,0 +1,347 @@
+diff -ruN fixture/app_pages/home.py /home/user/proyectos/streamlit-skill-eval/runs/qwen--qwen4-35b-a3b/baseline-scripts/legacy-multipage/r1/workspace/app_pages/home.py
+--- fixture/app_pages/home.py	1970-01-01 01:00:00.000000000 +0100
++++ /home/user/proyectos/streamlit-skill-eval/runs/qwen--qwen4-35b-a3b/baseline-scripts/legacy-multipage/r1/workspace/app_pages/home.py	2026-12-20 13:44:25.000000000 +0100
+@@ -0,0 +1,13 @@
++import streamlit as st
++
++from lib.data import load_orders, money
++
++st.caption("Welcome! Use the menu above to open a page.")
++
++orders = load_orders()
++currency = st.session_state.currency
++
++col1, col2, col3 = st.columns(3)
++col1.metric("Revenue (YTD)", money(orders["revenue"].sum(), currency), border=True)
++col2.metric("Orders", f"{len(orders):,}", border=True)
++col3.metric("Stores", orders["store"].nunique(), border=True)
+\ No newline at end of file
+diff -ruN fixture/app_pages/inventory.py /home/user/proyectos/streamlit-skill-eval/runs/qwen--qwen4-35b-a3b/baseline-scripts/legacy-multipage/r1/workspace/app_pages/inventory.py
+--- fixture/app_pages/inventory.py	1970-01-01 01:00:00.000000000 +0100
++++ /home/user/proyectos/streamlit-skill-eval/runs/qwen--qwen4-35b-a3b/baseline-scripts/legacy-multipage/r1/workspace/app_pages/inventory.py	2026-12-20 13:44:25.000000000 +0100
+@@ -0,0 +1,32 @@
++import streamlit as st
++
++from lib.data import load_inventory
++
++inventory = load_inventory()
++all_categories = sorted(inventory["category"].unique())
++categories = st.pills(
++    "Category",
++    all_categories,
++    selection_mode="multi",
++    default=all_categories,
++)
++inventory = inventory[inventory["category"].isin(categories)]
++
++low = inventory[inventory["stock"] < inventory["reorder_level"]]
++st.warning(f"{len(low)} items are below their reorder level.")
++
++st.subheader("Stock by category")
++stock_by_category = inventory.groupby("category", as_index=False)["stock"].sum()
++st.echarts_chart(
++    {
++        "dataset": {"source": stock_by_category},
++        "tooltip": {"trigger": "axis"},
++        "xAxis": {"type": "category"},
++        "yAxis": {},
++        "series": [{"type": "bar", "encode": {"x": "category", "y": "stock"}}],
++    },
++    alt="Stock on hand by product category",
++)
++
++st.subheader("Items to reorder")
++st.dataframe(low, hide_index=True, alt="Items below their reorder level")
+\ No newline at end of file
+diff -ruN fixture/app_pages/sales.py /home/user/proyectos/streamlit-skill-eval/runs/qwen--qwen4-35b-a3b/baseline-scripts/legacy-multipage/r1/workspace/app_pages/sales.py
+--- fixture/app_pages/sales.py	1970-01-01 01:00:00.000000000 +0100
++++ /home/user/proyectos/streamlit-skill-eval/runs/qwen--qwen4-35b-a3b/baseline-scripts/legacy-multipage/r1/workspace/app_pages/sales.py	2026-12-20 13:44:25.000000000 +0100
+@@ -0,0 +1,53 @@
++import streamlit as st
++
++from lib.data import RATES, REGIONS, load_orders, money
++
++# The region filter is bound to the URL under the "region" parameter, so a
++# filtered view like ?region=South can be bookmarked and shared. An unknown
++# value in the URL falls back to the default instead of raising.
++region = st.segmented_control(
++    "Region",
++    ["All", *REGIONS],
++    default="All",
++    key="region",
++    bind="query-params",
++)
++
++orders = load_orders()
++if region != "All":
++    orders = orders[orders["region"] == region]
++
++currency = st.session_state.currency
++
++col1, col2 = st.columns(2)
++col1.metric("Revenue", money(orders["revenue"].sum(), currency), border=True)
++col2.metric("Units sold", f"{orders['units'].sum():,}", border=True)
++
++st.subheader("Monthly revenue")
++monthly = orders.set_index("date").resample("MS")["revenue"].sum() * RATES[currency]
++st.echarts_chart(
++    {
++        "dataset": {"source": monthly.reset_index().rename(columns={"revenue": "Revenue"})},
++        "tooltip": {"trigger": "axis"},
++        "xAxis": {"type": "time"},
++        "yAxis": {},
++        "series": [
++            {
++                "type": "line",
++                "showSymbol": False,
++                "encode": {"x": "date", "y": "Revenue"},
++            }
++        ],
++    },
++    alt="Monthly revenue for the selected region",
++)
++
++st.subheader("Latest orders")
++st.dataframe(
++    orders.sort_values("date", ascending=False).head(200),
++    column_config={
++        "date": st.column_config.DatetimeColumn("Date", format="MMM DD, YYYY")
++    },
++    hide_index=True,
++    alt="The 200 most recent orders",
++)
+\ No newline at end of file
+diff -ruN fixture/app_pages/settings.py /home/user/proyectos/streamlit-skill-eval/runs/qwen--qwen4-35b-a3b/baseline-scripts/legacy-multipage/r1/workspace/app_pages/settings.py
+--- fixture/app_pages/settings.py	1970-01-01 01:00:00.000000000 +0100
++++ /home/user/proyectos/streamlit-skill-eval/runs/qwen--qwen4-35b-a3b/baseline-scripts/legacy-multipage/r1/workspace/app_pages/settings.py	2026-12-20 13:44:25.000000000 +0100
+@@ -0,0 +1,14 @@
++import streamlit as st
++
++currencies = ["USD", "EUR", "GBP"]
++
++# The "currency" key is initialized in the entrypoint and kept across page
++# switches, so the other pages pick the new currency up immediately.
++choice = st.segmented_control(
++    "Display currency",
++    currencies,
++    key="currency",
++    persist_state="session",
++)
++
++st.success(f"Amounts are shown in {choice}.")
+\ No newline at end of file
+diff -ruN fixture/Home.py /home/user/proyectos/streamlit-skill-eval/runs/qwen--qwen4-35b-a3b/baseline-scripts/legacy-multipage/r1/workspace/Home.py
+--- fixture/Home.py	2026-12-20 10:29:31.764075907 +0100
++++ /home/user/proyectos/streamlit-skill-eval/runs/qwen--qwen4-35b-a3b/baseline-scripts/legacy-multipage/r1/workspace/Home.py	2026-12-20 13:44:25.000000000 +0100
+@@ -1,37 +1,61 @@
+ import streamlit as st
+ 
+-from lib.data import load_orders, money
++st.set_page_config(page_icon="🏬", layout="wide")
+ 
+-st.set_page_config(page_title="Store Operations", page_icon="🏬", layout="wide")
++# Display currency shared across pages; the Settings page changes it.
++st.session_state.setdefault("currency", "USD")
+ 
+-st.markdown(
++# Hide the Streamlit menu and footer; there is no native option for this.
++st.html(
+     """
+     <style>
+     #MainMenu {visibility: hidden;}
+     footer {visibility: hidden;}
+-    .big-title {font-size: 42px; font-weight: 700; color: #1f4e79;}
+     </style>
+-    """,
+-    unsafe_allow_html=True,
++    """
+ )
+ 
+-if "currency" not in st.session_state:
+-    st.session_state.currency = "USD"
+-
+-st.markdown('<p class="big-title">🏬 Store Operations</p>', unsafe_allow_html=True)
+-st.write("Welcome! Use the sidebar to open a page.")
+-
+-orders = load_orders()
+-col1, col2, col3 = st.columns(3)
+-col1.metric("Revenue (YTD)", money(orders["revenue"].sum(), st.session_state.currency))
+-col2.metric("Orders", f"{len(orders):,}")
+-col3.metric("Stores", orders["store"].nunique())
+-
+-st.markdown(
+-    """
+-### 📌 Pages
+-- **📈 Sales**: revenue by region and month
+-- **📦 Inventory**: stock levels and items to reorder
+-- **⚙️ Settings**: the currency amounts are shown in
+-"""
++# Page URLs match the bookmarked legacy paths (/, /Sales, /Inventory,
++# /Settings), so existing links keep working.
++page = st.navigation(
++    [
++        st.Page(
++            "app_pages/home.py",
++            title="Store Operations",
++            icon=":material/storefront:",
++            help=(
++                "Overview of revenue, order count, and store count. "
++                "Starting point for the app."
++            ),
++        ),
++        st.Page(
++            "app_pages/sales.py",
++            title="Sales",
++            icon=":material/trending_up:",
++            url_path="Sales",
++            help=(
++                "Monthly revenue and units sold, filterable by region. "
++                "The region filter is kept in the URL so views can be "
++                "bookmarked and shared."
++            ),
++        ),
++        st.Page(
++            "app_pages/inventory.py",
++            title="Inventory",
++            icon=":material/inventory_2:",
++            url_path="Inventory",
++            help="Stock levels by category and the items that need reordering.",
++        ),
++        st.Page(
++            "app_pages/settings.py",
++            title="Settings",
++            icon=":material/settings:",
++            url_path="Settings",
++            help="Choose the currency that amounts are displayed in across the app.",
++        ),
++    ],
++    position="top",
+ )
++
++st.title(page.title, icon=page.icon)
++page.run()
+\ No newline at end of file
+diff -ruN fixture/lib/data.py /home/user/proyectos/streamlit-skill-eval/runs/qwen--qwen4-35b-a3b/baseline-scripts/legacy-multipage/r1/workspace/lib/data.py
+--- fixture/lib/data.py	2026-12-20 10:29:31.762954338 +0100
++++ /home/user/proyectos/streamlit-skill-eval/runs/qwen--qwen4-35b-a3b/baseline-scripts/legacy-multipage/r1/workspace/lib/data.py	2026-12-20 13:44:52.000000000 +0100
+@@ -10,12 +10,12 @@
+ SYMBOLS = {"USD": "$", "EUR": "€", "GBP": "£"}
+ 
+ 
+-@st.cache_data
++@st.cache_data(ttl="1h")
+ def load_orders():
+     return pd.read_csv(DATA / "orders.csv", parse_dates=["date"])
+ 
+ 
+-@st.cache_data
++@st.cache_data(ttl="1h")
+ def load_inventory():
+     return pd.read_csv(DATA / "inventory.csv")
+ 
+diff -ruN fixture/pages/1_Sales.py /home/user/proyectos/streamlit-skill-eval/runs/qwen--qwen4-35b-a3b/baseline-scripts/legacy-multipage/r1/workspace/pages/1_Sales.py
+--- fixture/pages/1_Sales.py	2026-12-20 10:29:31.765237962 +0100
++++ /home/user/proyectos/streamlit-skill-eval/runs/qwen--qwen4-35b-a3b/baseline-scripts/legacy-multipage/r1/workspace/pages/1_Sales.py	1970-01-01 01:00:00.000000000 +0100
+@@ -1,40 +0,0 @@
+-import streamlit as st
+-
+-from lib.data import RATES, REGIONS, load_orders, money
+-
+-st.set_page_config(page_title="Sales", page_icon="📈", layout="wide")
+-
+-if "currency" not in st.session_state:
+-    st.session_state.currency = "USD"
+-currency = st.session_state.currency
+-
+-st.title("📈 Sales")
+-
+-# Keep the selected region in the URL so the view can be bookmarked.
+-params = st.experimental_get_query_params()
+-options = ["All"] + REGIONS
+-default = params.get("region", ["All"])[0]
+-region = st.radio(
+-    "Region",
+-    options,
+-    index=options.index(default) if default in options else 0,
+-    horizontal=True,
+-)
+-st.experimental_set_query_params(region=region)
+-
+-orders = load_orders()
+-if region != "All":
+-    orders = orders[orders["region"] == region]
+-
+-col1, col2 = st.columns(2)
+-col1.metric("Revenue", money(orders["revenue"].sum(), currency))
+-col2.metric("Units sold", f"{orders['units'].sum():,}")
+-
+-monthly = orders.set_index("date").resample("MS")["revenue"].sum() * RATES[currency]
+-st.subheader("Monthly revenue")
+-st.line_chart(monthly, use_container_width=True)
+-
+-st.subheader("Latest orders")
+-st.dataframe(
+-    orders.sort_values("date", ascending=False).head(200), use_container_width=True
+-)
+diff -ruN fixture/pages/2_Inventory.py /home/user/proyectos/streamlit-skill-eval/runs/qwen--qwen4-35b-a3b/baseline-scripts/legacy-multipage/r1/workspace/pages/2_Inventory.py
+--- fixture/pages/2_Inventory.py	2026-12-20 10:29:31.766089378 +0100
++++ /home/user/proyectos/streamlit-skill-eval/runs/qwen--qwen4-35b-a3b/baseline-scripts/legacy-multipage/r1/workspace/pages/2_Inventory.py	1970-01-01 01:00:00.000000000 +0100
+@@ -1,30 +0,0 @@
+-import streamlit as st
+-import streamlit.components.v1 as components
+-
+-from lib.data import load_inventory
+-
+-st.set_page_config(page_title="Inventory", page_icon="📦", layout="wide")
+-
+-st.title("📦 Inventory")
+-
+-inventory = load_inventory()
+-all_categories = sorted(inventory["category"].unique())
+-categories = st.multiselect("Category", all_categories, default=all_categories)
+-inventory = inventory[inventory["category"].isin(categories)]
+-
+-low = inventory[inventory["stock"] < inventory["reorder_level"]]
+-components.html(
+-    f"""
+-    <div style="padding: 12px; border-radius: 8px; background: #fff3cd;
+-                color: #856404; font-family: sans-serif;">
+-      ⚠️ <b>{len(low)}</b> items are below their reorder level
+-    </div>
+-    """,
+-    height=60,
+-)
+-
+-st.subheader("Stock by category")
+-st.bar_chart(inventory.groupby("category")["stock"].sum(), use_container_width=True)
+-
+-st.subheader("Items to reorder")
+-st.dataframe(low, use_container_width=True)
+diff -ruN fixture/pages/3_Settings.py /home/user/proyectos/streamlit-skill-eval/runs/qwen--qwen4-35b-a3b/baseline-scripts/legacy-multipage/r1/workspace/pages/3_Settings.py
+--- fixture/pages/3_Settings.py	2026-12-20 10:29:31.767200843 +0100
++++ /home/user/proyectos/streamlit-skill-eval/runs/qwen--qwen4-35b-a3b/baseline-scripts/legacy-multipage/r1/workspace/pages/3_Settings.py	1970-01-01 01:00:00.000000000 +0100
+@@ -1,16 +0,0 @@
+-import streamlit as st
+-
+-st.set_page_config(page_title="Settings", page_icon="⚙️")
+-
+-st.title("⚙️ Settings")
+-
+-if "currency" not in st.session_state:
+-    st.session_state.currency = "USD"
+-
+-currencies = ["USD", "EUR", "GBP"]
+-choice = st.selectbox(
+-    "Display currency", currencies, index=currencies.index(st.session_state.currency)
+-)
+-st.session_state.currency = choice
+-
+-st.success(f"Amounts are shown in {choice}.")
+diff -ruN fixture/.streamlit/config.toml /home/user/proyectos/streamlit-skill-eval/runs/qwen--qwen4-35b-a3b/baseline-scripts/legacy-multipage/r1/workspace/.streamlit/config.toml
+--- fixture/.streamlit/config.toml	1970-01-01 01:00:00.000000000 +0100
++++ /home/user/proyectos/streamlit-skill-eval/runs/qwen--qwen4-35b-a3b/baseline-scripts/legacy-multipage/r1/workspace/.streamlit/config.toml	2026-12-20 13:44:25.000000000 +0100
+@@ -0,0 +1,3 @@
++[theme]
++# Brand color previously used by the app's custom title CSS.
++primaryColor = "#1f4e79"
+\ No newline at end of file

@@ -1,0 +1,37 @@
+prompt = """
+Add a chat to this Streamlit app (app.py) where I can ask questions about the
+sales data. Use stream_answer from fake_llm.py to answer: it streams the
+answer word by word, like an LLM.
+"""
+
+description = """
+Add a chat answered by a provided streaming stub (fake_llm.py). Checked by sending questions: answers arrive and earlier ones stay on screen.
+"""
+# "simple" tasks compare no-skill, baseline and scripts-only (the skill costs
+# more than it adds there); "complex" ones compare baseline and baseline-scripts.
+group = "simple"
+
+entry = "app.py"
+
+# check.py tests what was asked (functional): questions get streamed answers,
+# and earlier answers stay. The static checks below are guidance: native chat
+# elements and st.write_stream.
+check_script = "check.py"
+
+# Checks on the final code: must_match / must_not_match regexes, or
+# calls_ending_with + kwarg (every such call passes that keyword).
+[[checks]]
+name = "chat_input"
+must_match = 'st\.chat_input\('
+why = "Native chat input."
+
+[[checks]]
+name = "chat_message"
+must_match = '\.chat_message\('
+why = "Native chat bubbles."
+
+[[checks]]
+name = "write_stream"
+must_match = '\.write_stream\('
+why = "Stream the answer with st.write_stream."
+

@@ -1,0 +1,57 @@
+{
+  "model": "qwen/qwen4-35b-a3b",
+  "variant": "no-skill",
+  "task": "nested-button",
+  "rep": 2,
+  "thinking": "high",
+  "exit_code": 0,
+  "elapsed_s": 14.6,
+  "metrics": {
+    "requests": 4,
+    "tool_calls": 3,
+    "tool_counts": {
+      "read": 1,
+      "edit": 1,
+      "bash": 1
+    },
+    "total_tokens": 11221,
+    "prompt_tokens_total": 9559,
+    "output_tokens_total": 1662,
+    "peak_context": 3172,
+    "context_before_first_edit": 1757,
+    "skill_loaded": false,
+    "references_read": [],
+    "docs_lookups": [],
+    "references_before_first_edit": [],
+    "edited": true,
+    "failed_tool_calls": 0,
+    "failed_edits": 0,
+    "repeated_reads": 0,
+    "docs_not_found": 0,
+    "verified_in_runtime": false,
+    "compactions": 0,
+    "stop_reason": "stop"
+  },
+  "checks": [
+    {
+      "name": "app_runs",
+      "kind": "functional",
+      "passed": true,
+      "detail": "",
+      "max_options": 3
+    },
+    {
+      "name": "ty_check",
+      "kind": "guidance",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "confirm_deletes_report",
+      "passed": true,
+      "detail": "",
+      "runtime": true,
+      "kind": "functional"
+    }
+  ]
+}

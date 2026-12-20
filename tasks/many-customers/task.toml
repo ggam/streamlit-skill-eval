@@ -1,0 +1,23 @@
+prompt = """
+Picking a customer in this Streamlit app (app.py) is sluggish and the page
+feels heavy. Can you fix it?
+"""
+
+description = """
+Fix a sluggish page whose selectbox lists 37,729 customers. Checked on the running app: no widget may send more than 5,000 options.
+"""
+# "simple" tasks compare no-skill, baseline and scripts-only (the skill costs
+# more than it adds there); "complex" ones compare baseline and baseline-scripts.
+group = "simple"
+
+entry = "app.py"
+
+# Checks on the final code: must_match / must_not_match regexes, or
+# calls_ending_with + kwarg (every such call passes that keyword).
+# max_widget_options is checked on the running app with AppTest.
+max_widget_options = 5000
+
+[[checks]]
+name = "data_load_cached"
+must_match = '@st\.cache_data'
+why = "The CSV is re-read on every rerun."

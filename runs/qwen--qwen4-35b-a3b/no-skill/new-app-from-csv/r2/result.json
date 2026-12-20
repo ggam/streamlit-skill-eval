@@ -1,0 +1,114 @@
+{
+  "model": "qwen/qwen4-35b-a3b",
+  "variant": "no-skill",
+  "task": "new-app-from-csv",
+  "rep": 2,
+  "thinking": "high",
+  "exit_code": 0,
+  "elapsed_s": 50.4,
+  "metrics": {
+    "requests": 11,
+    "tool_calls": 11,
+    "tool_counts": {
+      "bash": 9,
+      "read": 1,
+      "write": 1
+    },
+    "total_tokens": 51883,
+    "prompt_tokens_total": 48097,
+    "output_tokens_total": 3786,
+    "peak_context": 8412,
+    "context_before_first_edit": 2812,
+    "skill_loaded": false,
+    "references_read": [],
+    "docs_lookups": [],
+    "references_before_first_edit": [],
+    "edited": true,
+    "failed_tool_calls": 1,
+    "failed_edits": 0,
+    "repeated_reads": 0,
+    "docs_not_found": 0,
+    "verified_in_runtime": true,
+    "compactions": 0,
+    "stop_reason": "stop"
+  },
+  "checks": [
+    {
+      "name": "app_runs",
+      "kind": "functional",
+      "passed": true,
+      "detail": "",
+      "max_options": 4
+    },
+    {
+      "name": "ty_check",
+      "kind": "guidance",
+      "passed": false,
+      "detail": "streamlit_app.py:38:32: error[invalid-argument-type] Argument to constructor `Timestamp.__new__` is incorrect: Expected `integer[Any] | float | str | ... omitted 5 union elements`, found `tuple[()] | tuple[date]`\nstreamlit_app.py:38:32: error[invalid-argument-type] Argument to constructor `Timestamp.__new__` is incorrect: Expected `integer[Any] | float | str | ... omitted 5 union elements`, found `tuple[()] | tuple[date]`\nstreamlit_app.py:91:5: error[missing-attribute] Object of type `R@__call__` has no attribute `encode`\nstreamlit_app.py:109:9: error[missing-attribute] Object of type `R@__call__` has no attribute `encode`\nstreamlit_app.py:130:9: error[missing-attribute] Object of type `R@__call__` has no attribute `encode`\nstreamlit_app.py:164:9: error[missing-attribute] Object of type `R@__call__` has no attribute `encode`\nstreamlit_app.py:189:9: error[missing-attribute] Object of type `R@__call__` has no attribute `encode`"
+    },
+    {
+      "name": "headline_kpis",
+      "kind": "functional",
+      "passed": true,
+      "detail": "",
+      "runtime": true
+    },
+    {
+      "name": "revenue_over_time",
+      "kind": "functional",
+      "passed": true,
+      "detail": "",
+      "runtime": true
+    },
+    {
+      "name": "breakdowns",
+      "kind": "functional",
+      "passed": true,
+      "detail": "",
+      "runtime": true
+    },
+    {
+      "name": "filters_work",
+      "kind": "functional",
+      "passed": true,
+      "detail": "",
+      "runtime": true
+    },
+    {
+      "name": "no_use_container_width",
+      "kind": "guidance",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "data_load_cached",
+      "kind": "guidance",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "echarts_for_charts",
+      "kind": "guidance",
+      "passed": false,
+      "detail": ""
+    },
+    {
+      "name": "chart_alt_text",
+      "kind": "guidance",
+      "passed": false,
+      "detail": "7 calls, missing on lines [119, 148, 152, 178, 202, 148, 152]"
+    },
+    {
+      "name": "page_config_title",
+      "kind": "guidance",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "no_horizontal_radio",
+      "kind": "guidance",
+      "passed": false,
+      "detail": ""
+    }
+  ]
+}

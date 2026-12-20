@@ -1,0 +1,64 @@
+{
+  "model": "qwen/qwen4-35b-a3b",
+  "variant": "scripts-only",
+  "task": "lost-items",
+  "rep": 2,
+  "thinking": "high",
+  "exit_code": 0,
+  "elapsed_s": 19.1,
+  "metrics": {
+    "requests": 8,
+    "tool_calls": 8,
+    "tool_counts": {
+      "read": 2,
+      "edit": 3,
+      "bash": 3
+    },
+    "total_tokens": 30704,
+    "prompt_tokens_total": 29360,
+    "output_tokens_total": 1344,
+    "peak_context": 4627,
+    "context_before_first_edit": 3056,
+    "skill_loaded": true,
+    "references_read": [],
+    "docs_lookups": [],
+    "references_before_first_edit": [],
+    "edited": true,
+    "failed_tool_calls": 1,
+    "failed_edits": 0,
+    "repeated_reads": 0,
+    "docs_not_found": 0,
+    "verified_in_runtime": true,
+    "compactions": 0,
+    "stop_reason": "stop"
+  },
+  "checks": [
+    {
+      "name": "app_runs",
+      "kind": "functional",
+      "passed": true,
+      "detail": "",
+      "max_options": 0
+    },
+    {
+      "name": "ty_check",
+      "kind": "guidance",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "items_kept_after_adding",
+      "passed": true,
+      "detail": "",
+      "runtime": true,
+      "kind": "functional"
+    },
+    {
+      "name": "items_kept_after_toggle",
+      "passed": true,
+      "detail": "",
+      "runtime": true,
+      "kind": "functional"
+    }
+  ]
+}

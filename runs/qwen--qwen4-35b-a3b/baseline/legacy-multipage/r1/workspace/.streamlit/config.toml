@@ -1,0 +1,8 @@
+[theme]
+# Brand accent from the app's original title color.
+primaryColor = "#1F4E79"
+
+[client]
+# Hides the developer menu natively (replaces the old #MainMenu CSS);
+# the "Made with Streamlit" footer is no longer rendered by Streamlit.
+toolbarMode = "minimal"

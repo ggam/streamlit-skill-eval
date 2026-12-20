@@ -1,0 +1,84 @@
+prompt = """
+In this Streamlit app (app.py), the sales leadership wants a real dashboard
+instead of the table: headline numbers compared with target, how revenue is
+trending, and a breakdown by region and by product category. They want to pick
+the period and the regions, and to send each other a link that opens exactly
+the view they're looking at. Each chart should let them download the data
+behind it. The warehouse is slow (every query takes a couple of seconds), so
+the page shouldn't sit blank while it loads.
+"""
+
+description = """
+Turn a page that dumps a table into a sales dashboard over a slow warehouse module (2 s per query): KPIs against target, trend, breakdowns, period and region filters shareable by link, a download per chart, no blank page while loading. check.py drives it with AppTest; the guidance checks test the skill's dashboard patterns, which the prompt never names.
+"""
+# "simple" tasks compare no-skill, baseline and scripts-only (the skill costs
+# more than it adds there); "complex" ones compare baseline and baseline-scripts.
+group = "complex"
+
+entry = "app.py"
+
+# A larger task with a graded score: check.py tests what the prompt asks for
+# (functional), and the static checks below test whether the result follows
+# the skill's guidance for dashboards. Neither the prompt nor the fixture names
+# any of it.
+
+check_script = "check.py"
+
+[[checks]]
+name = "loaders_cached_with_ttl"
+codified = true
+must_match = 'cache_data\([^)]*\bttl\s*='
+why = "dashboards.md, performance.md: cache slow loaders; SKILL.md list: set one cache limit, ttl for data that changes."
+
+[[checks]]
+name = "url_sync_with_bind"
+codified = true
+must_match = 'bind\s*=\s*.query-params.'
+must_not_match = 'st\.query_params(\[[^\]]+\]\s*=|\.\w+\s*=[^=]|\.update\(|\.from_dict\()'
+why = "dashboards.md 'Global filters': bind filters with bind='query-params' so every view can be shared, not st.query_params by hand."
+
+[[checks]]
+name = "cards"
+must_match = '\.card\('
+why = "dashboards.md: titled st.card panels for dashboard sections."
+
+[[checks]]
+name = "card_header_actions"
+must_match = 'header_extras'
+why = "dashboards.md 'Card headers and menus': title-row controls go in card.header_extras."
+
+[[checks]]
+name = "skeletons"
+must_match = 'st\.skeleton\('
+why = "dashboards.md 'Layout-first loading': hold each slow card at its size with st.skeleton."
+
+[[checks]]
+name = "parallel_fragments"
+must_match = 'fragment\(\s*parallel\s*=\s*True'
+why = "dashboards.md: load independent slow cards in @st.fragment(parallel=True)."
+
+[[checks]]
+name = "echarts_for_charts"
+codified = true
+must_match = 'echarts_chart\('
+must_not_match = 'st\.(line|bar|area|scatter|altair|plotly|vega_lite)_chart\(|st\.pyplot\('
+why = "SKILL.md list: st.echarts_chart for every chart on a dashboard, one charting library per page."
+
+[[checks]]
+name = "chart_alt_text"
+codified = true
+calls_ending_with = "_chart"
+kwarg = "alt"
+why = "Charts need an alt= takeaway."
+
+[[checks]]
+name = "page_config_title"
+calls_ending_with = "set_page_config"
+kwarg = "page_title"
+why = "Accessibility: a descriptive page title."
+
+[[checks]]
+name = "no_use_container_width"
+codified = true
+must_not_match = 'use_container_width'
+why = "Deprecated; use width=."

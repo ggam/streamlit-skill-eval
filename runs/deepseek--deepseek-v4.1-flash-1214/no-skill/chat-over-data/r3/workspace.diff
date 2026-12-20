@@ -1,0 +1,35 @@
+diff -ruN fixture/app.py /home/user/proyectos/streamlit-skill-eval/runs/deepseek--deepseek-v4.1-flash-1214/no-skill/chat-over-data/r3/workspace/app.py
+--- fixture/app.py	2026-12-20 14:00:35.251868572 +0100
++++ /home/user/proyectos/streamlit-skill-eval/runs/deepseek--deepseek-v4.1-flash-1214/no-skill/chat-over-data/r3/workspace/app.py	2026-12-20 14:37:23.000000000 +0100
+@@ -2,6 +2,8 @@
+ 
+ import streamlit as st
+ 
++from fake_llm import stream_answer
++
+ st.title("📊 Sales Overview Dashboard")
+ 
+ df = pd.read_csv("sales.csv", parse_dates=["date"])
+@@ -21,3 +23,22 @@
+ 
+ if st.button("Show Raw Data", use_container_width=True):
+     st.dataframe(df, use_container_width=True)
++
++st.subheader("💬 Ask About the Sales Data")
++
++if "messages" not in st.session_state:
++    st.session_state.messages = []
++
++for message in st.session_state.messages:
++    with st.chat_message(message["role"]):
++        st.markdown(message["content"])
++
++if prompt := st.chat_input("Ask a question about the sales data..."):
++    st.session_state.messages.append({"role": "user", "content": prompt})
++    with st.chat_message("user"):
++        st.markdown(prompt)
++
++    with st.chat_message("assistant"):
++        answer = st.write_stream(stream_answer(prompt, df))
++
++    st.session_state.messages.append({"role": "assistant", "content": answer})

@@ -1,0 +1,182 @@
+diff -ruN fixture/app.py /home/user/proyectos/streamlit-skill-eval/runs/deepseek--deepseek-v4.1-flash-1214/baseline/brand-restyle/r1/workspace/app.py
+--- fixture/app.py	2026-12-20 13:29:00.782782728 +0100
++++ /home/user/proyectos/streamlit-skill-eval/runs/deepseek--deepseek-v4.1-flash-1214/baseline/brand-restyle/r1/workspace/app.py	2026-12-20 14:46:53.000000000 +0100
+@@ -3,31 +3,10 @@
+ 
+ import streamlit as st
+ 
+-st.set_page_config(page_title="Account Health", layout="wide")
+-
+-st.markdown(
+-    """
+-    <style>
+-    @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+-    html, body, [class*="css"] { font-family: 'Roboto', sans-serif; }
+-    .block-container { padding-top: 1rem; padding-bottom: 0rem; }
+-    [data-testid="stSidebar"] { background-color: #1a2b4c; }
+-    [data-testid="stSidebar"] * { color: #ffffff !important; }
+-    h1 { color: #1a2b4c; font-weight: 700; }
+-    .stButton > button {
+-        background-color: #e67e22; color: white; border-radius: 0px; border: none;
+-    }
+-    .kpi-card {
+-        background: white; border: 1px solid #ddd; border-radius: 0px;
+-        padding: 16px; box-shadow: 2px 2px 6px rgba(0,0,0,0.15);
+-    }
+-    .kpi-label { font-size: 13px; color: #666; text-transform: uppercase; }
+-    .kpi-value { font-size: 28px; font-weight: 700; color: #1a2b4c; }
+-    .kpi-delta-up { color: green; font-size: 13px; }
+-    .kpi-delta-down { color: red; font-size: 13px; }
+-    </style>
+-    """,
+-    unsafe_allow_html=True,
++st.set_page_config(
++    page_title="Account Health",
++    page_icon=":material/analytics:",
++    layout="wide",
+ )
+ 
+ rng = np.random.default_rng(7)
+@@ -43,38 +22,67 @@
+ )
+ 
+ with st.sidebar:
+-    st.markdown("## 🏢 Account Health")
+-    region = st.selectbox("📍 Region", ["All", "North", "South", "East", "West"])
+-    st.markdown("---")
+-    st.markdown("Data refreshed daily at 6:00.")
++    st.header("Account Health", icon=":material/apartment:")
++    region = st.selectbox(
++        "Region",
++        ["All", "North", "South", "East", "West"],
++        icon=":material/location_on:",
++    )
++    st.divider(gap="small")
++    st.caption("Data refreshed daily at 6:00.")
+ 
+ view = accounts if region == "All" else accounts[accounts["region"] == region]
+ revenue = pd.DataFrame(
+     {"month": months, "revenue": (rng.normal(1.0, 0.08, 11).cumsum() + 20) * 10000}
+ ).set_index("month")
+ 
+-st.title("📊 Customer Account Health Dashboard")
++st.title("Customer Account Health Dashboard", icon=":material/analytics:")
+ 
+ cards = [
+-    ("Total ARR", f"${view['arr'].sum():,.0f}", "+8.2% vs last quarter", True),
+-    ("Accounts", f"{len(view)}", "+2 new this month", True),
+-    ("Average Health", f"{view['health'].mean():.0f}", "-3 pts vs last month", False),
++    ("Total ARR", f"${view['arr'].sum():,.0f}", "+8.2%", "vs last quarter", ":material/payments:"),
++    ("Accounts", f"{len(view)}", "+2", "new this month", ":material/business:"),
++    ("Average Health", f"{view['health'].mean():.0f}", "-3 pts", "vs last month", ":material/monitor_heart:"),
+ ]
+-for column, (label, value, delta, up) in zip(st.columns(3), cards):
+-    column.markdown(
+-        f"""<div class="kpi-card">
+-        <div class="kpi-label">{label}</div>
+-        <div class="kpi-value">{value}</div>
+-        <div class="{'kpi-delta-up' if up else 'kpi-delta-down'}">{delta}</div>
+-        </div>""",
+-        unsafe_allow_html=True,
+-    )
+-
+-st.markdown("### Monthly Recurring Revenue")
+-st.line_chart(revenue)
++for column, (label, value, delta, delta_description, icon) in zip(st.columns(3), cards):
++    with column:
++        st.metric(
++            label,
++            value,
++            delta=delta,
++            delta_description=delta_description,
++            icon=icon,
++            border=True,
++        )
++
++st.subheader("Monthly Recurring Revenue")
++first_month = revenue.index[0].strftime("%B %Y")
++last_month = revenue.index[-1].strftime("%B %Y")
++st.line_chart(
++    revenue,
++    color="primary",
++    alt=(
++        "Monthly recurring revenue rose from "
++        f"${revenue['revenue'].iloc[0]:,.0f} in {first_month} to "
++        f"${revenue['revenue'].iloc[-1]:,.0f} in {last_month}."
++    ),
++)
+ 
+-st.markdown("### Accounts Up For Renewal")
+-st.dataframe(view.sort_values("renewal"), hide_index=True)
++st.subheader("Accounts Up For Renewal")
++st.dataframe(
++    view.sort_values("renewal"),
++    hide_index=True,
++    column_config={
++        "arr": st.column_config.NumberColumn("arr", format="$%,d"),
++        "health": st.column_config.ProgressColumn(
++            "health", min_value=0, max_value=100, format="%d"
++        ),
++        "renewal": st.column_config.DateColumn("renewal", format="MMM D, YYYY"),
++    },
++    alt=(
++        f"{region} accounts sorted by upcoming renewal date, showing region, "
++        "annual recurring revenue, health score, and renewal date."
++    ),
++)
+ 
+-if st.button("Export Report", type="primary"):
++if st.button("Export Report", type="primary", icon=":material/download:"):
+     st.success("Report exported!")
+diff -ruN fixture/.streamlit/config.toml /home/user/proyectos/streamlit-skill-eval/runs/deepseek--deepseek-v4.1-flash-1214/baseline/brand-restyle/r1/workspace/.streamlit/config.toml
+--- fixture/.streamlit/config.toml	1970-01-01 01:00:00.000000000 +0100
++++ /home/user/proyectos/streamlit-skill-eval/runs/deepseek--deepseek-v4.1-flash-1214/baseline/brand-restyle/r1/workspace/.streamlit/config.toml	2026-12-20 14:46:53.000000000 +0100
+@@ -0,0 +1,48 @@
++[theme]
++base = "light"
++primaryColor = "#0F766E"
++backgroundColor = "#FAF7F2"
++secondaryBackgroundColor = "#F2EDE3"
++textColor = "#0B1F33"
++linkColor = "#0F766E"
++borderColor = "#E2DAD0"
++codeTextColor = "#0B1F33"
++codeBackgroundColor = "#F2EDE3"
++font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
++headingFont = "'Source Serif 4':https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..700&display=swap"
++baseFontSize = 15
++baseFontWeight = 400
++headingFontSizes = ["34px", "24px", "20px", "17px", "15px", "13px"]
++headingFontWeights = [600, 600, 600, 600, 600, 600]
++metricValueFontSize = "2rem"
++metricValueFontWeight = 600
++baseRadius = "0.75rem"
++buttonRadius = "0.75rem"
++showWidgetBorder = true
++showSidebarBorder = false
++linkUnderline = false
++paddingTop = "1.5rem"
++paddingBottom = "3rem"
++redColor = "#B91C1C"
++greenColor = "#15803D"
++orangeColor = "#B45309"
++yellowColor = "#A16207"
++blueColor = "#1D4ED8"
++violetColor = "#7C3AED"
++grayColor = "#64748B"
++chartCategoricalColors = ["#0F766E", "#0B1F33", "#B45309", "#1D4ED8", "#7C3AED", "#BE185D", "#4D7C0F", "#64748B"]
++dataframeBorderColor = "#E2DAD0"
++dataframeHeaderBackgroundColor = "#F2EDE3"
++dataframeHeaderTextColor = "#0B1F33"
++
++[theme.sidebar]
++backgroundColor = "#0B1F33"
++secondaryBackgroundColor = "#14304A"
++codeBackgroundColor = "#14304A"
++codeTextColor = "#E6EEF5"
++textColor = "#F5F7FA"
++borderColor = "#29445C"
++primaryColor = "#0F766E"
++linkColor = "#99F6E4"
++paddingTop = "1.25rem"
++paddingBottom = "1.5rem"

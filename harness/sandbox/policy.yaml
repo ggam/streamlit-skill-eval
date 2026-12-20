@@ -1,0 +1,10 @@
+# Sandbox policy for evaluation runs. The only network access is the
+# OpenRouter endpoint the provider declares; this file adds none, so the agent
+# cannot reach PyPI or anything else.
+version: 1
+filesystem_policy:
+  include_workdir: true
+  read_only: [/bin, /usr, /lib, /proc, /dev/urandom, /etc, /var/log, /opt]
+  read_write: [/tmp, /dev/null]
+landlock:
+  compatibility: best_effort

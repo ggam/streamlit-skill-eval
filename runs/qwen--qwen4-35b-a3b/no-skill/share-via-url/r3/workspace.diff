@@ -1,0 +1,23 @@
+diff -ruN fixture/app.py /home/user/proyectos/streamlit-skill-eval/runs/qwen--qwen4-35b-a3b/no-skill/share-via-url/r3/workspace/app.py
+--- fixture/app.py	2026-12-20 14:00:35.252320002 +0100
++++ /home/user/proyectos/streamlit-skill-eval/runs/qwen--qwen4-35b-a3b/no-skill/share-via-url/r3/workspace/app.py	2026-12-20 14:10:27.000000000 +0100
+@@ -6,7 +6,18 @@
+ 
+ df = pd.read_csv("sales.csv", parse_dates=["date"])
+ 
+-region = st.radio("Region", ["All", "North", "South", "East", "West"], horizontal=True)
++regions = ["All", "North", "South", "East", "West"]
++
++# Persist the selected region in the URL so the page link is shareable.
++if "region" in st.query_params and st.query_params["region"] in regions:
++    default_region = st.query_params["region"]
++else:
++    default_region = "All"
++
++region = st.radio("Region", regions, horizontal=True, index=regions.index(default_region))
++
++# Keep the URL in sync with the current selection.
++st.query_params["region"] = region
+ if region != "All":
+     df = df[df["region"] == region]
+ 

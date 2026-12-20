@@ -1,0 +1,28 @@
+diff -ruN fixture/app.py /home/user/proyectos/streamlit-skill-eval/runs/qwen--qwen4-35b-a3b/no-skill/lost-items/r1/workspace/app.py
+--- fixture/app.py	2026-12-19 13:23:20.842165137 +0100
++++ /home/user/proyectos/streamlit-skill-eval/runs/qwen--qwen4-35b-a3b/no-skill/lost-items/r1/workspace/app.py	2026-12-20 14:06:52.000000000 +0100
+@@ -2,17 +2,18 @@
+ 
+ st.title("Shopping list")
+ 
+-items = []
++if "items" not in st.session_state:
++    st.session_state.items = []
+ 
+ new_item = st.text_input("New item")
+-if st.button("Add"):
+-    items.append(new_item)
++if st.button("Add") and new_item:
++    st.session_state.items.append(new_item)
+ 
+ compact = st.toggle("Compact view")
+ 
+-st.write(f"{len(items)} items")
++st.write(f"{len(st.session_state.items)} items")
+ if compact:
+-    st.write(", ".join(items))
++    st.write(", ".join(st.session_state.items))
+ else:
+-    for item in items:
++    for item in st.session_state.items:
+         st.write(f"- {item}")

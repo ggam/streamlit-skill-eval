@@ -1,0 +1,55 @@
+prompt = """
+I have my sales data in sales.csv. Build me a Streamlit app to explore it:
+headline KPIs, how revenue evolves over time, and a breakdown by region and
+product category. Put the app in streamlit_app.py.
+"""
+
+description = """
+Build an exploration app from a CSV in an empty folder: KPIs, revenue over time, breakdowns by region and category. Checked by running it and changing every filter.
+"""
+# "simple" tasks compare no-skill, baseline and scripts-only (the skill costs
+# more than it adds there); "complex" ones compare baseline and baseline-scripts.
+group = "simple"
+
+entry = "streamlit_app.py"
+
+# check.py tests what was asked (functional): KPIs, revenue over time,
+# breakdowns, and filters that work. The static checks below are guidance.
+check_script = "check.py"
+
+[[checks]]
+name = "no_use_container_width"
+codified = true
+must_not_match = 'use_container_width'
+why = "Deprecated; use width=."
+
+[[checks]]
+name = "data_load_cached"
+must_match = '@st\.cache_data'
+why = "Cache data loading."
+
+[[checks]]
+name = "echarts_for_charts"
+codified = true
+must_match = 'st\.echarts_chart\('
+must_not_match = 'st\.(line|bar|area|scatter|altair|plotly|vega_lite)_chart\(|st\.pyplot\('
+why = "SKILL.md: st.echarts_chart for every chart on a dashboard, one charting library per page."
+
+[[checks]]
+name = "chart_alt_text"
+codified = true
+calls_ending_with = "_chart"
+kwarg = "alt"
+why = "Charts need an alt= takeaway."
+
+[[checks]]
+name = "page_config_title"
+calls_ending_with = "set_page_config"
+kwarg = "page_title"
+why = "Accessibility: a descriptive page title."
+
+[[checks]]
+name = "no_horizontal_radio"
+codified = true
+must_not_match = 'st\.radio\([^)]*horizontal=True'
+why = "Prefer st.segmented_control over a horizontal radio."

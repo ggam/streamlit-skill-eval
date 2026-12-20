@@ -1,0 +1,60 @@
+# The image each evaluation run's OpenShell sandbox starts from.
+#
+# Everything comes from public sources (Debian, npm, PyPI, the uv image), as
+# on a developer's machine. Streamlit is installed from PyPI like any
+# `pip install`, frontend included; see harness/sandbox/requirements.txt for
+# why that build matches the PR. The skill variant is not in the image: each
+# run uploads it.
+#
+# Build from the repository root:
+#   podman build -f harness/sandbox/Containerfile -t localhost/streamlit-skill-eval:latest .
+FROM node:24-bookworm-slim
+
+ARG PI_VERSION=1.10.0
+
+# fd and ripgrep ship in the image: pi would otherwise download them on first
+# use, which the sandbox blocks. procps (ps, pkill, pgrep) and lsof are what
+# agents use to find and stop the Streamlit servers they start, as on any
+# developer machine.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends bash ca-certificates curl fd-find git libatomic1 lsof procps ripgrep \
+    && ln -s /usr/bin/fdfind /usr/local/bin/fd \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN npm install -g --ignore-scripts "@earendil-works/pi-coding-agent@${PI_VERSION}"
+
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /usr/local/bin/
+
+# One Python environment for every run: Streamlit and the tools the skill
+# tells the agent to use. The sandbox has no network, so Playwright's Chromium
+# and its system libraries are installed here, where a developer would run
+# `playwright install` once.
+ENV UV_PYTHON_INSTALL_DIR=/opt/python \
+    UV_NO_CACHE=1 \
+    PLAYWRIGHT_BROWSERS_PATH=/opt/ms-playwright
+COPY harness/sandbox/requirements.txt /tmp/requirements.txt
+RUN uv venv --python 3.12 /opt/venv \
+    && uv pip install --python /opt/venv/bin/python -r /tmp/requirements.txt \
+    && /opt/venv/bin/playwright install --with-deps chromium \
+    && rm -rf /var/lib/apt/lists/* /tmp/requirements.txt
+
+# The bundled skill is replaced by a link to the folder each run uploads, so
+# the agent finds the run's variant wherever it looks, and no variant name
+# appears in any path.
+RUN skill_dir="$(/opt/venv/bin/python -c 'import pathlib, streamlit; print(pathlib.Path(streamlit.__file__).parent / ".agents/skills/developing-with-streamlit")')" \
+    && rm -rf "$skill_dir" \
+    && ln -s /tmp/skill "$skill_dir" \
+    && echo "$skill_dir" > /opt/skill-path
+
+ENV PATH=/opt/venv/bin:$PATH \
+    VIRTUAL_ENV=/opt/venv \
+    UV_PROJECT_ENVIRONMENT=/opt/venv \
+    UV_NO_SYNC=1 \
+    PI_CODING_AGENT_DIR=/tmp/pi-agent \
+    STREAMLIT_BROWSER_GATHER_USAGE_STATS=false
+
+RUN mkdir -p /workspace && chown node:node /workspace
+USER node
+WORKDIR /workspace
+
+CMD ["sleep", "infinity"]

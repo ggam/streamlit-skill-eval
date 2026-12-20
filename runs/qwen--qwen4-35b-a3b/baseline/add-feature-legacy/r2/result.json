@@ -1,0 +1,108 @@
+{
+  "model": "qwen/qwen4-35b-a3b",
+  "variant": "baseline",
+  "task": "add-feature-legacy",
+  "rep": 2,
+  "thinking": "high",
+  "exit_code": 0,
+  "elapsed_s": 60.8,
+  "metrics": {
+    "requests": 21,
+    "tool_calls": 25,
+    "tool_counts": {
+      "read": 6,
+      "bash": 18,
+      "edit": 1
+    },
+    "total_tokens": 563720,
+    "prompt_tokens_total": 551143,
+    "output_tokens_total": 12577,
+    "peak_context": 36486,
+    "context_before_first_edit": 24490,
+    "skill_loaded": true,
+    "references_read": [
+      "selection-widgets.md",
+      "charts.md",
+      "agent-api.md"
+    ],
+    "docs_lookups": [
+      "st.pills",
+      "st.pills",
+      "st.download_button",
+      "st.line_chart",
+      "st.segmented_control"
+    ],
+    "references_before_first_edit": [
+      "selection-widgets.md",
+      "charts.md"
+    ],
+    "edited": true,
+    "failed_tool_calls": 2,
+    "failed_edits": 0,
+    "repeated_reads": 1,
+    "docs_not_found": 0,
+    "verified_in_runtime": true,
+    "compactions": 0,
+    "stop_reason": "stop"
+  },
+  "checks": [
+    {
+      "name": "app_runs",
+      "kind": "functional",
+      "passed": true,
+      "detail": "",
+      "max_options": 0
+    },
+    {
+      "name": "ty_check",
+      "kind": "guidance",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "pick_several_categories",
+      "kind": "functional",
+      "passed": true,
+      "detail": "",
+      "runtime": true
+    },
+    {
+      "name": "category_chart_shown",
+      "kind": "functional",
+      "passed": true,
+      "detail": "",
+      "runtime": true
+    },
+    {
+      "name": "download_rows",
+      "kind": "functional",
+      "passed": true,
+      "detail": "",
+      "runtime": true
+    },
+    {
+      "name": "no_new_use_container_width",
+      "kind": "guidance",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "pills_or_segmented_for_categories",
+      "kind": "guidance",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "echarts_for_new_chart",
+      "kind": "guidance",
+      "passed": false,
+      "detail": ""
+    },
+    {
+      "name": "chart_alt_text",
+      "kind": "guidance",
+      "passed": true,
+      "detail": ""
+    }
+  ]
+}

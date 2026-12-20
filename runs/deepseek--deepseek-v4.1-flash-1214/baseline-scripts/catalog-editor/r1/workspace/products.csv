@@ -1,0 +1,46 @@
+sku,name,category,price,stock,active
+HA-1002,Laptop stand Basic,Hardware,92.65,217,False
+HA-1005,Laptop stand Pro,Hardware,679.12,173,True
+HA-1010,Laptop stand Max,Hardware,1340.64,1,True
+HA-1019,USB-C dock Basic,Hardware,167.98,90,True
+HA-1023,USB-C dock Pro,Hardware,1263.77,47,True
+HA-1027,Monitor arm Basic,Hardware,309.36,202,True
+HA-1031,Monitor arm Pro,Hardware,458.44,137,True
+HA-1032,Monitor arm Max,Hardware,1177.2,99,True
+HA-1040,Keyboard Basic,Hardware,124.66,179,False
+HA-1049,Keyboard Pro,Hardware,1244.92,161,True
+HA-1057,Keyboard Max,Hardware,1217.76,222,True
+HA-1065,Mouse Basic,Hardware,399.53,130,False
+HA-1074,Mouse Pro,Hardware,904.21,190,True
+HA-1075,Webcam Basic,Hardware,137.71,155,True
+HA-1081,Webcam Pro,Hardware,1241.4,25,True
+HA-1082,Webcam Max,Hardware,314.39,112,False
+SO-1085,Backup suite Basic,Software,183.68,0,True
+SO-1094,Backup suite Pro,Software,865.89,0,True
+SO-1100,Backup suite Max,Software,126.56,0,False
+SO-1105,Antivirus Basic,Software,298.73,0,True
+SO-1107,Antivirus Pro,Software,359.44,0,True
+SO-1115,Antivirus Max,Software,1113.03,0,True
+SO-1123,Office license Basic,Software,863.63,0,False
+SO-1127,Office license Pro,Software,723.41,0,True
+SO-1135,Design tool Basic,Software,507.32,0,True
+SO-1137,Design tool Pro,Software,105.43,0,True
+SO-1141,Design tool Max,Software,1188.59,0,True
+SO-1146,VPN seat Basic,Software,567.23,0,True
+SO-1153,VPN seat Pro,Software,444.1,0,True
+SO-1155,VPN seat Max,Software,542.43,0,True
+SE-1160,Onsite repair Basic,Services,466.2,0,True
+SE-1165,Onsite repair Pro,Services,239.66,0,True
+SE-1169,Setup visit Basic,Services,414.37,0,True
+SE-1173,Setup visit Pro,Services,1331.54,0,True
+SE-1176,Data migration Basic,Services,762.91,0,True
+SE-1185,Data migration Pro,Services,1370.78,0,True
+SE-1186,Health check Basic,Services,25.77,0,True
+SE-1193,Health check Pro,Services,1213.99,0,True
+TR-1200,Excel course Basic,Training,696.61,0,True
+TR-1209,Excel course Pro,Training,1296.31,0,True
+TR-1214,Security workshop Basic,Training,490.97,0,True
+TR-1217,Security workshop Pro,Training,380.85,0,True
+TR-1221,Onboarding day Basic,Training,50.84,0,True
+TR-1223,Onboarding day Pro,Training,419.38,0,True
+TR-1232,Onboarding day Max,Training,880.39,0,True

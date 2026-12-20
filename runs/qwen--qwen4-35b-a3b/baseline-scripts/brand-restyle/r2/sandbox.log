@@ -1,0 +1,35 @@
+## create: exit 0
+
+Created sandbox: sse-23f13c8ae4de
+
+  [0.0s] Requesting compute...
+
+## upload skill: exit 0
+Uploading /tmp/skill-eval-5t5u_d6u/stage/skill -> sandbox:/tmp
+✓ Upload complete: /tmp/skill
+
+## upload pi-agent: exit 0
+Uploading /tmp/skill-eval-5t5u_d6u/stage/pi-agent -> sandbox:/tmp
+✓ Upload complete: /tmp/pi-agent
+
+## upload prompt.md: exit 0
+Uploading /tmp/skill-eval-5t5u_d6u/stage/prompt.md -> sandbox:/tmp
+✓ Upload complete: /tmp/prompt.md
+
+## upload fixture: exit 0
+Uploading /tmp/skill-eval-5t5u_d6u/stage/fixture -> sandbox:/tmp
+✓ Upload complete: /tmp/fixture
+
+## move fixture: exit 0
+
+## pi: exit 0
+--- end of pi output:
+e, the checker passes with the filter and export button exercised, and lint shows 0 errors. The single lint warning (prefer `st.echarts_chart` for new charts) doesn't apply here: this is the pre-existing simple line chart, and the built-in chart already picks up the brand teal from `primaryColor`, so converting would add complexity without changing the look.\n\n## What changed\n\n**New: `.streamlit/config.toml`** — the entire brand now lives in theme config, which is what makes it upgrade-proof. No private class names, no injected CSS to break on the next Streamlit release:\n\n- `primaryColor = \"#0F766E\"` — teal buttons, links, and active widgets\n- `backgroundColor = \"#FAF7F2\"` — warm off-white page, with a slightly deeper `#F1EBE1` for widget surfaces\n- `font` = **Inter** for body, `headingFont` = **Source Serif 4** for headings (loaded via Google Fonts URLs, the supported mechanism)\n- `baseRadius` / `buttonRadius = \"medium\"` — softly rounded corners everywhere\n- `[theme.sidebar]` — full dark-navy contrast set (`#0B1F33` background, light `#E8EEF4` text, lighter teal `#14B8A6` for selected segments, adjusted borders/code colors) so nothing inherits light-mode colors\n- `paddingTop`/`paddingBottom` replace the old `.block-container` CSS hack\n- A brand-first chart palette so future charts stay on-brand\n\n**Rewritten: `app.py`**\n\n- **Removed the entire `<style>` block** — that was the fragile part. Roboto CSS, `!important` overrides, square-corner overrides, and the hand-rolled `.kpi-card` HTML are all gone.\n- KPI cards are now native `st.metric` with `border=True` and real deltas (`delta_description` carries \"vs last quarter\" etc.), so they get theme styling, equal heights, and accessible arrows for free.\n- Region filter is now a `st.segmented_control` (all five options visible, one tap to switch) — same filter, same behavior, more polished.\n- Emojis replaced with Material Symbols icons (`icon=` on title elements, header, and the export button), sentence-cased headings, caption instead of a divider + text.\n- The renewal table now formats ARR as currency, health as a progress bar, and dates readably.\n- Charts and tables got descriptive `alt` text for screen readers.\n\nAll content — data, KPIs, chart, table, export button, refresh note — is preserved.\n\nTo see it: refresh the running app (TOML theme changes apply on the next rerun), or start it with `streamlit run app.py`."}],"api":"openai-completions","provider":"openrouter","model":"qwen/qwen4-35b-a3b","usage":{"input":618,"output":1042,"cacheRead":36864,"cacheWrite":0,"reasoning":433,"totalTokens":38524,"cost":{"input":0.000014832,"output":0.000150048,"cacheRead":0.0000442368,"cacheWrite":0,"total":0.000501952,"totalFromProvider":true}},"stopReason":"stop","timestamp":1797772604432,"responseId":"gen-1797772604-pf08HE7mmJI6iVaxsLIW","rawStopReason":"stop","durationMs":2966,"thinkingLevel":"high"}],"willRetry":false}
+{"type":"agent_settled","aborted":false}
+
+## copy session: exit 0
+
+## download /workspace: exit 0
+Downloading sandbox:/workspace -> /home/user/proyectos/streamlit-skill-eval/runs/qwen--qwen4-35b-a3b/baseline-scripts/brand-restyle/r2/workspace
+✓ Download complete
+

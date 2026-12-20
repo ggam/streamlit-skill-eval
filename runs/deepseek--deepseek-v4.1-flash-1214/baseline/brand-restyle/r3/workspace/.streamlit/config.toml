@@ -1,0 +1,43 @@
+[theme]
+base = "light"
+primaryColor = "#0F766E"
+backgroundColor = "#FAF7F2"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#1F2933"
+linkColor = "#0F766E"
+borderColor = "#DED5C8"
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+headingFont = "'Source Serif 4':https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@500;600;700&display=swap"
+headingFontSizes = ["2.25rem", "1.75rem", "1.375rem", "1.125rem", "1rem", "0.875rem"]
+headingFontWeights = [700, 700, 600, 600, 500, 500]
+baseRadius = "0.75rem"
+buttonRadius = "0.5rem"
+metricValueFontSize = "2rem"
+metricValueFontWeight = 700
+showSidebarBorder = false
+paddingTop = "1.75rem"
+paddingBottom = "2.5rem"
+dataframeBorderColor = "#DED5C8"
+dataframeHeaderBackgroundColor = "#0B1F33"
+dataframeHeaderTextColor = "#F8FAFC"
+chartCategoricalColors = [
+    "#0F766E",
+    "#0B1F33",
+    "#C2703D",
+    "#6B8F71",
+    "#C9A227",
+    "#5B7083",
+    "#A85D6B",
+]
+
+[theme.sidebar]
+backgroundColor = "#0B1F33"
+secondaryBackgroundColor = "#14304A"
+codeBackgroundColor = "#14304A"
+codeTextColor = "#E2E8F0"
+textColor = "#F1F5F9"
+borderColor = "#2A4A66"
+primaryColor = "#0F766E"
+linkColor = "#5EEAD4"
+paddingTop = "1.25rem"
+paddingBottom = "1.5rem"

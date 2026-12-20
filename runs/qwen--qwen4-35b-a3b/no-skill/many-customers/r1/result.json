@@ -1,0 +1,63 @@
+{
+  "model": "qwen/qwen4-35b-a3b",
+  "variant": "no-skill",
+  "task": "many-customers",
+  "rep": 1,
+  "thinking": "high",
+  "exit_code": 0,
+  "elapsed_s": 54.5,
+  "metrics": {
+    "requests": 15,
+    "tool_calls": 16,
+    "tool_counts": {
+      "bash": 14,
+      "read": 1,
+      "write": 1
+    },
+    "total_tokens": 65235,
+    "prompt_tokens_total": 62279,
+    "output_tokens_total": 2956,
+    "peak_context": 6943,
+    "context_before_first_edit": 2095,
+    "skill_loaded": false,
+    "references_read": [],
+    "docs_lookups": [],
+    "references_before_first_edit": [],
+    "edited": true,
+    "failed_tool_calls": 4,
+    "failed_edits": 0,
+    "repeated_reads": 0,
+    "docs_not_found": 0,
+    "verified_in_runtime": true,
+    "compactions": 0,
+    "stop_reason": "stop"
+  },
+  "checks": [
+    {
+      "name": "app_runs",
+      "kind": "functional",
+      "passed": true,
+      "detail": "",
+      "max_options": 37729
+    },
+    {
+      "name": "ty_check",
+      "kind": "guidance",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "max_widget_options",
+      "kind": "functional",
+      "passed": false,
+      "detail": "largest option list: 37729 (limit 5000)",
+      "runtime": true
+    },
+    {
+      "name": "data_load_cached",
+      "kind": "guidance",
+      "passed": true,
+      "detail": ""
+    }
+  ]
+}

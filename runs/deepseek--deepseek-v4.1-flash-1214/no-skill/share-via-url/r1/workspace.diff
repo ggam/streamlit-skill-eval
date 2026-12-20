@@ -1,0 +1,32 @@
+diff -ruN fixture/app.py /home/user/proyectos/streamlit-skill-eval/runs/deepseek--deepseek-v4.1-flash-1214/no-skill/share-via-url/r1/workspace/app.py
+--- fixture/app.py	2026-12-20 14:00:35.252320002 +0100
++++ /home/user/proyectos/streamlit-skill-eval/runs/deepseek--deepseek-v4.1-flash-1214/no-skill/share-via-url/r1/workspace/app.py	2026-12-20 14:33:28.000000000 +0100
+@@ -6,7 +6,27 @@
+ 
+ df = pd.read_csv("sales.csv", parse_dates=["date"])
+ 
+-region = st.radio("Region", ["All", "North", "South", "East", "West"], horizontal=True)
++REGIONS = ["All", "North", "South", "East", "West"]
++
++# Restore the selected region from a shared page link.
++requested_region = st.query_params.get("region", "All")
++if requested_region not in REGIONS:
++    requested_region = "All"
++
++region = st.radio(
++    "Region",
++    REGIONS,
++    index=REGIONS.index(requested_region),
++    horizontal=True,
++)
++
++# Keep the URL in sync so the current selection can be copied and shared.
++if region == "All":
++    if "region" in st.query_params:
++        del st.query_params["region"]
++else:
++    st.query_params["region"] = region
++
+ if region != "All":
+     df = df[df["region"] == region]
+ 

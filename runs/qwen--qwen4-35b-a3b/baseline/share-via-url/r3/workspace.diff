@@ -1,0 +1,18 @@
+diff -ruN fixture/app.py /home/user/proyectos/streamlit-skill-eval/runs/qwen--qwen4-35b-a3b/baseline/share-via-url/r3/workspace/app.py
+--- fixture/app.py	2026-12-20 14:00:35.252320002 +0100
++++ /home/user/proyectos/streamlit-skill-eval/runs/qwen--qwen4-35b-a3b/baseline/share-via-url/r3/workspace/app.py	2026-12-20 14:10:34.000000000 +0100
+@@ -6,7 +6,13 @@
+ 
+ df = pd.read_csv("sales.csv", parse_dates=["date"])
+ 
+-region = st.radio("Region", ["All", "North", "South", "East", "West"], horizontal=True)
++region = st.radio(
++    "Region",
++    ["All", "North", "South", "East", "West"],
++    horizontal=True,
++    key="region",  # URL param name: ?region=...
++    bind="query-params",  # keeps the selection in the URL so links are shareable
++)
+ if region != "All":
+     df = df[df["region"] == region]
+ 

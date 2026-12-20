@@ -1,0 +1,26 @@
+prompt = """
+In this Streamlit app (app.py), make the selected region shareable: if I copy
+the page link and send it to someone, they should open the app with the same
+region selected.
+"""
+
+description = """
+Make the selected region shareable through the page link. Checked by picking a region and reopening the app with the URL a user would copy.
+"""
+# "simple" tasks compare no-skill, baseline and scripts-only (the skill costs
+# more than it adds there); "complex" ones compare baseline and baseline-scripts.
+group = "simple"
+
+entry = "app.py"
+
+# check.py tests what was asked (functional): a link with a region opens the
+# app with that region selected, however the agent syncs the URL. The static
+# check below is guidance: the skill's way to do it.
+check_script = "check.py"
+
+[[checks]]
+name = "url_sync_with_bind"
+codified = true
+must_match = 'bind\s*=\s*.query-params.'
+must_not_match = 'st\.query_params(\[[^\]]+\]\s*=|\.\w+\s*=[^=]|\.update\(|\.from_dict\()'
+why = "session-state.md: bind='query-params' with key= instead of syncing st.query_params by hand."

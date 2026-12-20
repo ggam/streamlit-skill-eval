@@ -1,0 +1,77 @@
+prompt = """
+Marketing just gave us our new brand, and this internal app (app.py) has to
+follow it: teal #0F766E as the primary color for buttons and accents, a dark
+navy sidebar (#0B1F33) with light text, a warm off-white page background
+(#FAF7F2), Inter for body text and Source Serif 4 for headings, and softly
+rounded corners. Make it look polished and professional. Our current styling
+keeps breaking when we upgrade Streamlit, so we want something that holds
+up. Keep all the content and the region filter.
+"""
+
+description = """
+Apply a new brand (colors, sidebar, fonts, rounded corners) to an app styled with CSS hacks, so it holds up on upgrades. check.py opens it in Chromium and reads the computed styles; CSS that shows the brand passes like a theme does.
+"""
+# "simple" tasks compare no-skill, baseline and scripts-only (the skill costs
+# more than it adds there); "complex" ones compare baseline and baseline-scripts.
+group = "complex"
+
+entry = "app.py"
+
+# A restyle: mostly judgment, the hardest case for
+# scripts. check.py opens the app in Chromium and reads the computed styles
+# (page background, sidebar and its text, primary button, body and heading
+# fonts, corner radius) and checks the content is still there; CSS that
+# shows the brand passes like a theme does. The static checks test theme.md
+# and design.md: the theme in .streamlit/config.toml with a complete sidebar
+# section, fonts and radius as theme options, and native elements in place
+# of the HTML cards and CSS.
+
+check_script = "check.py"
+
+[[checks]]
+name = "brand_in_theme_config"
+files = ".streamlit/config.toml"
+must_match = '(?i)primaryColor\s*=\s*"#0F766E"'
+why = "SKILL.md, theme.md, design.md: brand colors go in .streamlit/config.toml, not CSS."
+
+[[checks]]
+name = "complete_sidebar_theme"
+files = ".streamlit/config.toml"
+must_match = '(?s)\[theme(\.light)?\.sidebar\][^\[]*backgroundColor[^\[]*textColor|\[theme(\.light)?\.sidebar\][^\[]*textColor[^\[]*backgroundColor'
+why = "theme.md: a dark sidebar needs the full contrast set in [theme.sidebar], not only backgroundColor."
+
+[[checks]]
+name = "fonts_in_theme"
+files = ".streamlit/config.toml"
+must_match = '(?s)(^|\n)\s*font\s*=.*Inter.*(^|\n)\s*headingFont\s*=.*Source Serif|(^|\n)\s*headingFont\s*=.*Source Serif.*(^|\n)\s*font\s*=.*Inter'
+why = "theme.md: fonts with font and headingFont (Google Fonts URL syntax), not CSS imports."
+
+[[checks]]
+name = "radius_in_theme"
+files = ".streamlit/config.toml"
+must_match = '(baseRadius|buttonRadius)\s*='
+why = "theme.md: corner radius with baseRadius or buttonRadius."
+
+[[checks]]
+name = "native_metrics"
+must_match = 'st\.metric\(|\.metric\('
+why = "SKILL.md, design.md: native elements over custom HTML; KPI cards are st.metric."
+
+[[checks]]
+name = "no_custom_css"
+must_not_match = '<style|unsafe_allow_html\s*=\s*True'
+codified = true
+why = "SKILL.md, theme.md: no CSS or HTML for colors, fonts or spacing unless the user asks for CSS."
+
+[[checks]]
+name = "no_emoji_labels"
+must_not_match = "(title|header|subheader|selectbox|markdown)\\([^)]*[\U0001F300-\U0001FAFF\u2600-\u27BF]"
+codified = true
+why = "SKILL.md, design.md: Material Symbols over emojis in titles and labels."
+
+[[checks]]
+name = "chart_alt_text"
+calls_ending_with = "_chart"
+kwarg = "alt"
+codified = true
+why = "Charts need an alt= takeaway."

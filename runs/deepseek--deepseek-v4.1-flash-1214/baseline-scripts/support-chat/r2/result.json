@@ -1,0 +1,146 @@
+{
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "variant": "baseline-scripts",
+  "task": "support-chat",
+  "rep": 2,
+  "thinking": "high",
+  "exit_code": 0,
+  "elapsed_s": 93.7,
+  "metrics": {
+    "requests": 10,
+    "tool_calls": 16,
+    "tool_counts": {
+      "bash": 9,
+      "read": 5,
+      "write": 1,
+      "edit": 1
+    },
+    "total_tokens": 220624,
+    "prompt_tokens_total": 210277,
+    "output_tokens_total": 10347,
+    "peak_context": 33582,
+    "context_before_first_edit": 27020,
+    "skill_loaded": true,
+    "references_read": [
+      "chat-ui.md",
+      "selection-widgets.md"
+    ],
+    "docs_lookups": [
+      "st.feedback",
+      "st.chat_input",
+      "st.write_stream"
+    ],
+    "references_before_first_edit": [
+      "chat-ui.md",
+      "selection-widgets.md"
+    ],
+    "edited": true,
+    "failed_tool_calls": 1,
+    "failed_edits": 0,
+    "repeated_reads": 0,
+    "docs_not_found": 0,
+    "verified_in_runtime": true,
+    "compactions": 0,
+    "stop_reason": "stop"
+  },
+  "checks": [
+    {
+      "name": "app_runs",
+      "kind": "functional",
+      "passed": true,
+      "detail": "",
+      "max_options": 0
+    },
+    {
+      "name": "ty_check",
+      "kind": "guidance",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "conversation_stays_on_screen",
+      "kind": "functional",
+      "passed": true,
+      "detail": "",
+      "runtime": true
+    },
+    {
+      "name": "assistant_gets_earlier_messages",
+      "kind": "functional",
+      "passed": true,
+      "detail": "",
+      "runtime": true
+    },
+    {
+      "name": "every_reply_can_be_rated",
+      "kind": "functional",
+      "passed": true,
+      "detail": "",
+      "runtime": true
+    },
+    {
+      "name": "rating_kept_after_next_message",
+      "kind": "functional",
+      "passed": true,
+      "detail": "",
+      "runtime": true
+    },
+    {
+      "name": "attachment_reaches_assistant",
+      "kind": "functional",
+      "passed": true,
+      "detail": "",
+      "runtime": true
+    },
+    {
+      "name": "new_conversation_starts_empty",
+      "kind": "functional",
+      "passed": true,
+      "detail": "",
+      "runtime": true
+    },
+    {
+      "name": "earlier_conversation_reopens",
+      "kind": "functional",
+      "passed": true,
+      "detail": "",
+      "runtime": true
+    },
+    {
+      "name": "streams_with_write_stream",
+      "kind": "guidance",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "files_through_chat_input",
+      "kind": "guidance",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "ratings_with_feedback",
+      "kind": "guidance",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "ratings_persist",
+      "kind": "guidance",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "stable_message_ids",
+      "kind": "guidance",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "no_emoji_in_title",
+      "kind": "guidance",
+      "passed": true,
+      "detail": ""
+    }
+  ]
+}

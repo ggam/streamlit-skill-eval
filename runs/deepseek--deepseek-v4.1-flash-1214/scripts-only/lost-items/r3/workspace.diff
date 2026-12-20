@@ -1,0 +1,15 @@
+diff -ruN fixture/app.py /home/user/proyectos/streamlit-skill-eval/runs/deepseek--deepseek-v4.1-flash-1214/scripts-only/lost-items/r3/workspace/app.py
+--- fixture/app.py	2026-12-19 13:23:20.842165137 +0100
++++ /home/user/proyectos/streamlit-skill-eval/runs/deepseek--deepseek-v4.1-flash-1214/scripts-only/lost-items/r3/workspace/app.py	2026-12-20 14:38:28.000000000 +0100
+@@ -2,7 +2,10 @@
+ 
+ st.title("Shopping list")
+ 
+-items = []
++if "shopping_items" not in st.session_state:
++    st.session_state.shopping_items = []
++
++items = st.session_state.shopping_items
+ 
+ new_item = st.text_input("New item")
+ if st.button("Add"):

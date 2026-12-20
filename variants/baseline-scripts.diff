@@ -1,0 +1,60 @@
+diff --git a/variants/baseline/SKILL.md b/variants/baseline-scripts/SKILL.md
+index 961ddb6..4f674ba 100644
+--- a/variants/baseline/SKILL.md
++++ b/variants/baseline-scripts/SKILL.md
+@@ -80,7 +80,7 @@ Step 2: Identify task type and load appropriate reference(s)
+     ↓
+ Step 3: Apply guidance from reference to edit code
+     ↓
+-Step 4: Verify the change in the running app (agent API)
++Step 4: Check the change with assets/scripts/check_app.py
+     ↓
+ Step 5: Tell the user how to see the change
+ ```
+@@ -134,21 +134,38 @@ Use this routing table to select reference(s).
+ ### Step 3: Apply Guidance to Edit Code
+ 
+ 1. Apply the patterns and recommendations from the reference(s) you read, and preserve existing functionality while adding improvements.
+-2. Type check the edited Python files with `ty` (recommended) or `mypy`, using the project's configured checker if it has one. Streamlit's public API is typed and tested with both, so wrong API use is reported before the app runs. When the project configures `ruff` (in `pyproject.toml`, `ruff.toml`, or `.ruff.toml`), also run `ruff check` and `ruff format --check`. Install and run notes are in `references/environment-setup.md`; an example is in `references/best-practices.md`.
++2. When the project configures `ruff` (in `pyproject.toml`, `ruff.toml`, or `.ruff.toml`), run `ruff check` and `ruff format --check`. Type checking is part of Step 4.
+ 
+-### Step 4: Verify the Change in the Running App
++### Step 4: Check the Change
+ 
+-Before you report the change as done, confirm that the app runs and behaves as intended in the real Streamlit runtime:
++Before you report the change as done, check it with one command, using the Python environment the app runs in:
+ 
+-1. Read `references/agent-api.md` and follow it: start a separate headless instance with the agent API, load the app, drive what you changed, and check the server's console output after each request.
+-2. Check the app you created, or what you changed, against the accessibility rules in the [quick reference](#best-practices-quick-reference), and fix failures.
+-3. Stop the instance when you're done.
++```bash
++python <this skill's directory>/assets/scripts/check_app.py app.py \
++    [--query NAME=VALUE] [--page PAGE] [--set KEY_OR_LABEL=VALUE] [--click KEY_OR_LABEL] [--chat TEXT] ...
++```
++
++It type checks the app's folder with `ty` (when installed), then runs the app headless with `st.testing.v1.AppTest`: first with the given query parameters, then once after each `--page` (switch to another page by URL path, title, or file), `--set` (a widget value, JSON when it parses), `--click` (a button, or flipping a checkbox or toggle) and `--chat` (a message to `st.chat_input`), in order. It also runs every page of a multipage app and tries every input widget once with another value. It prints `OK` or `FAILED` with each problem and the app line it came from, then a summary of the last page: widgets, metrics, tables, chat messages, Session State, and the URL a user would copy. It needs no server.
++
++1. Run it once, with the `--query`, `--set`, and `--click` steps that exercise what you changed. If it prints `OK` and the widgets and text are what you expect, the check is done: don't repeat it or start a server.
++2. If it prints `FAILED`, fix the problems and run the same command again.
++3. Check the app you created, or what you changed, against the accessibility rules in the [quick reference](#best-practices-quick-reference), and fix failures.
++
++Then lint what you changed, from the app's folder:
++
++```bash
++python <this skill's directory>/assets/scripts/lint_app.py
++```
++
++It reads the source only and lists, one line each, what in the lines you changed (from `git diff`) goes against current Streamlit practice, with the reference that explains it: `error` for deprecated or removed APIs and other rules, `warn` for preferences. Fix the errors, and apply a warning unless the app or the request needs otherwise. Findings in code you didn't change are only counted; leave them unless the user asked you to modernize the app.
++
++Use the agent API (`references/agent-api.md`) only when the user asks for it or what you changed can't be reached with `AppTest`, such as custom components or behavior that needs a real browser.
+ 
+-If the app needs credentials, secrets, or services you don't have, or you can't run a background process, say so instead of changing the code to make it run. If a failure comes from a bug in Streamlit itself rather than the app's code, read `references/reporting-bugs.md` and offer to report it.
++If the app needs credentials, secrets, or services you don't have, say so instead of changing the code to make it run. If a failure comes from a bug in Streamlit itself rather than the app's code, read `references/reporting-bugs.md` and offer to report it.
+ 
+ ### Step 5: Tell the User How to See the Change
+ 
+-Check whether the user's app is already running, usually as a Streamlit process listening on port 8501 or nearby (on macOS and Linux: `lsof -nP -iTCP -sTCP:LISTEN | grep ':85'`). If it is, saved edits show up after a rerun or page refresh; otherwise, offer to start it with `streamlit run [path/to/app.py]`.
++Tell the user that if the app is already running, saved edits show up after a rerun or page refresh, and otherwise to start it with `streamlit run [path/to/app.py]`. Don't check for running processes.
+ 
+ ## Stopping Points
+ 

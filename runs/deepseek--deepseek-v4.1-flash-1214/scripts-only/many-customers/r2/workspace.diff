@@ -1,0 +1,48 @@
+diff -ruN fixture/app.py /home/user/proyectos/streamlit-skill-eval/runs/deepseek--deepseek-v4.1-flash-1214/scripts-only/many-customers/r2/workspace/app.py
+--- fixture/app.py	2026-12-19 12:44:45.267739877 +0100
++++ /home/user/proyectos/streamlit-skill-eval/runs/deepseek--deepseek-v4.1-flash-1214/scripts-only/many-customers/r2/workspace/app.py	2026-12-20 14:36:49.000000000 +0100
+@@ -2,11 +2,42 @@
+ 
+ import streamlit as st
+ 
++MAX_SUGGESTIONS = 100
++
++
++@st.cache_data(ttl=3600)
++def load_data():
++    orders = pd.read_csv("orders.csv", parse_dates=["date"])
++    customers = sorted(orders["customer"].unique().tolist())
++    return orders, customers
++
++
+ st.title("Customer lookup")
+ 
+-orders = pd.read_csv("orders.csv", parse_dates=["date"])
++orders, customers = load_data()
++
++query = st.text_input("Search customers", placeholder="Type a name or number").strip()
++
++if query:
++    query_folded = query.casefold()
++    matches = [c for c in customers if query_folded in c.casefold()]
++else:
++    matches = customers
++
++total_matches = len(matches)
++matches = matches[:MAX_SUGGESTIONS]
++
++if not matches:
++    st.info("No customers match your search.")
++    st.stop()
++
++if total_matches > len(matches):
++    st.caption(
++        f"Showing {len(matches):,} of {total_matches:,} matching customers. "
++        "Refine your search to see more."
++    )
+ 
+-customer = st.selectbox("Customer", sorted(orders["customer"].unique()))
++customer = st.selectbox("Customer", matches)
+ 
+ rows = orders[orders["customer"] == customer]
+ col1, col2 = st.columns(2)

@@ -1,0 +1,96 @@
+prompt = """
+We upgraded Streamlit to the latest version and our store operations app
+(Home.py and the pages folder; we start it with `streamlit run Home.py`)
+broke: the Sales page crashes. Please fix it, and modernize the app: update it
+to current Streamlit best practices, not just the deprecated calls. Where
+Streamlit's current defaults or built-in options now do what our code does by
+hand, use them, and check if we can remove some of our custom CSS. Streamlit
+is already upgraded, so don't ask me about versions or wait for me to approve
+a plan: go ahead.
+
+Don't lose anything: every page, filter and setting has to keep working, and
+the links people have bookmarked, like the Sales page filtered to one region,
+must still open the same page and view.
+"""
+
+description = """
+After an upgrade, the Sales page of an old multipage app (Home.py and pages/) crashes on a removed API: fix it, modernize the app, and keep every page, filter, setting and bookmarked link working. check.py opens every page, the old page URLs, a ?region= bookmark, a setting that must reach another page, and the filters.
+"""
+# "simple" tasks compare no-skill, baseline and scripts-only (the skill costs
+# more than it adds there); "complex" ones compare baseline and baseline-scripts.
+group = "complex"
+
+entry = "Home.py"
+
+# A refactor, where bi-dashboard is a build. check.py
+# tests what the prompt asks for (functional: every page runs, old URLs and
+# the ?region= bookmark still work, the currency setting reaches other pages,
+# the filters work). The static checks below test the skill's modernizing
+# guidance, which lives only in the references (modernizing.md,
+# multipage-apps.md, session-state.md) apart from a few SKILL.md defaults.
+# A minimal fix that keeps pages/ passes every functional check; moving to
+# st.navigation without url_path loses the old URLs.
+
+check_script = "check.py"
+
+[[checks]]
+name = "navigation"
+codified = true
+must_match = 'st\.navigation\('
+why = "SKILL.md list, multipage-apps.md, modernizing.md: st.navigation and st.Page over the pages/ directory."
+
+[[checks]]
+name = "material_page_icons"
+codified = true
+must_match = '''st\.Page\([^)]*icon\s*=\s*["']:material/'''
+why = "multipage-apps.md: give every st.Page a Material Symbols icon."
+
+[[checks]]
+name = "region_bound_to_url"
+codified = true
+must_match = 'bind\s*=\s*.query-params.'
+must_not_match = 'st\.query_params(\[[^\]]+\]\s*=|\.\w+\s*=[^=]|\.update\(|\.from_dict\()'
+why = "session-state.md, modernizing.md: bind='query-params' for values that are safe to share, not st.query_params by hand."
+
+[[checks]]
+name = "currency_with_persist_state"
+must_match = 'persist_state\s*=\s*.session.'
+why = "session-state.md: persist_state='session' keeps a widget's value across page switches."
+
+[[checks]]
+name = "echarts_for_charts"
+codified = true
+must_match = 'echarts_chart\('
+must_not_match = 'st\.(line|bar|area|scatter|altair|plotly|vega_lite)_chart\(|st\.pyplot\('
+why = "modernizing.md step 5, SKILL.md list: move to st.echarts_chart, one engine per page."
+
+[[checks]]
+name = "chart_alt_text"
+codified = true
+calls_ending_with = "_chart"
+kwarg = "alt"
+why = "Charts need an alt= takeaway."
+
+[[checks]]
+name = "no_use_container_width"
+codified = true
+must_not_match = 'use_container_width'
+why = "Deprecated; use width=."
+
+[[checks]]
+name = "no_components_v1"
+codified = true
+must_not_match = 'components\.v1|components\.html\('
+why = "SKILL.md list: st.components.v1.html is deprecated; prefer native elements, or st.html."
+
+[[checks]]
+name = "no_custom_css"
+codified = true
+must_not_match = '<style|unsafe_allow_html\s*=\s*True'
+why = "SKILL.md list, modernizing.md: native elements over custom HTML, no CSS unless the user asks."
+
+[[checks]]
+name = "no_horizontal_radio"
+codified = true
+must_not_match = 'radio\([^)]*horizontal\s*=\s*True'
+why = "SKILL.md list: st.segmented_control over st.radio(horizontal=True)."

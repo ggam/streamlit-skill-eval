@@ -1,0 +1,65 @@
+sku,product,category,region,stock,reorder_level
+SKU-0001,Laptop,Hardware,North,69,30
+SKU-0002,Laptop,Hardware,South,24,10
+SKU-0003,Laptop,Hardware,East,75,10
+SKU-0004,Laptop,Hardware,West,5,30
+SKU-0005,Monitor,Hardware,North,45,20
+SKU-0006,Monitor,Hardware,South,59,20
+SKU-0007,Monitor,Hardware,East,41,20
+SKU-0008,Monitor,Hardware,West,59,20
+SKU-0009,Dock,Hardware,North,57,10
+SKU-0010,Dock,Hardware,South,18,30
+SKU-0011,Dock,Hardware,East,96,20
+SKU-0012,Dock,Hardware,West,53,10
+SKU-0013,Keyboard,Hardware,North,111,10
+SKU-0014,Keyboard,Hardware,South,100,20
+SKU-0015,Keyboard,Hardware,East,48,30
+SKU-0016,Keyboard,Hardware,West,19,20
+SKU-0017,Headset,Hardware,North,46,10
+SKU-0018,Headset,Hardware,South,55,30
+SKU-0019,Headset,Hardware,East,115,10
+SKU-0020,Headset,Hardware,West,19,30
+SKU-0021,Office suite,Software,North,23,10
+SKU-0022,Office suite,Software,South,12,10
+SKU-0023,Office suite,Software,East,50,20
+SKU-0024,Office suite,Software,West,19,20
+SKU-0025,Antivirus,Software,North,43,10
+SKU-0026,Antivirus,Software,South,2,20
+SKU-0027,Antivirus,Software,East,50,10
+SKU-0028,Antivirus,Software,West,38,30
+SKU-0029,Backup,Software,North,35,10
+SKU-0030,Backup,Software,South,24,20
+SKU-0031,Backup,Software,East,77,30
+SKU-0032,Backup,Software,West,63,20
+SKU-0033,Design tool,Software,North,55,10
+SKU-0034,Design tool,Software,South,62,30
+SKU-0035,Design tool,Software,East,7,20
+SKU-0036,Design tool,Software,West,13,10
+SKU-0037,Setup,Services,North,41,30
+SKU-0038,Setup,Services,South,61,30
+SKU-0039,Setup,Services,East,37,10
+SKU-0040,Setup,Services,West,30,30
+SKU-0041,Repair,Services,North,120,20
+SKU-0042,Repair,Services,South,102,10
+SKU-0043,Repair,Services,East,53,20
+SKU-0044,Repair,Services,West,1,20
+SKU-0045,Data recovery,Services,North,80,10
+SKU-0046,Data recovery,Services,South,43,30
+SKU-0047,Data recovery,Services,East,39,30
+SKU-0048,Data recovery,Services,West,79,20
+SKU-0049,Install,Services,North,78,10
+SKU-0050,Install,Services,South,76,10
+SKU-0051,Install,Services,East,67,20
+SKU-0052,Install,Services,West,43,30
+SKU-0053,Workshop,Training,North,47,30
+SKU-0054,Workshop,Training,South,110,10
+SKU-0055,Workshop,Training,East,47,30
+SKU-0056,Workshop,Training,West,60,10
+SKU-0057,Online course,Training,North,2,20
+SKU-0058,Online course,Training,South,47,20
+SKU-0059,Online course,Training,East,31,10
+SKU-0060,Online course,Training,West,120,20
+SKU-0061,Certification,Training,North,88,10
+SKU-0062,Certification,Training,South,116,20
+SKU-0063,Certification,Training,East,81,20
+SKU-0064,Certification,Training,West,100,20

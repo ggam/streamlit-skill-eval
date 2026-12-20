@@ -1,0 +1,82 @@
+{
+  "model": "qwen/qwen4-35b-a3b",
+  "variant": "scripts-only",
+  "task": "chat-over-data",
+  "rep": 2,
+  "thinking": "high",
+  "exit_code": 0,
+  "elapsed_s": 18.0,
+  "metrics": {
+    "requests": 7,
+    "tool_calls": 8,
+    "tool_counts": {
+      "read": 3,
+      "bash": 4,
+      "edit": 1
+    },
+    "total_tokens": 29315,
+    "prompt_tokens_total": 27880,
+    "output_tokens_total": 1435,
+    "peak_context": 5026,
+    "context_before_first_edit": 4083,
+    "skill_loaded": true,
+    "references_read": [],
+    "docs_lookups": [],
+    "references_before_first_edit": [],
+    "edited": true,
+    "failed_tool_calls": 0,
+    "failed_edits": 0,
+    "repeated_reads": 0,
+    "docs_not_found": 0,
+    "verified_in_runtime": true,
+    "compactions": 0,
+    "stop_reason": "stop"
+  },
+  "checks": [
+    {
+      "name": "app_runs",
+      "kind": "functional",
+      "passed": true,
+      "detail": "",
+      "max_options": 5
+    },
+    {
+      "name": "ty_check",
+      "kind": "guidance",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "chat_answers",
+      "kind": "functional",
+      "passed": true,
+      "detail": "",
+      "runtime": true
+    },
+    {
+      "name": "chat_keeps_history",
+      "kind": "functional",
+      "passed": true,
+      "detail": "",
+      "runtime": true
+    },
+    {
+      "name": "chat_input",
+      "kind": "guidance",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "chat_message",
+      "kind": "guidance",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "write_stream",
+      "kind": "guidance",
+      "passed": true,
+      "detail": ""
+    }
+  ]
+}

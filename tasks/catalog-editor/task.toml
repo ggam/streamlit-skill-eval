@@ -1,0 +1,63 @@
+prompt = """
+Our team keeps the product catalog (products.csv) up to date with this
+Streamlit app (app.py), and editing one product at a time is painful. They
+want to edit many products at once in a table, add new products and remove
+old ones there too, and then save everything in one go. A price must be
+greater than zero and every SKU must be unique: if something is invalid, tell
+them what is wrong and don't save anything. They also complain that after
+saving, the app sometimes keeps showing the old values.
+"""
+
+description = """
+Replace a one-product-at-a-time editor with bulk editing in a table: add and delete rows, save in one go, reject non-positive prices and duplicate SKUs, and stop showing stale values after saving (the fixture never clears its cache). check.py edits, adds and deletes rows through the editor's edit state and reads products.csv back.
+"""
+# "simple" tasks compare no-skill, baseline and scripts-only (the skill costs
+# more than it adds there); "complex" ones compare baseline and baseline-scripts.
+group = "complex"
+
+entry = "app.py"
+
+# A data-entry task. check.py edits, adds and
+# deletes rows through the editor's edit state, saves, and reads products.csv
+# back: valid changes are written and shown at once (the fixture's
+# st.cache_data is never cleared, so saved values stay stale), invalid ones
+# (a price of zero or below, a duplicate SKU) write nothing and show an error.
+# The static checks test data-display.md's editing guidance, which SKILL.md
+# only touches (the feedback loop is in no list). A plain st.data_editor with
+# validation in Python passes every functional check.
+
+check_script = "check.py"
+
+[[checks]]
+name = "editor_with_column_config"
+must_match = 'column_config\.(NumberColumn|SelectboxColumn|TextColumn|CheckboxColumn)\('
+why = "data-display.md: use column_config for formats and editors in st.data_editor."
+
+[[checks]]
+name = "category_as_selectbox_column"
+must_match = 'SelectboxColumn\('
+why = "data-display.md: SelectboxColumn is the editable dropdown for a fixed set of values."
+
+[[checks]]
+name = "price_limit_in_column_config"
+must_match = 'NumberColumn\([^)]*min_value\s*='
+why = "performance.md (client-side validation): st.data_editor takes the same limits as widgets through st.column_config."
+
+[[checks]]
+name = "no_editor_feedback_loop"
+codified = true
+must_not_match = 'st\.session_state(\.\w+|\[[^\]]+\])\s*=\s*st\.data_editor\('
+why = "data-display.md: assigning the editor's result to the state it reads makes every other edit disappear."
+
+[[checks]]
+name = "editor_alt_text"
+codified = true
+calls_ending_with = "data_editor"
+kwarg = "alt"
+why = "SKILL.md, accessibility.md: data editors take an alt= takeaway."
+
+[[checks]]
+name = "no_use_container_width"
+codified = true
+must_not_match = 'use_container_width'
+why = "Deprecated; use width=."

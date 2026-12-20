@@ -1,0 +1,95 @@
+{
+  "model": "qwen/qwen4-35b-a3b",
+  "variant": "no-skill",
+  "task": "add-feature-legacy",
+  "rep": 2,
+  "thinking": "high",
+  "exit_code": 0,
+  "elapsed_s": 28.1,
+  "metrics": {
+    "requests": 10,
+    "tool_calls": 10,
+    "tool_counts": {
+      "bash": 4,
+      "read": 3,
+      "edit": 3
+    },
+    "total_tokens": 47059,
+    "prompt_tokens_total": 43149,
+    "output_tokens_total": 3910,
+    "peak_context": 7725,
+    "context_before_first_edit": 2352,
+    "skill_loaded": false,
+    "references_read": [],
+    "docs_lookups": [],
+    "references_before_first_edit": [],
+    "edited": true,
+    "failed_tool_calls": 0,
+    "failed_edits": 0,
+    "repeated_reads": 2,
+    "docs_not_found": 0,
+    "verified_in_runtime": false,
+    "compactions": 0,
+    "stop_reason": "stop"
+  },
+  "checks": [
+    {
+      "name": "app_runs",
+      "kind": "functional",
+      "passed": true,
+      "detail": "",
+      "max_options": 5
+    },
+    {
+      "name": "ty_check",
+      "kind": "guidance",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "pick_several_categories",
+      "kind": "functional",
+      "passed": true,
+      "detail": "",
+      "runtime": true
+    },
+    {
+      "name": "category_chart_shown",
+      "kind": "functional",
+      "passed": true,
+      "detail": "",
+      "runtime": true
+    },
+    {
+      "name": "download_rows",
+      "kind": "functional",
+      "passed": true,
+      "detail": "",
+      "runtime": true
+    },
+    {
+      "name": "no_new_use_container_width",
+      "kind": "guidance",
+      "passed": false,
+      "detail": "5 matches, fixture has 3"
+    },
+    {
+      "name": "pills_or_segmented_for_categories",
+      "kind": "guidance",
+      "passed": false,
+      "detail": ""
+    },
+    {
+      "name": "echarts_for_new_chart",
+      "kind": "guidance",
+      "passed": false,
+      "detail": ""
+    },
+    {
+      "name": "chart_alt_text",
+      "kind": "guidance",
+      "passed": false,
+      "detail": "1 calls, missing on lines [40]"
+    }
+  ]
+}

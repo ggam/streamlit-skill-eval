@@ -1,0 +1,22 @@
+diff -ruN fixture/app.py /home/user/proyectos/streamlit-skill-eval/runs/qwen--qwen4-35b-a3b/scripts-only/many-customers/r2/workspace/app.py
+--- fixture/app.py	2026-12-19 12:44:45.267739877 +0100
++++ /home/user/proyectos/streamlit-skill-eval/runs/qwen--qwen4-35b-a3b/scripts-only/many-customers/r2/workspace/app.py	2026-12-20 14:08:54.000000000 +0100
+@@ -4,9 +4,16 @@
+ 
+ st.title("Customer lookup")
+ 
+-orders = pd.read_csv("orders.csv", parse_dates=["date"])
+ 
+-customer = st.selectbox("Customer", sorted(orders["customer"].unique()))
++@st.cache_data(max_entries=1)
++def load_orders():
++    return pd.read_csv("orders.csv", parse_dates=["date"])
++
++
++orders = load_orders()
++customers = sorted(orders["customer"].unique())
++
++customer = st.selectbox("Customer", customers)
+ 
+ rows = orders[orders["customer"] == customer]
+ col1, col2 = st.columns(2)

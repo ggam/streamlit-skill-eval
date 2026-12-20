@@ -1,0 +1,4 @@
+[client]
+# Hide the developer menu natively (replaces the old "#MainMenu" CSS hack).
+# Switch to "auto" or "viewer" if you want the menu back for some users.
+toolbarMode = "minimal"

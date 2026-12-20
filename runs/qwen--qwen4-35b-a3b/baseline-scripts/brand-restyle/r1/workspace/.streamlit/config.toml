@@ -1,0 +1,35 @@
+# Brand theme — see skill docs: colors, fonts, and radii live here, not in
+# injected CSS, so styling survives Streamlit upgrades.
+[theme]
+base = "light"
+primaryColor = "#0F766E"
+backgroundColor = "#FAF7F2"
+secondaryBackgroundColor = "#F1ECE3"
+textColor = "#12283C"
+linkColor = "#0F766E"
+borderColor = "#E4DED2"
+
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+headingFont = "'Source Serif 4':https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap"
+headingFontWeights = [600, 600, 600, 500, 500, 500]
+
+# Softly rounded corners
+baseRadius = "medium"
+
+# Teal-led brand palette for charts
+chartCategoricalColors = ["#0F766E", "#0B1F33", "#14B8A6", "#CA8A04", "#65A30D", "#B45309", "#475569"]
+
+# Dataframe header in brand navy
+dataframeHeaderBackgroundColor = "#0B1F33"
+dataframeHeaderTextColor = "#FAF7F2"
+
+# Dark navy sidebar with light text (full contrast set, not just the background)
+[theme.sidebar]
+backgroundColor = "#0B1F33"
+secondaryBackgroundColor = "#15304E"
+textColor = "#F4F1EA"
+borderColor = "#2A4666"
+primaryColor = "#2DD4BF"
+linkColor = "#5EEAD4"
+codeBackgroundColor = "#15304E"
+codeTextColor = "#F4F1EA"

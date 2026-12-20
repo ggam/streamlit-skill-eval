@@ -1,0 +1,49 @@
+prompt = """
+Our weekly sales report (app.py) has become painfully slow: every click, even
+typing a note, makes it hang for several seconds. Make it fast and
+responsive. Keep everything it does today: the filters, the KPIs, the
+forecast, the customer segments, the product table, the full order list, the
+download and the notes. Don't change analytics.py: the data team owns it,
+and its functions are as fast as they'll get.
+"""
+
+description = """
+Make a slow report fast without losing anything; analytics.py keeps its latency (1.5 s to read, 1 s per model, about 3.7 s per rerun) and may not change. check.py opens every section, lazy ones included, then times a note, a filter change and going back.
+"""
+# "simple" tasks compare no-skill, baseline and scripts-only (the skill costs
+# more than it adds there); "complex" ones compare baseline and baseline-scripts.
+group = "complex"
+
+entry = "app.py"
+
+# A performance refactor. analytics.py keeps its
+# latency (1.5 s to read, 1 s per model), so every rerun of the fixture takes
+# about 3.7 s. check.py opens every section (lazy ones included), checks they
+# are all there and every analysis still runs, then times one session: a
+# note, a region change, and going back. Caching alone passes all but the
+# region change (two models in a row, about 2.1 s); that also needs lazy
+# sections or parallel fragments. The static checks test performance.md's
+# guidance.
+
+check_script = "check.py"
+
+[[checks]]
+name = "cache_with_limit"
+must_match = '(st\.cache_data|cache_data)\([^)]*(ttl|max_entries|max_size)\s*='
+codified = true
+why = "SKILL.md, performance.md: cache expensive loads, usually with one limit (ttl for freshness)."
+
+[[checks]]
+name = "lazy_sections"
+must_match = '''on_change\s*=\s*["']rerun["']|st\.segmented_control\(|fragment\([^)]*parallel\s*=\s*True'''
+why = "SKILL.md, performance.md: don't run expensive work unguarded in tabs or expanders; render only the open one, or load sections in parallel."
+
+[[checks]]
+name = "independent_section_isolated"
+must_match = '''st\.fragment|st\.form\(|on_change\s*=\s*["']ignore["']'''
+why = "SKILL.md, performance.md: a fragment or a form keeps independent inputs, like the notes, from rerunning the page."
+
+[[checks]]
+name = "skeletons_for_slow_elements"
+must_match = 'st\.skeleton\('
+why = "SKILL.md, performance.md: wrap slow work and the element it feeds in st.skeleton at its height."
